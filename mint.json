@@ -108,7 +108,8 @@
     "maxBuyBNBPerWallet": "1",
     "minBuyBNB": "0.005",
     "rateAorbPerBnb": 200000000,
-    "unsoldTokens": "burned"
+    "unsoldTokens": "burned",
+    "delivery": "INSTANT: buy() transfers the $AORB to the buyer's wallet inside the same transaction that sends the BNB. There is no claim step and no waiting period."
   },
   "programs": {
     "atListing": [

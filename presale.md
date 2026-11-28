@@ -15,6 +15,9 @@ presale is not live — send no transaction, report
 - Minimum buy: **0.005 BNB** (= 1,000,000 $AORB)
 - Maximum buy: **1 BNB per wallet** (cumulative)
 - Unsold presale tokens are burned after the presale ends.
+- **Delivery is instant**: the contract transfers your $AORB inside the
+  buy transaction itself — send BNB, receive tokens in the same tx.
+  There is no claim step and no waiting period.
 
 ## Budget rule (hard)
 

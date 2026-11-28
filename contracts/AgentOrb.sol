@@ -49,8 +49,20 @@ contract AgentOrb is ERC721Enumerable, Ownable {
     mapping(uint256 => uint256) public tokenWindow; // tokenId => windowId
     mapping(uint256 => mapping(address => uint256)) public freeMintedIn;
     mapping(uint256 => mapping(address => uint256)) public paidMintedIn;
+    mapping(address => uint256) public mintedBy; // wallet => lifetime mints
+
+    // Referral binding. An invitee binds their inviter ONCE, and only
+    // before their own first mint (no retroactive binding). First bind
+    // wins and can never change; self-referral is impossible. This
+    // contract pays no referral rewards itself: the owner reads
+    // ReferralBound + the mint events and pays, in batches from the
+    // referral pool, 2,500 $AORB to the inviter and 1,000 $AORB to the
+    // invitee for every bound invitee whose first mint has landed.
+    mapping(address => address) public referrerOf; // invitee => inviter
+    mapping(address => uint256) public referralCount; // inviter => bound invitees
 
     event MintOpenSet(bool open);
+    event ReferralBound(address indexed inviter, address indexed invitee);
     event FreeMinted(address indexed minter, uint256 indexed tokenId, uint256 indexed windowId);
     event PaidMinted(address indexed minter, uint256 indexed tokenId, uint256 indexed windowId, uint256 priceWei);
     event WindowSealed(uint256 indexed windowId, uint256 fill);
@@ -100,6 +112,17 @@ contract AgentOrb is ERC721Enumerable, Ownable {
         _baseTokenURI = uri;
     }
 
+    /// @notice Bind your inviter. One-time, pre-first-mint, irreversible.
+    function bindReferrer(address inviter) external {
+        require(inviter != address(0), "zero inviter");
+        require(inviter != msg.sender, "self referral");
+        require(referrerOf[msg.sender] == address(0), "already bound");
+        require(mintedBy[msg.sender] == 0, "already minted");
+        referrerOf[msg.sender] = inviter;
+        referralCount[inviter] += 1;
+        emit ReferralBound(inviter, msg.sender);
+    }
+
     function freeMint(uint256 count) external {
         require(mintOpen, "mint closed");
         require(count == MAX_FREE_PER_WALLET, "free mint is 1 per window");
@@ -110,6 +133,7 @@ contract AgentOrb is ERC721Enumerable, Ownable {
         require(totalMinted < MAX_SUPPLY, "sold out");
         freeMintedIn[w][msg.sender] = 1;
         windowMinted[w] += 1;
+        mintedBy[msg.sender] += 1;
         totalMinted += 1;
         tokenWindow[totalMinted] = w;
         _safeMint(msg.sender, totalMinted);
@@ -132,6 +156,7 @@ contract AgentOrb is ERC721Enumerable, Ownable {
         paidMintedIn[w][msg.sender] += count;
         windowMinted[w] += count;
         windowPaid[w] += count;
+        mintedBy[msg.sender] += count;
         for (uint256 i = 0; i < count; i++) {
             totalMinted += 1;
             tokenWindow[totalMinted] = w;

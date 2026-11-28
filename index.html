@@ -364,7 +364,7 @@
   .lb-cat:hover{border-color:#4a3d27;color:var(--text)}
   .lb-cat[aria-pressed="true"]{background:var(--gold);color:#1a1405;border-color:var(--gold)}
   .lb-table{margin-top:20px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  .lb-row{display:grid;grid-template-columns:64px 1.5fr .8fr .8fr .8fr 1fr;gap:12px;align-items:center;padding:13px 18px;background:var(--panel);font-size:14px}
+  .lb-row{display:grid;grid-template-columns:64px 1.5fr .8fr .8fr 1fr;gap:12px;align-items:center;padding:13px 18px;background:var(--panel);font-size:14px}
   .lb-row.head{background:var(--panel2);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--muted2);text-transform:uppercase;padding-top:11px;padding-bottom:11px}
   .lb-empty{padding:32px 22px;text-align:center;background:var(--panel)}
   .lb-empty .big{font-family:var(--display);font-weight:800;font-size:clamp(19px,2.6vw,25px);line-height:1.25}
@@ -374,7 +374,7 @@
   .lb-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
   .lb-rule{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 17px;font-size:13.5px;color:var(--muted);line-height:1.6}
   .lb-rule strong{color:var(--text);display:block;font-size:14px;margin-bottom:4px}
-  @media(max-width:820px){.lb-rules{grid-template-columns:1fr}.lb-row{grid-template-columns:44px 1.4fr .8fr 1fr}.lb-row .c-win,.lb-row .c-streak{display:none}.lb-board{padding:22px 18px}}
+  @media(max-width:820px){.lb-rules{grid-template-columns:1fr}.lb-row{grid-template-columns:44px 1.4fr .8fr 1fr}.lb-row .c-win{display:none}.lb-board{padding:22px 18px}}
   .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--gold);color:#000;font-weight:800;font-size:14px;padding:13px 22px;border-radius:999px;z-index:100;opacity:0;transition:all .3s ease;box-shadow:0 14px 40px rgba(0,0,0,.55);pointer-events:none;max-width:calc(100vw - 40px);text-align:center}
   .toast.show{transform:translate(-50%,0);opacity:1}
   /* ---------- mint & claim panels ---------- */
@@ -1322,10 +1322,10 @@ REPORT: spent &lt;X BNB&gt; | received &lt;Y $AORB&gt; | wallet total &lt;Z $AOR
       <p data-i18n="earnIntro">Four programs start at launch. One waits for listing. Each has its own pool — rewards never touch the Claim Pool.</p>
     </div>
     <div class="proof-grid">
-      <div class="proof p-span4"><div class="pv">1.5<em>B</em></div><div class="pk">Daily check-in<span class="badge-now">DAY ONE</span></div><p class="pd">Check in once a day. Keep the streak. Earn $AORB. Miss a day, the streak restarts.</p><p class="pd" style="margin-top:10px"><strong>250 $AORB per day</strong> — paid by the check-in contract in the same transaction, from this pool. Nobody sends it by hand.</p><button class="btn-mint free" type="button" id="btn-checkin" disabled>Check in — at launch</button><p class="tx-status" id="checkin-status" aria-live="polite"></p></div>
+      <div class="proof p-span4"><div class="pv">1.5<em>B</em></div><div class="pk">Daily check-in<span class="badge-now">DAY ONE</span></div><p class="pd">Check in once a day, earn 250 $AORB. Miss a day and you only miss that day — no streak, no penalty, just check in again tomorrow.</p><p class="pd" style="margin-top:10px"><strong>250 $AORB per day</strong> — paid by the check-in contract in the same transaction, from this pool. Nobody sends it by hand.</p><button class="btn-mint free" type="button" id="btn-checkin" disabled>Check in — at launch</button><p class="tx-status" id="checkin-status" aria-live="polite"></p></div>
       <div class="proof p-span4"><div class="pv">1.8<em>B</em></div><div class="pk">Referral<span class="badge-now">DAY ONE</span></div><p class="pd">Share your link. When an invitee who bound you mints their first Orb, the contract pays <strong>2,500 $AORB to you</strong> and <strong>1,000 to them</strong> — automatically, in that mint transaction. <a href="#referral">Your referral card ↓</a></p></div>
       <div class="proof p-span4"><div class="pv">900<em>M</em></div><div class="pk">X promotion<span class="badge-now">DAY ONE</span></div><p class="pd">Giveaways and campaign rewards on X, paid from this pool. Tasks are posted publicly — and winners <strong>claim their prize themselves</strong> from the Prizes panel below. The owner only publishes the winner list.</p></div>
-      <div class="proof p-span6"><div class="pv">1.5<em>B</em></div><div class="pk">Leaderboard — weekly<span class="badge-now">DAY ONE</span></div><p class="pd">Most Orbs. Most windows. Longest streaks. Top ranks split the weekly prize. Resets every week. Winners <strong>claim their prize themselves</strong> from the Prizes panel — no manual sending. <a href="#leaderboard">See the board ↓</a></p></div>
+      <div class="proof p-span6"><div class="pv">1.5<em>B</em></div><div class="pk">Leaderboard — weekly<span class="badge-now">DAY ONE</span></div><p class="pd">Most Orbs. Most windows played. Top ranks split the weekly prize. Resets every week. Winners <strong>claim their prize themselves</strong> from the Prizes panel — no manual sending. <a href="#leaderboard">See the board ↓</a></p></div>
       <div class="proof p-span6"><div class="pv">1.2<em>B</em></div><div class="pk">Quiz &amp; mini games<span class="badge-now">RATES LOCKED</span></div><p class="pd">Quiz runs weekly: <strong>10 winners × 50,000 $AORB</strong> (500,000/week). Mini games pay a <strong>4,000,000/week</strong> prize pool to top players. Combined <strong>4.5M/week</strong> — the pool lasts about <strong>266 weeks</strong>. Winners are published every round — and <strong>claim their prize themselves</strong> from the Prizes panel.</p></div>
       <div class="proof p-span12 later"><div class="pv">2.4<em>B</em></div><div class="pk">Airdrop<span class="badge-later">LATER · AT LISTING</span></div><p class="pd"><strong>Not yet — on purpose.</strong> The pool stays untouched until listing. Snapshot rules are announced then — and when it opens, winners <strong>claim their airdrop themselves</strong> from the Prizes panel. Nobody sends tokens by hand.</p></div>
     </div>
@@ -1406,17 +1406,16 @@ REPORT: date &lt;YYYY-MM-DD UTC&gt; | checked in &lt;yes&gt; | earned &lt;250 $A
       <div class="lb-cats" role="group" aria-label="Leaderboard categories">
         <button class="lb-cat" type="button" aria-pressed="true" data-cat="orbs">Most Orbs minted</button>
         <button class="lb-cat" type="button" aria-pressed="false" data-cat="windows">Most windows played</button>
-        <button class="lb-cat" type="button" aria-pressed="false" data-cat="streak">Longest check-in streak</button>
       </div>
       <div class="lb-table" aria-label="Weekly leaderboard standings">
-        <div class="lb-row head" aria-hidden="true"><span>Rank</span><span>Wallet</span><span class="c-orbs">Orbs</span><span class="c-win">Windows</span><span class="c-streak">Streak</span><span>Weekly prize</span></div>
+        <div class="lb-row head" aria-hidden="true"><span>Rank</span><span>Wallet</span><span class="c-orbs">Orbs</span><span class="c-win">Windows</span><span>Weekly prize</span></div>
         <div class="lb-empty">
           <div class="big">The board is <em>open</em> — no entries yet</div>
           <p id="lb-cat-note"><strong>Most Orbs minted</strong> takes Week 1. Standings start with the first window — every Orb counts from the first hour.</p>
         </div>
       </div>
       <div class="lb-rules">
-        <div class="lb-rule"><strong>Climb</strong>Mint Orbs, play more windows, keep your check-in streak alive.</div>
+        <div class="lb-rule"><strong>Climb</strong>Mint Orbs, play more windows, check in every day.</div>
         <div class="lb-rule"><strong>Get paid</strong>Top ranks split the weekly prize from the 1.5B pool. The owner publishes the winner list once — you claim your prize yourself in the Prizes panel above.</div>
         <div class="lb-rule"><strong>Reset</strong>Every week starts at zero. Late joiners can still win.</div>
       </div>
@@ -1848,8 +1847,7 @@ If it isn't on agentorb.live, it isn't us.</p>
   var lbNote = document.getElementById("lb-cat-note");
   var lbNotes = {
     orbs: "<strong>Most Orbs minted</strong> takes Week 1. Standings start with the first window — every Orb counts from the first hour.",
-    windows: "<strong>Most windows played</strong> rewards showing up hour after hour. Standings start with the first window.",
-    streak: "<strong>Longest check-in streak</strong> rewards never missing a day. Check in daily from day one — miss a day and it restarts."
+    windows: "<strong>Most windows played</strong> rewards showing up hour after hour. Standings start with the first window."
   };
   lbCats.forEach(function(cat){
     cat.addEventListener("click", function(){
@@ -2223,7 +2221,7 @@ If it isn't on agentorb.live, it isn't us.</p>
               btnCheckin.textContent = "Check in — pool empty";
               setStatus("checkin-status", "The check-in pool is empty right now — no 250 $AORB payment can be made until it is refilled.", "err");
             } else {
-              setStatus("checkin-status", "Already checked in today (UTC). Your next check-in opens at 00:00 UTC — miss a day and the streak restarts.", "");
+              setStatus("checkin-status", "Already checked in today (UTC). Your next check-in opens at 00:00 UTC.", "");
             }
           }).catch(function(){
             setStatus("checkin-status", "Already checked in today (UTC). Your next check-in opens at 00:00 UTC.", "");

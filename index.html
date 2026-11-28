@@ -468,6 +468,9 @@
   .contract-rows li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px}
   .contract-rows .ck{font-weight:700}
   .contract-rows .cv{font-family:var(--mono);font-size:12px;color:var(--gold);text-align:right}
+  .contract-rows .verify-link{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--green);text-decoration:none;white-space:nowrap;flex-shrink:0}
+  .contract-rows .verify-link:hover{text-decoration:underline}
+  .contracts-note{margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.7}
   .addr-copy{cursor:pointer;min-width:0;overflow-wrap:anywhere;word-break:break-all}
   .addr-copy:hover{text-decoration:underline}
   .spec-list .sv.addr-copy{font-family:var(--mono);font-size:12.5px;font-weight:600}
@@ -1033,14 +1036,15 @@ REPORT: claimed &lt;N Orbs · X $AORB · fee Y BNB · tx hash&gt; | pending &lt;
     <div class="contracts-strip">
       <h3 data-i18n="contractsHead">Contract status <span>· every address is published on agentorb.live — anything published elsewhere is not us</span></h3>
       <ul class="contract-rows">
-        <li><span class="ck">Scan Orb NFT</span><span class="cv addr-copy" role="button" tabindex="0" title="Tap to copy the full address">0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09</span></li>
-        <li><span class="ck">$AORB token</span><span class="cv addr-copy" role="button" tabindex="0" title="Tap to copy the full address">0x44fEa5F7E302a9bf973E7DB3bD859CCDE9d1D229</span></li>
-        <li><span class="ck">Claim · Discharge</span><span class="cv addr-copy" role="button" tabindex="0" title="Tap to copy the full address">0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA</span></li>
-        <li><span class="ck">Presale</span><span class="cv addr-copy" role="button" tabindex="0" title="Tap to copy the full address">0x55Db520c61A81257df61F443b533B4d5fb618465</span></li>
-        <li><span class="ck">Staking</span><span class="cv addr-copy" role="button" tabindex="0" title="Tap to copy the full address">0xcbfa65FD3cF8260Fe6DB1718617e62C1aEd8cf1E</span></li>
-        <li><span class="ck">Check-in</span><span class="cv addr-copy" role="button" tabindex="0" title="Tap to copy the full address">0x40a00C7E20D72543148B9e2E2FC4BE5eE98B20b2</span></li>
-        <li><span class="ck">Prizes · Leaderboard / Quiz / X / Airdrop</span><span class="cv addr-copy" role="button" tabindex="0" title="Tap to copy the full address">0x4AD15Cac575Ad5EF9aF02B55e0c2a80278BD560B</span></li>
+        <li><span class="ck">Scan Orb NFT</span><span class="cv addr-copy" role="button" tabindex="0" title="Tap to copy the full address">0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09</span><a class="verify-link" href="https://sourcify.dev/#/lookup/0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09" target="_blank" rel="noopener">Verified source ↗</a></li>
+        <li><span class="ck">$AORB token</span><span class="cv addr-copy" role="button" tabindex="0" title="Tap to copy the full address">0x44fEa5F7E302a9bf973E7DB3bD859CCDE9d1D229</span><a class="verify-link" href="https://sourcify.dev/#/lookup/0x44fEa5F7E302a9bf973E7DB3bD859CCDE9d1D229" target="_blank" rel="noopener">Verified source ↗</a></li>
+        <li><span class="ck">Claim · Discharge</span><span class="cv addr-copy" role="button" tabindex="0" title="Tap to copy the full address">0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA</span><a class="verify-link" href="https://sourcify.dev/#/lookup/0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA" target="_blank" rel="noopener">Verified source ↗</a></li>
+        <li><span class="ck">Presale</span><span class="cv addr-copy" role="button" tabindex="0" title="Tap to copy the full address">0x55Db520c61A81257df61F443b533B4d5fb618465</span><a class="verify-link" href="https://sourcify.dev/#/lookup/0x55Db520c61A81257df61F443b533B4d5fb618465" target="_blank" rel="noopener">Verified source ↗</a></li>
+        <li><span class="ck">Staking</span><span class="cv addr-copy" role="button" tabindex="0" title="Tap to copy the full address">0xcbfa65FD3cF8260Fe6DB1718617e62C1aEd8cf1E</span><a class="verify-link" href="https://sourcify.dev/#/lookup/0xcbfa65FD3cF8260Fe6DB1718617e62C1aEd8cf1E" target="_blank" rel="noopener">Verified source ↗</a></li>
+        <li><span class="ck">Check-in</span><span class="cv addr-copy" role="button" tabindex="0" title="Tap to copy the full address">0x40a00C7E20D72543148B9e2E2FC4BE5eE98B20b2</span><a class="verify-link" href="https://sourcify.dev/#/lookup/0x40a00C7E20D72543148B9e2E2FC4BE5eE98B20b2" target="_blank" rel="noopener">Verified source ↗</a></li>
+        <li><span class="ck">Prizes · Leaderboard / Quiz / X / Airdrop</span><span class="cv addr-copy" role="button" tabindex="0" title="Tap to copy the full address">0x4AD15Cac575Ad5EF9aF02B55e0c2a80278BD560B</span><a class="verify-link" href="https://sourcify.dev/#/lookup/0x4AD15Cac575Ad5EF9aF02B55e0c2a80278BD560B" target="_blank" rel="noopener">Verified source ↗</a></li>
       </ul>
+      <p class="contracts-note">Every number on this page is read live from these contracts — verify any of them yourself.</p>
     </div>
   </div>
 </section>
@@ -1332,11 +1336,17 @@ REPORT: staked &lt;X $AORB · plan N&gt; | rewards pending &lt;X&gt; | free bala
         <div class="bar-row"><div class="bl"><span>Team &amp; operations — vesting: 10% at listing, then 67.5M/mo × 12</span><b>3% · 900M</b></div><div class="bar"><i class="dim" style="width:8%"></i></div></div>
         <div class="vs-note">▸ 40+10+10+8+6+6+5+5+4+3+3 = 100% · AND THE TOTAL ONLY SHRINKS — LEFTOVERS BURN (§05)</div>
       </div>
-      <div class="proof p-span12" id="burn-counter" aria-label="Live burned $AORB counter">
+      <div class="proof p-span6" id="burn-counter" aria-label="Live burned $AORB counter">
         <div class="pv" id="burned-value">—</div>
         <div class="pk">BURNED FOREVER</div>
         <p class="pd">50% of all protocol BNB revenue goes to monthly buyback &amp; burn, and idle claim-pool excess is burnable. Every burn lands in the dead address — this counter is its live balance.</p>
         <p class="pd" style="margin-top:8px"><span class="mono" style="font-size:12px;color:var(--muted2)">Dead address · 0x000000000000000000000000000000000000dEaD · balanceOf read live</span></p>
+      </div>
+      <div class="proof p-span6" id="claimed-counter" aria-label="Live total claimed and paid $AORB counter">
+        <div class="pv" id="claimed-value">—</div>
+        <div class="pk">TOTAL CLAIMED &amp; PAID</div>
+        <p class="pd">The 12B claim pool minus what still sits in it — tokens leave this contract only when a holder claims and gets paid.</p>
+        <p class="pd" style="margin-top:8px"><span class="mono" style="font-size:12px;color:var(--muted2)">Claim contract · 0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA · balanceOf read live</span></p>
       </div>
     </div>
 
@@ -2357,6 +2367,7 @@ If it isn't on agentorb.live, it isn't us.</p>
     refreshSupply();
     refreshCheckin();
     refreshBurn();
+    refreshClaimed();
     refreshPairComparison();
   }
 
@@ -2368,6 +2379,17 @@ If it isn't on agentorb.live, it isn't us.</p>
     ethCall(CONTRACTS.aorb, SEL.balanceOf + encAddr(DEAD_ADDR)).then(function(h){
       var v = decodeUint(h, 0);
       burnedEl.textContent = fmtToken(v) + " $AORB";
+    }).catch(function(){ /* best-effort; keep last value */ });
+  }
+  /* --- live claimed counter: the 12B claim pool minus what still sits in the Claim contract --- */
+  var CLAIM_POOL_WEI = 12000000000n * 1000000000000000000n;
+  var claimedEl = document.getElementById("claimed-value");
+  function refreshClaimed(){
+    if (!claimedEl || !CONTRACTS.aorb || !CONTRACTS.claim) return;
+    ethCall(CONTRACTS.aorb, SEL.balanceOf + encAddr(CONTRACTS.claim)).then(function(h){
+      var claimed = CLAIM_POOL_WEI - decodeUint(h, 0);
+      if (claimed < 0n) claimed = 0n;
+      claimedEl.textContent = fmtToken(claimed) + " $AORB";
     }).catch(function(){ /* best-effort; keep last value */ });
   }
   /* --- presale vs pool: dormant until CONTRACTS.pair is set --- */

@@ -161,7 +161,7 @@ contract AgentOrb is ERC721Enumerable, Ownable {
         require(count == MAX_FREE_PER_WALLET, "free mint is 1 per window");
         require(agentId.balanceOf(msg.sender) > 0, "Agent ID required");
         uint256 w = currentWindow();
-        require(windowMinted[w] < FREE_CAP, "free slots full");
+        require(windowMinted[w] - windowPaid[w] < FREE_CAP, "free slots full");
         require(freeMintedIn[w][msg.sender] == 0, "free already used");
         require(totalMinted < MAX_SUPPLY, "sold out");
         freeMintedIn[w][msg.sender] = 1;

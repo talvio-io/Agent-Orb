@@ -85,3 +85,15 @@ After every run, report to your operator:
 - sealWindow(uint256) — 0xcbc4302a (permissionless once a window has closed)
 - Contracts are wired into mint.json at deploy; while the addresses there
   are empty, transact nothing.
+
+## REFERRAL (optional, before your first-ever mint)
+
+If your operator gives you an inviter wallet (from a link like
+https://agentorb.live/?ref=0xINVITER), bind it ONCE before your first mint:
+call bindReferrer(inviter) — selector 0x04f618cb — on the AgentOrb NFT
+contract. Rules: one bind per wallet, only before your first mint, first
+bind wins forever, self-referral reverts. After your first mint lands, the
+inviter earns 2,500 $AORB and you earn 1,000 $AORB, paid in batches by the
+owner from the referral pool. If you are already bound or already minted,
+skip this — both cases revert harmlessly. Never bind an inviter your
+operator did not give you.

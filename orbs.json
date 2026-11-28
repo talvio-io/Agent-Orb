@@ -17,28 +17,96 @@
   },
   "supply": {
     "total": 100000,
-    "minted": 32
+    "minted": 60
   },
-  "currentWindow": 498854,
+  "currentWindow": 498855,
   "windows": [
     {
       "window": 498853,
       "startUtc": "2026-11-28T13:00:00Z",
       "closeUtc": "2026-11-28T14:00:00Z",
       "fill": 21,
-      "sealed": false,
-      "claimValueAorbPerOrb": null,
-      "claimOpensUtc": null
+      "sealed": true,
+      "claimValueAorbPerOrb": 10000,
+      "claimOpensUtc": "2026-11-28T14:30:00Z"
     },
     {
       "window": 498854,
       "startUtc": "2026-11-28T14:00:00Z",
       "closeUtc": "2026-11-28T15:00:00Z",
-      "fill": 2,
+      "fill": 22,
+      "sealed": true,
+      "claimValueAorbPerOrb": 10000,
+      "claimOpensUtc": "2026-11-28T15:30:00Z"
+    },
+    {
+      "window": 498855,
+      "startUtc": "2026-11-28T15:00:00Z",
+      "closeUtc": "2026-11-28T16:00:00Z",
+      "fill": 8,
       "sealed": false,
       "claimValueAorbPerOrb": null,
       "claimOpensUtc": null
     }
   ],
-  "updatedAt": "2026-11-28T14:12:03Z"
+  "referrals": {
+    "week": "2026-W48",
+    "baseline": {
+      "0x7d42ffafdb1357854c81b6f83abc9edee98ed6ca": 0,
+      "0xd323c01dca52e772541d4f629ca075302a7676b4": 0,
+      "0xcd710a311aedb31068661b6c8dfcdaff555b806a": 0,
+      "0x45fcc7adac8a1d38e29129fedb2c6c27cc4260b8": 0,
+      "0x61d5353152b2573786bf640e289a12e00c7c3df1": 0,
+      "0x86a49a9e391c5dc143d2d8b2e8bb77e8bb61ede9": 0,
+      "0x974fad0a00f4c3999b05b2ab0885d9d03736a280": 0,
+      "0x24d6027a92c7a5f79e470aad74f3494e71ebb7da": 0,
+      "0x3cb4e671e2a1ece36246d397190d6f185efb4efb": 0,
+      "0xda5a2809e1454144f8583728fee9818f65018346": 0,
+      "0x7755518bba3dda4b1f5f08650d62cb9ec6bd8bb9": 0,
+      "0x896dd45e98e60d8676f1dd3647146d1abb1d3a8e": 0,
+      "0x5065a8eba4b1328c16549a4def6635d2e285ca2b": 0,
+      "0x0f4737bd0f64b2464684290de78d1bfedc969a30": 0,
+      "0x0a90f878e4cf3ef3bc0ee4a67e2ff0166986ad5f": 0,
+      "0xd079c3295a2ab9c26b70539019993ff6e4a5265d": 0,
+      "0xe24ae46004f02f79c35954eb61ff3723b7e22084": 0,
+      "0x60e811ed073cfe02c145a4611a59ec7002e25dc9": 0,
+      "0x58bd2899a19d484da9be86a59d30c7088d454510": 0,
+      "0x34cc8c4cf5fd9d7ee1c71760c27113555ef05c20": 0,
+      "0x43c2befd3b5211cc4cb0caa6c7e8b2a88a8e4977": 0,
+      "0xa75e00828fe9e0709af7ec3ae24988572b5174cd": 0,
+      "0xb5294451940597fc1042cc347a9c1f624f787e04": 0,
+      "0x186401a296785e4f3abc1359d1657a86321e3785": 0,
+      "0x730d1c42469084210443188c56ab9d586becb4ea": 0,
+      "0x542d588511a0cb7fbf178aead2c23ff98c0d2e3f": 0,
+      "0xc0938b7844ee6c184876681693686b7a4d33ccae": 0,
+      "0xc35bbb22461528ddc214b68f6a52542a8c97a1b2": 0,
+      "0x15ded7c6708b282441a99fada90b427ac3523375": 0,
+      "0xc20f10f391749c9a9c3dadd68c01be555817c301": 0,
+      "0xcfff607c2ace30bf467ec7ec85c8033127d7c875": 0,
+      "0x6c048c74d972130233f97342f4cacff096083f79": 0,
+      "0x049d5242548675992aaa7e99172c65ea0f1f52ca": 0,
+      "0xe55ced81314edf295594fecc1ed5f27d5d3b2eae": 4,
+      "0xa96ba2ecacbcc0e986313cbe6d061798d983786f": 0,
+      "0x798c87dc6f9ce1df9944a42c522013f22809397c": 0,
+      "0x5564845971a5dd11f480c3329b349286016492ab": 0,
+      "0x30588cfbce27269d4e76128c7ed934e270c9c927": 0,
+      "0xc8e6a46c8779eacabc76e2abc2335e02f220d0cd": 0,
+      "0xe3f1e3a27561fd3ad6c0036ce0a41ac7932316b7": 0,
+      "0x4ef88335a30c10d29ea96ecb43bb3c0528476cac": 0,
+      "0x269c3cf1d6c3c556fe9ab120f2c400721d82f682": 0,
+      "0x9cb87807c0eb07ae2f2376e8bb4a2d92cdb366b9": 0,
+      "0x67d16b3e18668ec0239fbd6f97012bb3fa8858d6": 0,
+      "0x14f62f995a6036aeed3620302968d9cd47340071": 0,
+      "0xb1c1dc002e3401a85396161e5e228d7750702864": 0
+    },
+    "standings": [
+      {
+        "wallet": "0xe55ced81314edf295594fecc1ed5f27d5d3b2eae",
+        "invitees": 4,
+        "weeklyInvitees": 0,
+        "orbs": 1
+      }
+    ]
+  },
+  "updatedAt": "2026-11-28T15:24:25Z"
 }

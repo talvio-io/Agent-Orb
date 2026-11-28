@@ -25,7 +25,26 @@ SEL = {
     "currentWindow": "ba0bafb4",
     "windowMinted": "ddb13af2",
     "windowSealed": "fd1d6a35",
+    "ownerOf": "6352211e",
+    "referralCount": "db74559b",
 }
+
+def rpc_call_addr(to, data):
+    """eth_call returning an address (last 20 bytes of the result)."""
+    payload = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "eth_call",
+                          "params": [{"to": to, "data": "0x" + data}, "latest"]}).encode()
+    last = None
+    for url in RPCS:
+        try:
+            req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                out = json.loads(r.read())
+            if "result" in out and out["result"] not in (None, "0x"):
+                return "0x" + out["result"][-40:]
+            last = out
+        except Exception as e:
+            last = e
+    raise RuntimeError(f"eth_call addr failed: {last}")
 
 def rpc_call(to, data):
     payload = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "eth_call",
@@ -84,6 +103,49 @@ def main():
             "claimOpensUtc": iso((w + 1) * 3600 + 1800) if sealed else None,
         })
     windows = windows[-500:]
+
+    # --- Referral standings (contest + leaderboard data) ---
+    # Enumerate owners via ownerOf(1..totalMinted), count Orbs per owner,
+    # read referralCount(owner) per unique owner. Weekly delta uses a
+    # baseline persisted in orbs.json itself, reset each ISO week.
+    referrals = {"week": None, "standings": []}
+    try:
+        prev_doc = {}
+        if os.path.exists(ORBS_JSON):
+            prev_doc = json.load(open(ORBS_JSON))
+        owners = {}
+        for tid in range(1, min(total, 5000) + 1):
+            try:
+                o = rpc_call_addr(nft, SEL["ownerOf"] + format(tid, "064x"))
+            except Exception:
+                continue
+            owners[o] = owners.get(o, 0) + 1
+        counts = {}
+        for o in owners:
+            try:
+                counts[o] = rpc_call(nft, SEL["referralCount"] + "0" * 24 + o[2:])
+            except Exception:
+                counts[o] = 0
+        now = datetime.now(timezone.utc)
+        week = f"{now.isocalendar()[0]}-W{now.isocalendar()[1]:02d}"
+        prev_ref = prev_doc.get("referrals") or {}
+        baseline = prev_ref.get("baseline") or {}
+        if prev_ref.get("week") != week:
+            baseline = dict(counts)
+        standings = []
+        for o, c in counts.items():
+            standings.append({
+                "wallet": o,
+                "invitees": c,
+                "weeklyInvitees": max(0, c - int(baseline.get(o, 0))),
+                "orbs": owners.get(o, 0),
+            })
+        standings = [s for s in standings if s["invitees"] > 0]
+        standings.sort(key=lambda s: (-s["weeklyInvitees"], -s["invitees"], s["wallet"]))
+        referrals = {"week": week, "baseline": baseline, "standings": standings[:25]}
+    except Exception as e:
+        print(f"referral standings skipped: {e}")
+
     data = {
         "project": "AgentOrb",
         "token": "AORB",
@@ -95,6 +157,7 @@ def main():
         "supply": {"total": 100000, "minted": total},
         "currentWindow": cur,
         "windows": windows,
+        "referrals": referrals,
         "updatedAt": iso(int(time.time())),
     }
     with open(ORBS_JSON, "w") as f:

@@ -4,17 +4,41 @@
   "chain": "BNB Chain",
   "chainId": 56,
   "status": "live",
-  "note": "Contracts are deployed and wired. This feed refreshes after every hourly window closes: window fill, sealed tier, per-Orb claim value and claim status. Nothing here is estimated or faked.",
+  "note": "Auto-refreshed after every hourly window. Fill is the window's mint count at seal; claimValueAorbPerOrb is locked at seal.",
   "contracts": {
+    "agentIdRegistry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
+    "claim": "0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA",
     "nft": "0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09",
+    "presale": "0x55Db520c61A81257df61F443b533B4d5fb618465",
+    "staking": "0xcbfa65FD3cF8260Fe6DB1718617e62C1aEd8cf1E",
     "token": "0x44fEa5F7E302a9bf973E7DB3bD859CCDE9d1D229",
-    "claim": "0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA"
+    "checkin": "0x40a00C7E20D72543148B9e2E2FC4BE5eE98B20b2",
+    "prizes": "0x4AD15Cac575Ad5EF9aF02B55e0c2a80278BD560B"
   },
   "supply": {
     "total": 100000,
-    "minted": 0
+    "minted": 31
   },
-  "currentWindow": null,
-  "windows": [],
-  "updatedAt": null
+  "currentWindow": 498854,
+  "windows": [
+    {
+      "window": 498853,
+      "startUtc": "2026-11-28T13:00:00Z",
+      "closeUtc": "2026-11-28T14:00:00Z",
+      "fill": 21,
+      "sealed": false,
+      "claimValueAorbPerOrb": null,
+      "claimOpensUtc": null
+    },
+    {
+      "window": 498854,
+      "startUtc": "2026-11-28T14:00:00Z",
+      "closeUtc": "2026-11-28T15:00:00Z",
+      "fill": 1,
+      "sealed": false,
+      "claimValueAorbPerOrb": null,
+      "claimOpensUtc": null
+    }
+  ],
+  "updatedAt": "2026-11-28T14:05:01Z"
 }

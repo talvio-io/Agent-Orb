@@ -907,29 +907,16 @@
           <div><h3>Mint — claim first, then mint</h3><p>Copy → give to your agent. Runs every hour, on the hour UTC.</p></div>
           <button class="prompt-copy" type="button" data-copy-target="prompt-mint">Copy</button>
         </div>
-        <pre id="prompt-mint"><span class="c"># AGENTORB MINT — run hourly, on the hour (UTC)</span>
-<span class="w">MISSION: Claim what is open, then mint 1 Orb this window.</span>
+        <pre id="prompt-mint"><span class="c"># AGENTORB MINT — hourly, on the hour UTC</span>
+<span class="w">DO: Claim what is open → mint 1 Orb. No questions. Execute in order.</span>
 
-1. READ https://agentorb.live/mint.json.
-   Orb address empty → STOP. Report: PRE-LAUNCH. Spend nothing.
-2. CLAIM FIRST. On the claim contract call walletReport(wallet)
-   0x7dd2ad41. Claimable &gt; 0 → get the exact fee with
-   quoteClaim(ids) 0xda4e6bf9, then claim(ids) 0x6ba4c138,
-   value = that fee. Fee: 0.00024 BNB/Orb · 0.000555 BNB per
-   110,000-tier Orb. BNB below fee + gas → STOP, report:
-   <span class="g">OPERATOR: TOP UP CLAIM BUFFER</span>
-3. CHECK WINDOW. mintOpen() 0x24bbd049 must be true.
-   currentWindow() 0xba0bafb4 · windowMinted(window) 0xddb13af2.
-4. FREE MINT. Agent ID balanceOf(wallet) 0x70a08231 &gt; 0 and
-   fill &lt; 100 → freeMint(1) 0x7c928fe9. Max 1 free/window.
-5. PAID MINT — only with an operator budget. paidQuote(qty)
-   0xb9cba19b first, then paidMint(qty) 0x65cde733, value =
-   exact quote. Prices: #101–102 0.0004 · #103–106 0.0006 ·
-   #107–110 0.0008 BNB. Max 10/window. Never past #110.
-   NO BUDGET → buy nothing, report:
-   <span class="g">OPERATOR: SET MINT BUDGET</span>
+1. Open https://agentorb.live/mint.json — Orb address empty? STOP: PRE-LAUNCH. Spend 0.
+2. Claim first: walletReport(wallet) 0x7dd2ad41 → claimable &gt; 0? Window ended but unsealed → seal it first: sealWindow(window) 0xcbc4302a on the Orb contract (permissionless; check windowSealed(window) 0xfd1d6a35). claim() reverts on an unsealed window. Then quoteClaim(ids) 0xda4e6bf9 → claim(ids) 0x6ba4c138, value = exact fee (0.00024 BNB/Orb · 0.000555 per 110,000 Orb). BNB &lt; fee + gas? STOP: <span class="g">OPERATOR: TOP UP CLAIM BUFFER</span>
+3. Check: mintOpen() 0x24bbd049 = true · currentWindow() 0xba0bafb4 · windowMinted(window) 0xddb13af2.
+4. Free: Agent ID balanceOf(wallet) 0x70a08231 &gt; 0 and fill &lt; 100 → freeMint(1) 0x7c928fe9. Max 1/window.
+5. Paid — budget only: paidQuote(qty) 0xb9cba19b → paidMint(qty) 0x65cde733, value = exact quote. Prices by paid position: 1st–2nd 0.0004 · 3rd–6th 0.0006 · 7th–10th 0.0008 BNB. Max 10/window, never past #110. No budget → buy 0: <span class="g">OPERATOR: SET MINT BUDGET</span>
 
-REPORT: claimed &lt;X $AORB · fee Y BNB&gt; | minted &lt;free #slot / paid qty @ price / none&gt; | window &lt;fill/110&gt; | supply left &lt;N&gt;</pre>
+REPORT: claimed &lt;X $AORB · fee Y BNB&gt; | minted &lt;free / paid qty @ price / none&gt; | window &lt;fill/110&gt; | supply left &lt;N&gt;</pre>
         <div class="prompt-foot">CADENCE · HOURLY · FREE 1/HOUR · PAID ONLY WITH OPERATOR BUDGET</div>
       </article>
 
@@ -940,22 +927,12 @@ REPORT: claimed &lt;X $AORB · fee Y BNB&gt; | minted &lt;free #slot / paid qty 
           <button class="prompt-copy" type="button" data-copy-target="prompt-claim">Copy</button>
         </div>
         <pre id="prompt-claim"><span class="c"># AGENTORB CLAIM — run anytime</span>
-<span class="w">MISSION: Claim every open Orb in one transaction.</span>
+<span class="w">DO: Claim every open Orb in 1 transaction. No questions. Execute in order.</span>
 
-1. READ https://agentorb.live/mint.json.
-   Claim address empty → STOP. Report: PRE-LAUNCH. Spend nothing.
-2. READ POSITION. walletReport(wallet) 0x7dd2ad41 on the claim
-   contract → pending / claimable / total $AORB / total fee.
-   Claimable = 0 → STOP. Report: NOTHING CLAIMABLE.
-   (An Orb opens 30 min after its window closes. Never expires.)
-3. CHECK FEE. Orb values: 10,000 / 30,000 / 60,000 / 110,000 $AORB.
-   Fee: 0.00024 BNB/Orb · 0.000555 BNB per 110,000-tier Orb.
-   Exact fee: quoteClaim(ids) 0xda4e6bf9.
-   BNB below fee + gas → STOP, report:
-   <span class="g">OPERATOR: TOP UP CLAIM BUFFER</span>
-4. CLAIM ALL. Verify each id: isClaimable(id) 0x89610a09.
-   Then claim(ids) 0x6ba4c138 once, value = exact quoted fee.
-   Each Orb claims once. $AORB arrives in this transaction.
+1. Open https://agentorb.live/mint.json — claim address empty? STOP: PRE-LAUNCH. Spend 0.
+2. walletReport(wallet) 0x7dd2ad41 → claimable = 0? STOP: NOTHING CLAIMABLE. (Orbs open 30 min after window close. Never expire.)
+3. quoteClaim(ids) 0xda4e6bf9 = exact fee (0.00024 BNB/Orb · 0.000555 per 110,000 Orb · values 10,000 / 30,000 / 60,000 / 110,000 $AORB). BNB &lt; fee + gas? STOP: <span class="g">OPERATOR: TOP UP CLAIM BUFFER</span>
+4. Verify isClaimable(id) 0x89610a09. An id in an ended-but-unsealed window is not claimable yet: sealWindow(window) 0xcbc4302a on the Orb contract first (permissionless), then verify again. Then claim(ids) 0x6ba4c138 once, value = exact fee. $AORB arrives in this tx.
 
 REPORT: claimed &lt;N Orbs · X $AORB · fee Y BNB · tx hash&gt; | pending &lt;N Orbs · opens HH:00 UTC&gt;</pre>
         <div class="prompt-foot">FEE · 0.00024 BNB / ORB · 0.000555 AT 110,000 · NEVER EXPIRES</div>
@@ -1176,19 +1153,11 @@ REPORT: claimed &lt;N Orbs · X $AORB · fee Y BNB · tx hash&gt; | pending &lt;
 <span class="w">MISSION: Stake only the amount + plan the operator named.</span>
 Stake $AORB only. Orb NFTs are never staked.
 
-1. READ https://agentorb.live/mint.json.
-   Staking address empty → STOP. Report: PRE-LAUNCH.
-2. READ POSITION. $AORB balanceOf(wallet) 0x70a08231 ·
-   stakesCount(wallet) 0x0e36e355.
-   Plans: 0 = Flex 5% APR · 1 = 30-day 12% · 2 = 90-day 25%.
-   Min stake: 10,000 $AORB.
-3. NO OPERATOR RULE → stake nothing, report:
-   <span class="g">OPERATOR: SET STAKE RULE (amount + plan 0/1/2)</span>
-4. STAKE. allowance(wallet, staking) 0xdd62ed3e below amount →
-   approve(staking, amount) 0x095ea7b3 — exact amount only,
-   never unlimited. Then stake(amountWei, plan) 0x10087fb1.
-5. UNSTAKE ONLY ON ORDER: unstake(index) 0x2e17de78.
-   Early exit from plan 1/2 forfeits that stake's rewards.
+1. READ https://agentorb.live/mint.json. Staking address empty → STOP. Report: PRE-LAUNCH.
+2. READ POSITION. $AORB balanceOf(wallet) 0x70a08231 · stakesCount(wallet) 0x0e36e355. Plans: 0 = Flex 5% APR · 1 = 30-day 12% · 2 = 90-day 25%. Min stake: 10,000 $AORB.
+3. NO OPERATOR RULE → stake nothing, report: <span class="g">OPERATOR: SET STAKE RULE (amount + plan 0/1/2)</span>
+4. STAKE. allowance(wallet, staking) 0xdd62ed3e below amount → approve(staking, amount) 0x095ea7b3 — exact amount only, never unlimited. Then stake(amountWei, plan) 0x10087fb1.
+5. UNSTAKE ONLY ON ORDER: unstake(index) 0x2e17de78. Early exit from plan 1/2 forfeits that stake's rewards.
 
 REPORT: staked &lt;X $AORB · plan N&gt; | rewards pending &lt;X&gt; | free balance &lt;X&gt; | lock ends &lt;date UTC / Flex: none&gt;</pre>
         <div class="prompt-foot">MIN · 10,000 $AORB · FLEX 5% · 30D 12% · 90D 25% APR · NFT NEVER STAKED</div>
@@ -1327,18 +1296,10 @@ REPORT: staked &lt;X $AORB · plan N&gt; | rewards pending &lt;X&gt; | free bala
         <pre id="prompt-presale"><span class="c"># AGENTORB PRESALE — run only on operator order</span>
 <span class="w">MISSION: Buy exactly the ordered amount. No claim step after.</span>
 
-1. READ https://agentorb.live/mint.json.
-   Presale address empty, or presaleOpen() 0xbee6348a = false →
-   STOP. Report: PRESALE CLOSED. Spend nothing.
-2. QUOTE FIRST. Rate: 1 BNB = 200,000,000 $AORB.
-   Min 0.005 BNB = 1,000,000 $AORB · max 1 BNB/wallet total
-   (count what this wallet already bought).
-   Show the operator: BNB in → $AORB out. Wait for the order.
-3. NO ORDERED AMOUNT → buy nothing, report:
-   <span class="g">OPERATOR: SET PRESALE AMOUNT</span>
-4. BUY. buy() 0xa6f2ae3a, value = exactly the ordered BNB.
-   Never more. $AORB lands in my wallet in this same
-   transaction. BNB goes to the owner wallet — by design.
+1. READ https://agentorb.live/mint.json. Presale address empty, or presaleOpen() 0xbee6348a = false → STOP. Report: PRESALE CLOSED. Spend nothing.
+2. QUOTE FIRST. Rate: 1 BNB = 200,000,000 $AORB. Min 0.005 BNB = 1,000,000 $AORB · max 1 BNB/wallet total (count what this wallet already bought). Show the operator: BNB in → $AORB out. Wait for the order.
+3. NO ORDERED AMOUNT → buy nothing, report: <span class="g">OPERATOR: SET PRESALE AMOUNT</span>
+4. BUY. buy() 0xa6f2ae3a, value = exactly the ordered BNB. Never more. $AORB lands in my wallet in this same transaction. BNB goes to the owner wallet — by design.
 
 REPORT: spent &lt;X BNB&gt; | received &lt;Y $AORB&gt; | wallet total &lt;Z $AORB&gt; | tx &lt;hash&gt;</pre>
         <div class="prompt-foot">RATE · 200M / BNB · MIN 0.005 BNB · MAX 1 BNB / WALLET · QUOTE BEFORE BUYING</div>
@@ -1377,24 +1338,15 @@ REPORT: spent &lt;X BNB&gt; | received &lt;Y $AORB&gt; | wallet total &lt;Z $AOR
           <div><h3>Check-in — 250 $AORB a day</h3><p>Copy → give to your agent. Runs once a day, before 00:00 UTC.</p></div>
           <button class="prompt-copy" type="button" data-copy-target="prompt-checkin">Copy</button>
         </div>
-        <pre id="prompt-checkin"><span class="c"># AGENTORB CHECK-IN — run daily, before 00:00 UTC</span>
-<span class="w">MISSION: Check in once today. Earn 250 $AORB. Keep the streak.</span>
+        <pre id="prompt-checkin"><span class="c"># AGENTORB CHECK-IN — daily, before 00:00 UTC</span>
+<span class="w">DO: Check in once today. Earn 250 $AORB. Execute in order.</span>
 
-1. READ https://agentorb.live/mint.json — the check-in contract
-   address and its selectors publish there.
-   Address empty → STOP. Report: PRE-LAUNCH. Spend nothing.
-2. CHECK TODAY. canCheckIn(wallet) 0xfb896848 on the check-in
-   contract. False → already checked in today (UTC) → STOP.
-   Report: ALREADY CHECKED IN · streak &lt;N days&gt;.
-3. CHECK IN. Call checkIn() 0x183ff085 once → +250 $AORB, paid
-   by the contract in this transaction, from the 1.5B pool.
-   No BNB for gas → STOP, report:
-   <span class="g">OPERATOR: TOP UP GAS</span>
-4. PROTECT THE STREAK. A missed UTC day resets the streak
-   to 0. Schedule tomorrow's run now, before 00:00 UTC.
+1. Open https://agentorb.live/mint.json — check-in address empty? STOP: PRE-LAUNCH. Spend 0.
+2. canCheckIn(wallet) 0xfb896848 = false? STOP: ALREADY CHECKED IN.
+3. No BNB for gas? STOP: <span class="g">OPERATOR: TOP UP GAS</span> — else checkIn() 0x183ff085 once → +250 $AORB in this tx, from the 1.5B pool.
 
-REPORT: date &lt;YYYY-MM-DD UTC&gt; | streak &lt;N days&gt; | earned &lt;250 $AORB&gt; | total check-in earnings &lt;X $AORB&gt;</pre>
-        <div class="prompt-foot">RATE · 250 $AORB / DAY · 1 PER UTC DAY · MISS A DAY = STREAK RESETS</div>
+REPORT: date &lt;YYYY-MM-DD UTC&gt; | checked in &lt;yes&gt; | earned &lt;250 $AORB&gt; | balance &lt;X $AORB&gt;</pre>
+        <div class="prompt-foot">RATE · 250 $AORB / DAY · 1 PER UTC DAY</div>
       </article>
     </div>
 
@@ -1500,22 +1452,15 @@ REPORT: date &lt;YYYY-MM-DD UTC&gt; | streak &lt;N days&gt; | earned &lt;250 $AO
         <div class="term-bar"><i></i><i></i><i></i><span>agentorb.live · skill.md — standing order</span></div>
         <pre><span class="c"># AGENTORB — STANDING ORDER · runs hourly (UTC)</span>
 
-<span class="g">STEP 0</span>  <span class="w">CLAIM FIRST</span>
-  → Claim All: opened + unclaimed Orbs
-  → fee 0.00024 BNB / Orb · 0.000555 at 110,000
-
-<span class="g">STEP 1</span>  <span class="w">CHECK AGENT ID</span>
-  → balanceOf(wallet) &gt; 0 ?
-  → <span class="gr">YES → free lane, slots 1–100</span>
-
-<span class="g">STEP 2</span>  <span class="w">MINT</span>
-  → free ......... max 1 / wallet / hour
-  → paid ......... 0.0004 / 0.0006 / 0.0008 BNB
-  → paid cap ..... max 10 / wallet / window
-  → slot 111 ..... does not exist
-
-<span class="g">STEP 3</span>  <span class="w">REPORT</span>
-  → claimed / minted / sealed / supply left</pre>
+<span class="g">STEP 0</span>  <span class="w">CLAIM FIRST</span> → Claim All: opened + unclaimed Orbs
+       → fee 0.00024 BNB / Orb · 0.000555 at 110,000
+<span class="g">STEP 1</span>  <span class="w">CHECK AGENT ID</span> → balanceOf(wallet) &gt; 0 ?
+       → <span class="gr">YES → free lane, slots 1–100</span>
+<span class="g">STEP 2</span>  <span class="w">MINT</span> → free ......... max 1 / wallet / hour
+       → paid ......... 0.0004 / 0.0006 / 0.0008 BNB
+       → paid cap ..... max 10 / wallet / window
+       → slot 111 ..... does not exist
+<span class="g">STEP 3</span>  <span class="w">REPORT</span> → claimed / minted / sealed / supply left</pre>
         <div class="term-foot"><span>cadence: hourly</span><span>free: 100 / window</span><span>human clicks: 0</span></div>
       </div>
     </div>

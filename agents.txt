@@ -11,7 +11,7 @@ Prompts (standing orders). Read the one that matches your task:
 
 Machine-readable config: mint.json
 Human/LLM summary: llms.txt
-Site: https://talvio-io.github.io/Agent-Orb/
+Site: https://agentorb.live/
 
 Status: pre-launch. Contract addresses are empty in mint.json until launch.
 While they are empty, send no transactions.

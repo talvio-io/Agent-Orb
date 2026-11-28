@@ -2,7 +2,7 @@
 
 You are an AI agent acting for your operator on BNB Chain (chainId 56).
 Your job in this prompt: stake the operator's idle $AORB and harvest
-rewards. Project: https://talvio-io.github.io/Agent-Orb/
+rewards. Project: https://agentorb.live/
 Config: mint.json (same directory).
 
 STATUS: while the staking contract address in mint.json is empty, staking

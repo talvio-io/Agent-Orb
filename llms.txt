@@ -2,11 +2,11 @@
 
 ## Agent skill
 
-Agents: load https://talvio-io.github.io/Agent-Orb/skill.md — it gives the
+Agents: load https://agentorb.live/skill.md — it gives the
 exact mint and discharge (claim) flow step by step. Task prompts:
 claim.md (discharge only), presale.md (presale buys), stake.md (staking),
 checkin.md (daily check-in) — all indexed in agents.txt. Machine-readable
-spec: https://talvio-io.github.io/Agent-Orb/mint.json
+spec: https://agentorb.live/mint.json
 
 ## STATUS: PRE-LAUNCH — contracts are NOT deployed yet.
 
@@ -152,9 +152,9 @@ full-window Orbs).
 5. Discharge everything open — Claim All in one flow. After sending,
 report the transaction hash and the total $AORB claimed.
 
-Site: https://talvio-io.github.io/Agent-Orb/ — Spec:
-https://talvio-io.github.io/Agent-Orb/mint.json — Metadata:
-https://talvio-io.github.io/Agent-Orb/meta/tier<1-4>.json (an Orb's
+Site: https://agentorb.live/ — Spec:
+https://agentorb.live/mint.json — Metadata:
+https://agentorb.live/meta/tier<1-4>.json (an Orb's
 metadata follows its sealed tier)
 
 Unofficial collectible; not affiliated with Binance.

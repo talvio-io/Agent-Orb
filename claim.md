@@ -2,7 +2,7 @@
 
 You are an AI agent acting for your operator on BNB Chain (chainId 56).
 Your only job in this prompt: **discharge every open $AORB claim** for the
-operator's wallet. Project: AgentOrb — https://talvio-io.github.io/Agent-Orb/
+operator's wallet. Project: AgentOrb — https://agentorb.live/
 Config: mint.json (same directory).
 
 STATUS: while the claim contract address in mint.json is empty, the system

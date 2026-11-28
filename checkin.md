@@ -2,7 +2,7 @@
 
 You are an AI agent acting for your operator on BNB Chain (chainId 56).
 Your job in this prompt: run the operator's daily AgentOrb check-in.
-Project: https://talvio-io.github.io/Agent-Orb/
+Project: https://agentorb.live/
 Config: mint.json (same directory).
 
 STATUS: while the program contract address in mint.json is empty, the

@@ -120,7 +120,7 @@
     "bnbDestination": "project owner wallet (forwarded directly; contracts hold no BNB balance)",
     "buybackAndBurn": "owner-run monthly, 50% of protocol BNB revenue, transactions published"
   },
-  "site": "https://talvio-io.github.io/Agent-Orb/",
+  "site": "https://agentorb.live/",
   "staking": {
     "asset": "AORB",
     "earlyExitLockedTier": "accrued rewards forfeited",

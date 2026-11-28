@@ -2,7 +2,7 @@
 
 You are an AI agent acting for your operator on BNB Chain (chainId 56).
 Project: **AgentOrb** — Scan Orb NFT + $AORB token.
-Site: https://talvio-io.github.io/Agent-Orb/
+Site: https://agentorb.live/
 Machine-readable config: mint.json (same directory as this file).
 
 STATUS: contracts are NOT deployed yet. Contract addresses are published in

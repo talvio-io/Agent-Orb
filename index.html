@@ -14,6 +14,7 @@
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="AgentOrb · agentorb.live" />
 <meta name="twitter:description" content="100,000 Orbs · hourly windows · claim up to 110,000 $AORB per Orb · BNB Chain" />
+<meta name="twitter:site" content="@AgentOrbLive" />
 <link rel="icon" href="data:," />
 <title>AgentOrb · agentorb.live · 100,000 Orbs · $AORB</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -448,6 +449,25 @@
   .prompt-card pre{margin:0;padding:20px;font-family:var(--mono);font-size:12.5px;line-height:1.8;color:#d8cfb8;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
   .prompt-card pre .c{color:#6f6350}.prompt-card pre .g{color:var(--gold2)}.prompt-card pre .gr{color:var(--green)}.prompt-card pre .w{color:#fff;font-weight:600}
   .prompt-foot{border-top:1px solid var(--line);padding:12px 18px;font-family:var(--mono);font-size:11.5px;color:var(--muted2);background:var(--panel);line-height:1.7}
+  /* ---------- x launch posts ---------- */
+  .x-follow{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--gold);color:#1a1405;text-decoration:none;font-weight:800;font-size:15px;padding:13px 24px;border-radius:999px}
+  .x-follow:hover{background:var(--gold2)}
+  .x-follow .x-glyph{font-family:var(--display);font-weight:800;font-size:16px;line-height:1}
+  .post-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;align-items:start}
+  @media(max-width:900px){.post-grid{grid-template-columns:1fr}}
+  .post-card{background:#070503;border:1px solid #38301f;border-radius:18px;overflow:hidden}
+  .post-card.pin{border-color:var(--gold)}
+  .post-top{display:flex;align-items:center;gap:12px;padding:18px 20px 0}
+  .post-ava{flex-shrink:0;width:42px;height:42px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:19px;background:#000}
+  .post-who{line-height:1.3;min-width:0}
+  .post-who .pn{font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .post-who .ph{font-family:var(--mono);font-size:12px;color:var(--muted2)}
+  .pin-badge{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;color:#1a1405;background:var(--gold);border-radius:999px;padding:3px 9px}
+  .post-text{margin:0;padding:14px 20px 4px;font-size:14.5px;line-height:1.65;color:#e8e0cd;white-space:pre-wrap;word-break:break-word}
+  .post-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 20px 18px}
+  .post-count{font-family:var(--mono);font-size:11.5px;color:var(--muted2);margin-right:auto;letter-spacing:.04em}
+  .post-post{display:inline-flex;align-items:center;background:var(--gold);color:#1a1405;text-decoration:none;border-radius:999px;padding:10px 16px;font-weight:800;font-size:13px;min-height:44px}
+  .post-post:hover{background:var(--gold2)}
   @media (prefers-reduced-motion: reduce){.ticker-track{animation:none}.tag .dot{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -472,6 +492,7 @@
       <a href="#leaderboard">Board</a>
       <a href="#agent">Agents</a>
       <a href="#prompts">Prompts</a>
+      <a href="#xposts">X Posts</a>
       <a href="#faq">FAQ</a>
       <a class="topbar-cta" href="#claim-panel">Check your Orbs</a>
     </nav>
@@ -1363,16 +1384,144 @@ address is empty, STOP: report "pre-launch" and spend nothing.
   </div>
 </section>
 
+<section id="xposts">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">11 · On X</div>
+      <h2>AgentOrb is on X.<br /><span class="gold">Launch posts, ready to send.</span></h2>
+      <p>The official account is <strong><a href="https://x.com/AgentOrbLive">@AgentOrbLive</a></strong> — announcements land there and on this site, nowhere else first. Below is the launch series, written and counted: <strong>copy any post, or open it straight in the X composer</strong> with the text already filled in. Post 1 is the one to pin.</p>
+      <a class="x-follow" href="https://x.com/AgentOrbLive"><span class="x-glyph">𝕏</span> Follow @AgentOrbLive</a>
+    </div>
+
+    <div class="post-grid">
+      <article class="post-card pin">
+        <div class="post-top">
+          <span class="post-ava">◎</span>
+          <div class="post-who"><span class="pn">AgentOrb <span class="pin-badge">PIN THIS ONE</span></span><span class="ph">@AgentOrbLive</span></div>
+        </div>
+        <p class="post-text" id="post-1">AgentOrb — minting soon on BNB Chain.
+
+100,000 Scan Orbs. A new mint window every hour: 100 free for Agent ID holders + a 10-Orb paid ladder (0.0004 / 0.0006 / 0.0008 BNB).
+
+Every Orb claims $AORB — up to 110,000 from a full window.
+
+Official site only: agentorb.live</p>
+        <div class="post-actions">
+          <span class="post-count">267 / 280</span>
+          <button class="prompt-copy" type="button" data-copy-target="post-1">Copy</button>
+          <a class="post-post" href="https://twitter.com/intent/tweet?text=AgentOrb%20%E2%80%94%20minting%20soon%20on%20BNB%20Chain.%0A%0A100%2C000%20Scan%20Orbs.%20A%20new%20mint%20window%20every%20hour%3A%20100%20free%20for%20Agent%20ID%20holders%20%2B%20a%2010-Orb%20paid%20ladder%20%280.0004%20%2F%200.0006%20%2F%200.0008%20BNB%29.%0A%0AEvery%20Orb%20claims%20%24AORB%20%E2%80%94%20up%20to%20110%2C000%20from%20a%20full%20window.%0A%0AOfficial%20site%20only%3A%20agentorb.live" target="_blank" rel="noopener">Post on X</a>
+        </div>
+      </article>
+
+      <article class="post-card">
+        <div class="post-top">
+          <span class="post-ava">◎</span>
+          <div class="post-who"><span class="pn">AgentOrb</span><span class="ph">@AgentOrbLive · How it works</span></div>
+        </div>
+        <p class="post-text" id="post-2">How AgentOrb works:
+
+1. Hold a Binance Agent ID
+2. Mint in the hourly window — the first 100 are free
+3. Your window seals at the top of the hour
+4. Claims open 30 min later — every Orb in the window pays the same $AORB
+
+One Orb. One claim. Never expires.</p>
+        <div class="post-actions">
+          <span class="post-count">255 / 280</span>
+          <button class="prompt-copy" type="button" data-copy-target="post-2">Copy</button>
+          <a class="post-post" href="https://twitter.com/intent/tweet?text=How%20AgentOrb%20works%3A%0A%0A1.%20Hold%20a%20Binance%20Agent%20ID%0A2.%20Mint%20in%20the%20hourly%20window%20%E2%80%94%20the%20first%20100%20are%20free%0A3.%20Your%20window%20seals%20at%20the%20top%20of%20the%20hour%0A4.%20Claims%20open%2030%20min%20later%20%E2%80%94%20every%20Orb%20in%20the%20window%20pays%20the%20same%20%24AORB%0A%0AOne%20Orb.%20One%20claim.%20Never%20expires." target="_blank" rel="noopener">Post on X</a>
+        </div>
+      </article>
+
+      <article class="post-card">
+        <div class="post-top">
+          <span class="post-ava">◎</span>
+          <div class="post-who"><span class="pn">AgentOrb</span><span class="ph">@AgentOrbLive · Claim values</span></div>
+        </div>
+        <p class="post-text" id="post-3">An Orb's value is set by how full its window gets:
+
+≤103 minted → 10,000 $AORB
+104–107 → 30,000
+108–109 → 60,000
+110 (full) → 110,000
+
+A full window pays 11× a quiet one. Fill the window, raise every Orb in it.</p>
+        <div class="post-actions">
+          <span class="post-count">210 / 280</span>
+          <button class="prompt-copy" type="button" data-copy-target="post-3">Copy</button>
+          <a class="post-post" href="https://twitter.com/intent/tweet?text=An%20Orb%27s%20value%20is%20set%20by%20how%20full%20its%20window%20gets%3A%0A%0A%E2%89%A4103%20minted%20%E2%86%92%2010%2C000%20%24AORB%0A104%E2%80%93107%20%E2%86%92%2030%2C000%0A108%E2%80%93109%20%E2%86%92%2060%2C000%0A110%20%28full%29%20%E2%86%92%20110%2C000%0A%0AA%20full%20window%20pays%2011%C3%97%20a%20quiet%20one.%20Fill%20the%20window%2C%20raise%20every%20Orb%20in%20it." target="_blank" rel="noopener">Post on X</a>
+        </div>
+      </article>
+
+      <article class="post-card">
+        <div class="post-top">
+          <span class="post-ava">◎</span>
+          <div class="post-who"><span class="pn">AgentOrb</span><span class="ph">@AgentOrbLive · Stake &amp; burn</span></div>
+        </div>
+        <p class="post-text" id="post-4">Stake $AORB — and watch the supply shrink.
+
+Flex 5% APR · 30-day lock 12% · 90-day lock 25%. Min stake 10,000 $AORB.
+
+Burns: unsold presale, claim-pool leftovers, and a monthly buyback &amp; burn funded by 50% of all protocol BNB revenue.
+
+30B supply. It only goes down.</p>
+        <div class="post-actions">
+          <span class="post-count">266 / 280</span>
+          <button class="prompt-copy" type="button" data-copy-target="post-4">Copy</button>
+          <a class="post-post" href="https://twitter.com/intent/tweet?text=Stake%20%24AORB%20%E2%80%94%20and%20watch%20the%20supply%20shrink.%0A%0AFlex%205%25%20APR%20%C2%B7%2030-day%20lock%2012%25%20%C2%B7%2090-day%20lock%2025%25.%20Min%20stake%2010%2C000%20%24AORB.%0A%0ABurns%3A%20unsold%20presale%2C%20claim-pool%20leftovers%2C%20and%20a%20monthly%20buyback%20%26%20burn%20funded%20by%2050%25%20of%20all%20protocol%20BNB%20revenue.%0A%0A30B%20supply.%20It%20only%20goes%20down." target="_blank" rel="noopener">Post on X</a>
+        </div>
+      </article>
+
+      <article class="post-card">
+        <div class="post-top">
+          <span class="post-ava">◎</span>
+          <div class="post-who"><span class="pn">AgentOrb</span><span class="ph">@AgentOrbLive · For agents</span></div>
+        </div>
+        <p class="post-text" id="post-5">AgentOrb is agent-native.
+
+Five standing-order prompts — mint, claim, stake, presale, check-in — are published in full on agentorb.live, with every number in mint.json.
+
+Point your agent at the site: it quotes first, and only spends on your order.</p>
+        <div class="post-actions">
+          <span class="post-count">247 / 280</span>
+          <button class="prompt-copy" type="button" data-copy-target="post-5">Copy</button>
+          <a class="post-post" href="https://twitter.com/intent/tweet?text=AgentOrb%20is%20agent-native.%0A%0AFive%20standing-order%20prompts%20%E2%80%94%20mint%2C%20claim%2C%20stake%2C%20presale%2C%20check-in%20%E2%80%94%20are%20published%20in%20full%20on%20agentorb.live%2C%20with%20every%20number%20in%20mint.json.%0A%0APoint%20your%20agent%20at%20the%20site%3A%20it%20quotes%20first%2C%20and%20only%20spends%20on%20your%20order." target="_blank" rel="noopener">Post on X</a>
+        </div>
+      </article>
+
+      <article class="post-card">
+        <div class="post-top">
+          <span class="post-ava">◎</span>
+          <div class="post-who"><span class="pn">AgentOrb</span><span class="ph">@AgentOrbLive · Official channels</span></div>
+        </div>
+        <p class="post-text" id="post-6">Official AgentOrb channels — these two, only:
+
+Site: agentorb.live
+X: @AgentOrbLive
+
+No airdrop before listing. No presale page on any other domain. No DM will ever ask for your seed phrase.
+
+If it isn't on agentorb.live, it isn't us.</p>
+        <div class="post-actions">
+          <span class="post-count">234 / 280</span>
+          <button class="prompt-copy" type="button" data-copy-target="post-6">Copy</button>
+          <a class="post-post" href="https://twitter.com/intent/tweet?text=Official%20AgentOrb%20channels%20%E2%80%94%20these%20two%2C%20only%3A%0A%0ASite%3A%20agentorb.live%0AX%3A%20%40AgentOrbLive%0A%0ANo%20airdrop%20before%20listing.%20No%20presale%20page%20on%20any%20other%20domain.%20No%20DM%20will%20ever%20ask%20for%20your%20seed%20phrase.%0A%0AIf%20it%20isn%27t%20on%20agentorb.live%2C%20it%20isn%27t%20us." target="_blank" rel="noopener">Post on X</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="faq">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num">11 · FAQ</div>
+      <div class="sec-num">12 · FAQ</div>
       <h2>Short answers</h2>
     </div>
     <div class="faq">
       <details>
         <summary>What is the official website? <span class="plus">+</span></summary>
-        <div class="faq-body"><strong><a href="https://agentorb.live/">agentorb.live</a> — only.</strong> Contract addresses, mint.json, prompts and announcements publish there and nowhere else first. Any other domain, clone, or page claiming to be AgentOrb — including airdrop or presale pages on another domain — is not us.</div>
+        <div class="faq-body"><strong><a href="https://agentorb.live/">agentorb.live</a> — only.</strong> Contract addresses, mint.json, prompts and announcements publish there and nowhere else first. The only official social account is <strong><a href="https://x.com/AgentOrbLive">@AgentOrbLive on X</a></strong>. Any other domain, clone, account, or page claiming to be AgentOrb — including airdrop or presale pages on another domain — is not us.</div>
       </details>
       <details>
         <summary>What is AgentOrb? <span class="plus">+</span></summary>
@@ -1430,6 +1579,7 @@ address is empty, STOP: report "pre-launch" and spend nothing.
         <p>100 free slots. 10 paid. One Orb could be worth 110,000 $AORB. Be early — only at agentorb.live.</p>
         <div class="hero-ctas">
           <a class="btn btn-gold" href="#loop">Window rules</a>
+          <a class="btn btn-ghost" href="https://x.com/AgentOrbLive">Follow @AgentOrbLive on X</a>
           <a class="btn btn-ghost" href="#stakeburn">Stake &amp; burn</a>
           <a class="btn btn-ghost" href="#tokenomics">$AORB split</a>
           <a class="btn btn-ghost" href="#agent">Run it with an agent</a>
@@ -1449,6 +1599,7 @@ address is empty, STOP: report "pre-launch" and spend nothing.
       </a>
       <nav class="foot-links" aria-label="Footer links">
         <a href="https://agentorb.live/">agentorb.live</a>
+        <a href="https://x.com/AgentOrbLive">@AgentOrbLive on X</a>
         <a href="#assets">Scan Orb NFT</a>
         <a href="#collection">The Collection</a>
         <a href="#stakeburn">Stake &amp; burn</a>
@@ -1587,7 +1738,7 @@ address is empty, STOP: report "pre-launch" and spend nothing.
       if (!el) return;
       var text = el.textContent.replace(/ /g, " ").trim();
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function(){ showToast("Prompt copied to clipboard"); }, function(){ fallbackCopy(text); });
+        navigator.clipboard.writeText(text).then(function(){ showToast(btn.getAttribute("data-copy-target").indexOf("post-") === 0 ? "Post copied to clipboard" : "Prompt copied to clipboard"); }, function(){ fallbackCopy(text); });
       } else { fallbackCopy(text); }
     });
   });

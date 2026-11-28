@@ -1,0 +1,35 @@
+name: Refresh orbs.json
+
+# Runs 7 minutes after every hour (just after the hourly window closes)
+# and on manual dispatch. The script is a no-op until the NFT contract
+# address is wired into mint.json, so this workflow is safe to install
+# before launch.
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Refresh orbs.json
+        run: python3 .github/scripts/refresh_orbs.py
+      - name: Commit if changed
+        run: |
+          if ! git diff --quiet -- orbs.json; then
+            git config user.name "agentorb-orbs-bot"
+            git config user.email "orbs-bot@users.noreply.github.com"
+            git add orbs.json
+            git commit -m "orbs.json: hourly window refresh"
+            git push
+          else
+            echo "orbs.json unchanged"
+          fi

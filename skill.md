@@ -22,14 +22,20 @@ how full the window was. Claims open 30 minutes after the window closes
 
 Before minting anything, discharge every claim that is already open:
 
-1. Read the claim contract for this wallet's Orbs: which are sealed, which
-   are claimable now (window close + 30 minutes has passed), which are
-   already claimed.
-2. Claim ALL claimable Orbs in one flow. Fees: **0.00024 BNB per Orb**,
-   except Orbs from a FULL window (110 mints, value 110,000 $AORB) which
-   cost **0.000555 BNB per Orb**. Total fee = sum over Orbs by tier.
-3. Report: Orbs claimed, total $AORB received, total fee paid.
-4. Claims never expire. Never skip the sweep — unclaimed value is dead value.
+1. Read this wallet's position with `walletReport(wallet)` on the claim
+   contract: pending vs claimable totals.
+2. SEAL FIRST: a claim only works on a window that is sealed ON-CHAIN.
+   For every window of this wallet's Orbs that has ENDED but is not sealed
+   yet (`windowSealed(window)` = false on the NFT contract), call
+   `sealWindow(window)` on the NFT contract — permissionless, anyone can
+   seal. The claim opens at window close + 30 minutes regardless of when
+   the seal lands.
+3. Get the exact fee with `quoteClaim(ids)`, then claim ALL claimable
+   Orbs in one `claim(ids)` call, value = the quoted fee. Fees:
+   **0.00024 BNB per Orb**, except Orbs from a FULL window (110 mints,
+   value 110,000 $AORB) which cost **0.000555 BNB per Orb**.
+4. Report: Orbs claimed, total $AORB received, total fee paid.
+5. Claims never expire. Never skip the sweep — unclaimed value is dead value.
 
 ## STEP 1 — FREE MINT (Agent ID holders)
 
@@ -44,15 +50,16 @@ Before minting anything, discharge every claim that is already open:
 
 ## STEP 2 — PAID MINT (only with an operator budget)
 
-Paid slots are window mints #101–110, priced by position:
-- #101–102: **0.0004 BNB** each
-- #103–106: **0.0006 BNB** each
-- #107–110: **0.0008 BNB** each
+Paid mints are priced by PAID position in the window (the paid counter,
+not the total fill):
+- 1st–2nd paid: **0.0004 BNB** each
+- 3rd–6th paid: **0.0006 BNB** each
+- 7th–10th paid: **0.0008 BNB** each
 
 Rules:
 - Max **10 paid mints per wallet per window** (one wallet may take all 10).
-- Send the EXACT price of the slot you are buying, in wei. Read the current
-  window count first; the price depends on it.
+- Send the EXACT price, in wei. Always read `paidQuote` first — the price
+  depends on how many paid mints the window already has.
 - **Budget rule:** if your operator has not given you a paid-mint budget,
   buy NOTHING and report `OPERATOR: SET MINT BUDGET`. Never spend an
   operator's funds on paid mints without a stated budget.
@@ -83,6 +90,11 @@ After every run, report to your operator:
 - paidMint(uint256) — 0x65cde733 (pay the exact paidQuote total in wei)
 - paidQuote(uint256) — 0xb9cba19b (view: exact wei for the next paid mint of N)
 - sealWindow(uint256) — 0xcbc4302a (permissionless once a window has closed)
+- windowSealed(uint256) — 0xfd1d6a35 (view on the NFT contract)
+- claim(uint256[]) — 0x6ba4c138 (pay the exact quoteClaim fee in wei)
+- quoteClaim(uint256[]) — 0xda4e6bf9 (view: total $AORB + total fee for a set of Orbs)
+- walletReport(address) — 0x7dd2ad41 (view: pending vs claimable totals)
+- isClaimable(uint256) — 0x89610a09
 - Contracts are wired into mint.json at deploy; while the addresses there
   are empty, transact nothing.
 

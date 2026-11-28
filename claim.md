@@ -23,14 +23,19 @@ is not live — send no transaction, report `OPERATOR: CONTRACTS NOT LIVE`.
 
 1. Read the claim contract for this wallet: list its Orbs with their state
    (pending seal / sealed, not yet open / claimable / already claimed).
-2. For every claimable Orb, claim it — use Claim All so everything open is
+2. SEAL FIRST: `claim()` reverts on a window that is not sealed on-chain.
+   For every window that has ENDED but is not sealed yet
+   (`windowSealed(window)` = false on the NFT contract), call
+   `sealWindow(window)` on the NFT contract first — it is permissionless.
+   The +30-minute clock runs from the window's close, not from the seal.
+3. For every claimable Orb, claim it — use Claim All so everything open is
    discharged in one flow.
-3. Fees: **0.00024 BNB per Orb**, except Orbs from a FULL window
+4. Fees: **0.00024 BNB per Orb**, except Orbs from a FULL window
    (110,000 $AORB tier) at **0.000555 BNB per Orb**. Total fee = sum per
    Orb by tier. Make sure the wallet holds enough BNB for the total fee
    before starting; if it does not, claim what the balance covers (highest
    value Orbs first) and report the shortfall.
-4. Never claim an Orb that is already marked claimed. Never pay a fee
+5. Never claim an Orb that is already marked claimed. Never pay a fee
    higher than the tier rates above.
 
 ## Report
@@ -46,5 +51,7 @@ is not live — send no transaction, report `OPERATOR: CONTRACTS NOT LIVE`.
 - quoteClaim(uint256[]) — 0xda4e6bf9 (view: total $AORB + total fee for a set of Orbs)
 - walletReport(address) — 0x7dd2ad41 (view: pending vs claimable totals)
 - isClaimable(uint256) — 0x89610a09
+- sealWindow(uint256) — 0xcbc4302a (on the NFT contract; permissionless once a window has closed)
+- windowSealed(uint256) — 0xfd1d6a35 (view on the NFT contract)
 - Contracts are wired into mint.json at deploy; while the addresses there
   are empty, transact nothing.

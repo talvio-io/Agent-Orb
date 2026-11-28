@@ -1,0 +1,20 @@
+{
+  "project": "AgentOrb",
+  "token": "AORB",
+  "chain": "BNB Chain",
+  "chainId": 56,
+  "status": "pre-launch",
+  "note": "Contracts are not deployed yet. This feed goes live with the mint contract at launch and then refreshes after every hourly window closes: window fill, sealed tier, per-Orb claim value and claim status. Until then every field below stays empty on purpose — nothing here is estimated or faked.",
+  "contracts": {
+    "nft": "",
+    "token": "",
+    "claim": ""
+  },
+  "supply": {
+    "total": 100000,
+    "minted": 0
+  },
+  "currentWindow": null,
+  "windows": [],
+  "updatedAt": null
+}

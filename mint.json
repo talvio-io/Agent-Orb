@@ -33,13 +33,13 @@
   },
   "contracts": {
     "agentIdRegistry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
-    "claim": "",
-    "nft": "",
-    "presale": "",
-    "staking": "",
-    "token": "",
-    "checkin": "",
-    "prizes": ""
+    "claim": "0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA",
+    "nft": "0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09",
+    "presale": "0x55Db520c61A81257df61F443b533B4d5fb618465",
+    "staking": "0xcbfa65FD3cF8260Fe6DB1718617e62C1aEd8cf1E",
+    "token": "0x44fEa5F7E302a9bf973E7DB3bD859CCDE9d1D229",
+    "checkin": "0x40a00C7E20D72543148B9e2E2FC4BE5eE98B20b2",
+    "prizes": "0x4AD15Cac575Ad5EF9aF02B55e0c2a80278BD560B"
   },
   "costVsClaim": {
     "claimAorbByWindowFill": {
@@ -151,7 +151,7 @@
       }
     ]
   },
-  "status": "pre-launch",
+  "status": "live",
   "token": {
     "allocations": {
       "claimPool": 12000000000,
@@ -181,7 +181,7 @@
     "referralPaidSelector": "0xb851d7ea"
   },
   "checkin": {
-    "contract": "",
+    "contract": "0x40a00C7E20D72543148B9e2E2FC4BE5eE98B20b2",
     "status": "AUTOMATIC — AORBCheckIn pays the wallet itself, no dev sending",
     "amountPerDay": "250 $AORB per wallet per UTC day",
     "how": "The wallet calls checkIn() (or taps Check in on the site / the agent runs checkin.md); the contract transfers 250 $AORB to the caller in the same transaction. One per wallet per UTC day, enforced on-chain.",
@@ -193,7 +193,7 @@
     }
   },
   "prizes": {
-    "contract": "",
+    "contract": "0x4AD15Cac575Ad5EF9aF02B55e0c2a80278BD560B",
     "status": "AUTOMATIC DELIVERY — AORBPrizes: the owner only publishes winner lists; winners claim their own prizes. The dev never sends tokens by hand.",
     "covers": [
       "Leaderboard (weekly)",

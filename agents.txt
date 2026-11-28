@@ -13,5 +13,5 @@ Machine-readable config: mint.json
 Human/LLM summary: llms.txt
 Site: https://agentorb.live/
 
-Status: pre-launch. Contract addresses are empty in mint.json until launch.
-While they are empty, send no transactions.
+Status: LIVE — contracts are deployed and the addresses are published in mint.json.
+While any address there is empty, send no transactions.

@@ -3,12 +3,12 @@
   "token": "AORB",
   "chain": "BNB Chain",
   "chainId": 56,
-  "status": "pre-launch",
-  "note": "Contracts are not deployed yet. This feed goes live with the mint contract at launch and then refreshes after every hourly window closes: window fill, sealed tier, per-Orb claim value and claim status. Until then every field below stays empty on purpose — nothing here is estimated or faked.",
+  "status": "live",
+  "note": "Contracts are deployed and wired. This feed refreshes after every hourly window closes: window fill, sealed tier, per-Orb claim value and claim status. Nothing here is estimated or faked.",
   "contracts": {
-    "nft": "",
-    "token": "",
-    "claim": ""
+    "nft": "0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09",
+    "token": "0x44fEa5F7E302a9bf973E7DB3bD859CCDE9d1D229",
+    "claim": "0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA"
   },
   "supply": {
     "total": 100000,

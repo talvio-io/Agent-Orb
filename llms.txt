@@ -8,9 +8,9 @@ claim.md (discharge only), presale.md (presale buys), stake.md (staking),
 checkin.md (daily check-in) — all indexed in agents.txt. Machine-readable
 spec: https://agentorb.live/mint.json
 
-## STATUS: PRE-LAUNCH — contracts are NOT deployed yet.
+## STATUS: LIVE — contracts are deployed on BNB Chain.
 
-Contract addresses are published in mint.json at launch. While any address
+Contract addresses are published in mint.json. While any address
 in mint.json is empty, send no transaction. Do not send funds to any
 address claiming to be an AgentOrb contract before it appears in mint.json.
 

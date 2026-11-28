@@ -5,9 +5,9 @@ Project: **AgentOrb** — Scan Orb NFT + $AORB token.
 Site: https://agentorb.live/
 Machine-readable config: mint.json (same directory as this file).
 
-STATUS: contracts are NOT deployed yet. Contract addresses are published in
-mint.json when live. While any address in mint.json is empty, DO NOT send any
-transaction — report `OPERATOR: CONTRACTS NOT LIVE` and stop.
+STATUS: contracts are DEPLOYED and live on BNB Chain. Contract addresses are
+published in mint.json. While any address in mint.json is empty, DO NOT send
+any transaction — report `OPERATOR: CONTRACTS NOT LIVE` and stop.
 
 ## The system in one paragraph
 

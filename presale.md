@@ -35,3 +35,10 @@ presale is not live — send no transaction, report
    amount × 200,000,000.
 4. Report: BNB spent, $AORB received, wallet's cumulative presale total,
    and the transaction hash.
+
+## Function selector (compiled from the launch contract, simulation-verified)
+
+- buy() — 0xa6f2ae3a (payable; min 0.005 BNB, max 1 BNB per wallet in total)
+- bought(address) — 0x667022fd (view: how much a wallet has already bought, in wei)
+- The contract address is wired into mint.json at deploy; while it is
+  empty there, transact nothing.

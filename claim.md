@@ -39,3 +39,12 @@ is not live — send no transaction, report `OPERATOR: CONTRACTS NOT LIVE`.
 - Total $AORB received
 - Total fee paid (BNB)
 - Orbs still pending (sealed but not yet open, with their open time)
+
+## Function selectors (compiled from the launch contracts, simulation-verified)
+
+- claim(uint256[]) — 0x6ba4c138 (pay the exact summed fee in wei)
+- quoteClaim(uint256[]) — 0xda4e6bf9 (view: total $AORB + total fee for a set of Orbs)
+- walletReport(address) — 0x7dd2ad41 (view: pending vs claimable totals)
+- isClaimable(uint256) — 0x89610a09
+- Contracts are wired into mint.json at deploy; while the addresses there
+  are empty, transact nothing.

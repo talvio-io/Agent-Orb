@@ -76,3 +76,12 @@ After every run, report to your operator:
   never owed a share of it.
 - If a contract address in mint.json is empty, the system is not live:
   transact nothing.
+
+## Function selectors (compiled from the launch contracts, simulation-verified)
+
+- freeMint(uint256) — 0x7c928fe9 (count must be 1)
+- paidMint(uint256) — 0x65cde733 (pay the exact paidQuote total in wei)
+- paidQuote(uint256) — 0xb9cba19b (view: exact wei for the next paid mint of N)
+- sealWindow(uint256) — 0xcbc4302a (permissionless once a window has closed)
+- Contracts are wired into mint.json at deploy; while the addresses there
+  are empty, transact nothing.

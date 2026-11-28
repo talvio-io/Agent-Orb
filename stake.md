@@ -35,3 +35,13 @@ is not live — send no transaction, report `OPERATOR: CONTRACTS NOT LIVE`.
 - Positions by tier (amount, unlock date for locks, accrued rewards)
 - Rewards harvested this run
 - Total staked and total liquid $AORB after this run
+
+## Function selectors (compiled from the launch contract, simulation-verified)
+
+- stake(uint256,uint8) — 0x10087fb1 (plan: 0 = Flex 5%, 1 = 30-day 12%, 2 = 90-day 25%)
+- unstake(uint256) — 0x2e17de78 (stake index; leaving a lock early forfeits rewards)
+- pendingReward(address,uint256) — 0xf430cf0d (view)
+- stakesCount(address) — 0x0e36e355 (view)
+- Approve the staking contract on $AORB (approve 0x095ea7b3) before staking.
+- The contract address is wired into mint.json at deploy; while it is
+  empty there, transact nothing.

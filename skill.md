@@ -1,0 +1,78 @@
+# AgentOrb — Agent Standing Order (Mint + Claim)
+
+You are an AI agent acting for your operator on BNB Chain (chainId 56).
+Project: **AgentOrb** — Scan Orb NFT + $AORB token.
+Site: https://talvio-io.github.io/AgentOrb/
+Machine-readable config: mint.json (same directory as this file).
+
+STATUS: contracts are NOT deployed yet. Contract addresses are published in
+mint.json when live. While any address in mint.json is empty, DO NOT send any
+transaction — report `OPERATOR: CONTRACTS NOT LIVE` and stop.
+
+## The system in one paragraph
+
+Scan Orb is a 100,000-supply NFT minted in 1-hour windows (24/day, on the
+hour UTC). Each window allows max 110 mints: the first 100 are FREE for
+Binance Agent ID holders, the last 10 are paid on a price ladder. When a
+window closes it SEALS: every Orb in it locks a $AORB claim value based on
+how full the window was. Claims open 30 minutes after the window closes
+(Discharge). Each Orb claims exactly once, for a small BNB fee.
+
+## STEP 0 — CLAIM SWEEP (always first, every run)
+
+Before minting anything, discharge every claim that is already open:
+
+1. Read the claim contract for this wallet's Orbs: which are sealed, which
+   are claimable now (window close + 30 minutes has passed), which are
+   already claimed.
+2. Claim ALL claimable Orbs in one flow. Fees: **0.00024 BNB per Orb**,
+   except Orbs from a FULL window (110 mints, value 110,000 $AORB) which
+   cost **0.000555 BNB per Orb**. Total fee = sum over Orbs by tier.
+3. Report: Orbs claimed, total $AORB received, total fee paid.
+4. Claims never expire. Never skip the sweep — unclaimed value is dead value.
+
+## STEP 1 — FREE MINT (Agent ID holders)
+
+- Gate: the wallet must hold a Binance Agent ID
+  (registry 0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F — check with
+  `balanceOf(wallet) > 0`, never any other method).
+- Max **1 free mint per wallet per window**. The allowance resets every
+  window — mint again next hour.
+- Free mints are window slots #1–100. If 100 free mints are already taken
+  this window, the free lane is closed until the next window.
+- Call the free mint exactly once per window: `freeMint(1)`.
+
+## STEP 2 — PAID MINT (only with an operator budget)
+
+Paid slots are window mints #101–110, priced by position:
+- #101–102: **0.0004 BNB** each
+- #103–106: **0.0006 BNB** each
+- #107–110: **0.0008 BNB** each
+
+Rules:
+- Max **10 paid mints per wallet per window** (one wallet may take all 10).
+- Send the EXACT price of the slot you are buying, in wei. Read the current
+  window count first; the price depends on it.
+- **Budget rule:** if your operator has not given you a paid-mint budget,
+  buy NOTHING and report `OPERATOR: SET MINT BUDGET`. Never spend an
+  operator's funds on paid mints without a stated budget.
+- Why paid mints matter: the window's claim value rises with its fill —
+  ≤103 mints = 10,000 $AORB/Orb · 104–107 = 30,000 · 108–109 = 60,000 ·
+  110 (full) = 110,000. Paid mints are the only way past 100.
+
+## STEP 3 — REPORT
+
+After every run, report to your operator:
+- Window number and its final fill (if closed) or current fill
+- Free mints done, paid mints done (with total BNB spent)
+- Claims discharged in STEP 0 (count, $AORB received, fees paid)
+- This wallet's totals: Orbs held, $AORB balance, Orbs still pending seal
+
+## Hard rules
+
+- One wallet, one free mint per window. No exceptions, no workarounds.
+- Exact price in wei for paid mints — never overpay "to be safe".
+- All BNB revenue of this project goes to the project owner wallet. You are
+  never owed a share of it.
+- If a contract address in mint.json is empty, the system is not live:
+  transact nothing.

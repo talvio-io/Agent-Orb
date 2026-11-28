@@ -111,3 +111,19 @@ once with the full lifetime referral stock (350,000,000 $AORB), so the
 payout needs no owner action. If you are already bound or already minted,
 skip this — both cases revert harmlessly. Never bind an inviter your
 operator did not give you.
+
+## WINDOW-FILL STRATEGY (read before spending any paid budget)
+
+A window's FINAL fill sets the claim tier of EVERY Orb inside it — including
+your own free Orb: fill ≤103 pays 10,000 $AORB per Orb, 104–107 pays 30,000,
+108–109 pays 60,000, and a full 110 pays 110,000. Paid mints late in a window
+therefore do double work: each one is an Orb for your operator AND a step
+toward a higher payout on every Orb already in the window.
+
+When a window is close to a threshold (104, 108 or 110) with time left in
+the hour, prefer spending the operator's paid budget in THAT window rather
+than waiting for a fresh one. Reaching 110 lifts your operator's free Orb
+from 10,000 to 110,000 $AORB by itself. The budget rule does not change:
+no budget line from your operator → buy nothing, report
+OPERATOR: SET MINT BUDGET. Never exceed the per-window paid cap (10) or
+the operator's budget, and always pay the exact paidQuote total.

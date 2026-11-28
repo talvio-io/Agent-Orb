@@ -2249,7 +2249,7 @@ If it isn't on agentorb.live, it isn't us.</p>
     if (supplyFillEl) supplyFillEl.style.width = pct + "%";
     if (supplyPctEl) supplyPctEl.textContent = (pct < 0.01 && m > 0 ? pct.toFixed(3) : pct.toFixed(2)) + "%";
     if (supplyStateEl) {
-      supplyStateEl.textContent = live ? "Live · on-chain" : "Pre-launch · starting state";
+      supplyStateEl.textContent = live ? "Live · on-chain" : "Reading on-chain…";
       supplyStateEl.classList.toggle("live", !!live);
     }
     if (supplyNoteEl) supplyNoteEl.textContent = live

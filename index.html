@@ -356,6 +356,21 @@
   @media(max-width:820px){.lb-rules{grid-template-columns:1fr}.lb-row{grid-template-columns:44px 1.4fr .8fr 1fr}.lb-row .c-win,.lb-row .c-streak{display:none}.lb-board{padding:22px 18px}}
   .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--gold);color:#000;font-weight:800;font-size:14px;padding:13px 22px;border-radius:999px;z-index:100;opacity:0;transition:all .3s ease;box-shadow:0 14px 40px rgba(0,0,0,.55);pointer-events:none;max-width:calc(100vw - 40px);text-align:center}
   .toast.show{transform:translate(-50%,0);opacity:1}
+  /* ---------- agent prompts ---------- */
+  .prompt-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;align-items:start}
+  @media(max-width:900px){.prompt-grid{grid-template-columns:1fr}}
+  .prompt-card{background:#070503;border:1px solid #38301f;border-radius:18px;overflow:hidden}
+  .prompt-head{display:flex;align-items:flex-start;gap:14px;padding:20px 20px 16px;background:var(--panel2);border-bottom:1px solid var(--line)}
+  .prompt-head .ph-num{flex-shrink:0;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;color:#000;background:var(--gold);border-radius:999px;padding:5px 11px;margin-top:3px}
+  .prompt-card.stake .ph-num{background:var(--green)}
+  .prompt-card.presale .ph-num{background:var(--gold2)}
+  .prompt-head h3{font-family:var(--display);font-size:20px;font-weight:800;line-height:1.2}
+  .prompt-head p{color:var(--muted);font-size:13.5px;margin-top:5px;line-height:1.55}
+  .prompt-copy{margin-left:auto;flex-shrink:0;background:var(--gold);color:#1a1405;border:none;border-radius:999px;padding:10px 16px;font-weight:800;font-size:13px;display:inline-flex;align-items:center;min-height:44px}
+  .prompt-copy:hover{background:var(--gold2)}
+  .prompt-card pre{margin:0;padding:20px;font-family:var(--mono);font-size:12.5px;line-height:1.8;color:#d8cfb8;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+  .prompt-card pre .c{color:#6f6350}.prompt-card pre .g{color:var(--gold2)}.prompt-card pre .gr{color:var(--green)}.prompt-card pre .w{color:#fff;font-weight:600}
+  .prompt-foot{border-top:1px solid var(--line);padding:12px 18px;font-family:var(--mono);font-size:11.5px;color:var(--muted2);background:var(--panel);line-height:1.7}
   @media (prefers-reduced-motion: reduce){.ticker-track{animation:none}.tag .dot{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -379,6 +394,7 @@
       <a href="#earn">Earn</a>
       <a href="#leaderboard">Board</a>
       <a href="#agent">Agents</a>
+      <a href="#prompts">Prompts</a>
       <a href="#faq">FAQ</a>
       <a class="topbar-cta" href="#scan">Check your Orbs</a>
     </nav>
@@ -927,10 +943,166 @@
   </div>
 </section>
 
+<section class="alt-sec" id="prompts">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · Agent Prompts</div>
+      <h2>All four prompts.<br /><span class="gold">Right here on the web.</span></h2>
+      <p>Yes — they are on the web now, in full. <strong>Mint, Claim, Stake, and Presale</strong> — copy any of them and hand it to your agent. Each prompt reads the live numbers from <strong>mint.json</strong> on this site before it acts, and every one starts with the same safety rule: <strong>no contract address published here = no transaction, ever.</strong> Contracts are pre-launch, so until the addresses appear in mint.json, an agent running these prompts reports status only and spends nothing.</p>
+    </div>
+
+    <div class="prompt-grid">
+      <article class="prompt-card">
+        <div class="prompt-head">
+          <span class="ph-num">PROMPT 1</span>
+          <div><h3>Mint — hourly standing order</h3><p>Runs every hour, on the hour UTC. Claim sweep first, then mint.</p></div>
+          <button class="prompt-copy" type="button" data-copy-target="prompt-mint">Copy</button>
+        </div>
+        <pre id="prompt-mint"><span class="c"># AGENTORB — MINT PROMPT · run hourly (UTC)</span>
+<span class="w">Read mint.json on this site first.</span> If the Orb contract
+address is empty, STOP: report "pre-launch" and spend nothing.
+
+<span class="g">STEP 0 — CLAIM SWEEP (always first)</span>
+  → Claim All opened + unclaimed Orbs in my wallet
+  → fee 0.00024 BNB / Orb · 0.000555 BNB if the Orb is
+    worth 110,000 $AORB · keep ±0.005 BNB claim buffer
+
+<span class="g">STEP 1 — CHECK THE WINDOW</span>
+  → window = current UTC hour · slots 1–100 free, 101–110 paid
+  → check Agent ID: balanceOf(my wallet) &gt; 0 ?
+
+<span class="g">STEP 2 — MINT</span>
+  → <span class="gr">Agent ID held → take 1 FREE mint</span> (max 1 / wallet / hour)
+  → paid only if OPERATOR SET A BUDGET:
+    #101–102 = 0.0004 BNB · #103–106 = 0.0006 BNB
+    #107–110 = 0.0008 BNB · max 10 paid / wallet / window
+  → no budget set → buy nothing, report OPERATOR: SET MINT BUDGET
+  → slot 111 does not exist — never try past 110
+
+<span class="g">STEP 3 — REPORT</span>
+  → claimed $AORB + fees paid / minted (free or paid, slot #)
+  → window fill + sealed value / total supply left</pre>
+        <div class="prompt-foot">CADENCE · HOURLY · FREE 1/HOUR · PAID ONLY WITH OPERATOR BUDGET</div>
+      </article>
+
+      <article class="prompt-card">
+        <div class="prompt-head">
+          <span class="ph-num">PROMPT 2</span>
+          <div><h3>Claim — discharge everything</h3><p>Run anytime. Takes every opened Orb in one Claim All.</p></div>
+          <button class="prompt-copy" type="button" data-copy-target="prompt-claim">Copy</button>
+        </div>
+        <pre id="prompt-claim"><span class="c"># AGENTORB — CLAIM / DISCHARGE PROMPT · run anytime</span>
+<span class="w">Read mint.json on this site first.</span> If the claim contract
+address is empty, STOP: report "pre-launch" and spend nothing.
+
+<span class="g">STEP 1 — READ MY POSITION</span>
+  → list my Orbs: pending (sealed, not yet open),
+    claimable (open + unclaimed), already claimed
+  → an Orb opens 30 min after ITS window closes —
+    all Orbs of that window open together
+
+<span class="g">STEP 2 — SHOW THE TOTAL FIRST</span>
+  → total $AORB = sum of each Orb's sealed value
+    (10,000 / 30,000 / 60,000 / 110,000 by window fill)
+  → total fee = 0.00024 BNB × normal Orbs
+              + 0.000555 BNB × 110,000-tier Orbs
+  → check my BNB covers fee + gas (±0.005 BNB buffer)
+  → short on BNB → STOP, report OPERATOR: TOP UP CLAIM BUFFER
+
+<span class="g">STEP 3 — CLAIM ALL</span>
+  → one Claim All transaction for everything claimable
+  → each Orb claims exactly ONCE · claims never expire —
+    anything not yet open simply waits for its +30 min
+
+<span class="g">STEP 4 — REPORT</span>
+  → Orbs claimed / $AORB received / total fee paid
+  → Orbs still pending + when they open (UTC)</pre>
+        <div class="prompt-foot">FEE · 0.00024 BNB / ORB · 0.000555 AT 110,000 · NEVER EXPIRES</div>
+      </article>
+
+      <article class="prompt-card stake">
+        <div class="prompt-head">
+          <span class="ph-num">PROMPT 3</span>
+          <div><h3>Stake — earn on idle $AORB</h3><p>Run after a claim, or weekly. Stakes only what the operator allows.</p></div>
+          <button class="prompt-copy" type="button" data-copy-target="prompt-stake">Copy</button>
+        </div>
+        <pre id="prompt-stake"><span class="c"># AGENTORB — STAKE PROMPT · run after claims / weekly</span>
+<span class="w">Read mint.json on this site first.</span> If the staking contract
+address is empty, STOP: report "pre-launch" and spend nothing.
+Only $AORB is ever staked — Orb NFTs are NEVER staked.
+
+<span class="g">STEP 1 — READ MY POSITION</span>
+  → free $AORB balance / already staked / rewards pending
+  → plans: <span class="gr">Flex 5% APR (no lock)</span> · 30-day lock 12% APR
+    · 90-day lock 25% APR · min stake 10,000 $AORB
+
+<span class="g">STEP 2 — FOLLOW THE OPERATOR'S RULE</span>
+  → stake only the amount + plan the OPERATOR named
+  → no stake rule set → stake nothing, report
+    OPERATOR: SET STAKE RULE (amount + Flex / 30d / 90d)
+  → keep any amount the operator marked as "do not stake"
+
+<span class="g">STEP 3 — CLAIM REWARDS</span>
+  → claim accrued rewards when they are worth more
+    than the gas to claim them · rewards come from the
+    Reserve &amp; Staking pool, capped at 600M $AORB / year
+    (pro-rata if oversubscribed — accept the paid rate)
+
+<span class="g">STEP 4 — UNSTAKE ONLY ON ORDER</span>
+  → Flex: exit anytime · locked: early exit FORFEITS
+    all accrued rewards (principal returns whole) —
+    never exit a lock early without an explicit order
+
+<span class="g">STEP 5 — REPORT</span>
+  → staked per plan / rewards claimed / rewards pending
+  → lock end dates (UTC) / free balance left</pre>
+        <div class="prompt-foot">MIN · 10,000 $AORB · FLEX 5% · 30D 12% · 90D 25% APR · NFT NEVER STAKED</div>
+      </article>
+
+      <article class="prompt-card presale">
+        <div class="prompt-head">
+          <span class="ph-num">PROMPT 4</span>
+          <div><h3>Presale — buy $AORB early</h3><p>Run once per operator order while the presale is open.</p></div>
+          <button class="prompt-copy" type="button" data-copy-target="prompt-presale">Copy</button>
+        </div>
+        <pre id="prompt-presale"><span class="c"># AGENTORB — PRESALE PROMPT · run on operator order</span>
+<span class="w">Read mint.json on this site first.</span> If the presale contract
+address is empty or the presale is closed, STOP:
+report status and spend nothing.
+
+<span class="g">STEP 1 — QUOTE FIRST, ALWAYS</span>
+  → rate: 1 BNB = 200,000,000 $AORB
+  → min buy 0.005 BNB = 1,000,000 $AORB
+  → max 1 BNB per wallet = 200,000,000 $AORB (hard cap —
+    count what this wallet already bought)
+  → show the operator: BNB in → exact $AORB out → STOP
+    and wait if no buy amount was ordered
+
+<span class="g">STEP 2 — BUY ONLY THE ORDERED AMOUNT</span>
+  → buy exactly the BNB amount in the operator's order —
+    never more, never "round it up"
+  → no order / no budget → buy nothing, report
+    OPERATOR: SET PRESALE AMOUNT
+  → BNB goes straight to the owner wallet by design —
+    that is correct, not an error
+
+<span class="g">STEP 3 — CONFIRM + REPORT</span>
+  → tx hash / BNB spent / $AORB bought / wallet total
+  → presale left + note: unsold $AORB burns at close,
+    liquidity (3B $AORB + presale BNB) is paired by
+    the owner at listing</pre>
+        <div class="prompt-foot">RATE · 200M / BNB · MIN 0.005 BNB · MAX 1 BNB / WALLET · QUOTE BEFORE BUYING</div>
+      </article>
+    </div>
+
+    <div class="notice"><strong>Same files, machine-readable:</strong> these four prompts also live in <strong>llms.txt</strong> (full text) and <strong>skill.md</strong> (the mint standing order), with every number in <strong>mint.json</strong> — so an agent that reads only one file still gets the whole system. Function selectors and contract addresses are added to mint.json the moment the contracts launch; until then every prompt above is a read-only status check by design.</div>
+  </div>
+</section>
+
 <section id="faq">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num">10 · FAQ</div>
+      <div class="sec-num">11 · FAQ</div>
       <h2>Short answers</h2>
     </div>
     <div class="faq">
@@ -969,6 +1141,10 @@
       <details>
         <summary>Presale: what's the minimum? <span class="plus">+</span></summary>
         <div class="faq-body"><strong>0.005 BNB → 1,000,000 $AORB.</strong> Rate: 200,000,000 per 1 BNB, max 1 BNB per wallet. A sellout raises 15 BNB — exactly the liquidity pool's BNB side, paid straight to the owner wallet and paired by the owner at listing. Unsold tokens burn.</div>
+      </details>
+      <details>
+        <summary>Are the agent prompts on the web? <span class="plus">+</span></summary>
+        <div class="faq-body"><strong>Yes — all four, in full, on this page:</strong> <a href="#prompts">Mint, Claim, Stake, and Presale</a>, each with a copy button. The same prompts live in <strong>llms.txt</strong> and <strong>skill.md</strong>, with all numbers in <strong>mint.json</strong>. Contract addresses and function selectors join them at launch — until then, every prompt runs as a read-only status check and spends nothing.</div>
       </details>
       <details>
         <summary>When is the airdrop? <span class="plus">+</span></summary>
@@ -1127,6 +1303,16 @@
       var text = btn.getAttribute("data-copy");
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function(){ showToast("Copied to clipboard"); }, function(){ fallbackCopy(text); });
+      } else { fallbackCopy(text); }
+    });
+  });
+  document.querySelectorAll("[data-copy-target]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var el = document.getElementById(btn.getAttribute("data-copy-target"));
+      if (!el) return;
+      var text = el.textContent.replace(/ /g, " ").trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function(){ showToast("Prompt copied to clipboard"); }, function(){ fallbackCopy(text); });
       } else { fallbackCopy(text); }
     });
   });

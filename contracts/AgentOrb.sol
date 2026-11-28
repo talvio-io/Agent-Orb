@@ -3,6 +3,7 @@ pragma solidity ^0.8.28;
 
 import "@openzeppelin/contracts/token/ERC721/extensions/ERC721Enumerable.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
+import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 
 interface IAgentIdRegistry {
     function balanceOf(address owner) external view returns (uint256);
@@ -53,16 +54,29 @@ contract AgentOrb is ERC721Enumerable, Ownable {
 
     // Referral binding. An invitee binds their inviter ONCE, and only
     // before their own first mint (no retroactive binding). First bind
-    // wins and can never change; self-referral is impossible. This
-    // contract pays no referral rewards itself: the owner reads
-    // ReferralBound + the mint events and pays, in batches from the
-    // referral pool, 2,500 $AORB to the inviter and 1,000 $AORB to the
-    // invitee for every bound invitee whose first mint has landed.
+    // wins and can never change; self-referral is impossible. Rewards
+    // are paid automatically at the invitee's first mint (see below).
     mapping(address => address) public referrerOf; // invitee => inviter
     mapping(address => uint256) public referralCount; // inviter => bound invitees
 
+    // Automatic referral payout. The owner wires the $AORB token once
+    // (setAorbToken) and funds this contract ONCE with the full lifetime
+    // referral liability: 100,000 possible invitees x 3,500 = 350,000,000
+    // $AORB (a plain transfer in at deploy; no top-ups ever needed). At a bound invitee's
+    // FIRST mint, this contract pays REFERRAL_INVITER to the inviter and
+    // REFERRAL_INVITEE to the invitee inside the same transaction, once
+    // per invitee, ever. If the token is unwired or the stock is short,
+    // the mint still succeeds and the referral stays unpaid (referralPaid
+    // false) — the owner can settle it manually from the ReferralBound +
+    // mint events. A referral can never block a mint.
+    uint256 public constant REFERRAL_INVITER = 2_500 ether; // $AORB units
+    uint256 public constant REFERRAL_INVITEE = 1_000 ether;
+    IERC20 public aorbToken;
+    mapping(address => bool) public referralPaid; // invitee => settled
+
     event MintOpenSet(bool open);
     event ReferralBound(address indexed inviter, address indexed invitee);
+    event ReferralPaid(address indexed inviter, address indexed invitee);
     event FreeMinted(address indexed minter, uint256 indexed tokenId, uint256 indexed windowId);
     event PaidMinted(address indexed minter, uint256 indexed tokenId, uint256 indexed windowId, uint256 priceWei);
     event WindowSealed(uint256 indexed windowId, uint256 fill);
@@ -112,6 +126,25 @@ contract AgentOrb is ERC721Enumerable, Ownable {
         _baseTokenURI = uri;
     }
 
+    /// @notice Wire the $AORB token for referral payouts. Once only.
+    function setAorbToken(address token_) external onlyOwner {
+        require(address(aorbToken) == address(0), "already set");
+        aorbToken = IERC20(token_);
+    }
+
+    /// @notice Pay a first-mint referral if possible; never reverts.
+    function _payReferral(address invitee) internal {
+        address inviter = referrerOf[invitee];
+        if (inviter == address(0) || referralPaid[invitee]) return;
+        if (address(aorbToken) == address(0)) return;
+        uint256 total = REFERRAL_INVITER + REFERRAL_INVITEE;
+        if (aorbToken.balanceOf(address(this)) < total) return;
+        referralPaid[invitee] = true;
+        aorbToken.transfer(inviter, REFERRAL_INVITER);
+        aorbToken.transfer(invitee, REFERRAL_INVITEE);
+        emit ReferralPaid(inviter, invitee);
+    }
+
     /// @notice Bind your inviter. One-time, pre-first-mint, irreversible.
     function bindReferrer(address inviter) external {
         require(inviter != address(0), "zero inviter");
@@ -138,6 +171,7 @@ contract AgentOrb is ERC721Enumerable, Ownable {
         tokenWindow[totalMinted] = w;
         _safeMint(msg.sender, totalMinted);
         emit FreeMinted(msg.sender, totalMinted, w);
+        _payReferral(msg.sender);
     }
 
     function paidMint(uint256 count) external payable {
@@ -165,6 +199,7 @@ contract AgentOrb is ERC721Enumerable, Ownable {
         }
         (bool ok, ) = payable(owner()).call{value: msg.value}("");
         require(ok, "forward failed");
+        _payReferral(msg.sender);
     }
 
     /// @notice Seal a closed window: locks its fill forever. Anyone may call.

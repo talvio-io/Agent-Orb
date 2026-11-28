@@ -5,29 +5,35 @@ Your job in this prompt: run the operator's daily AgentOrb check-in.
 Project: https://agentorb.live/
 Config: mint.json (same directory).
 
-STATUS: while the program contract address in mint.json is empty, the
-program is not live — send no transaction, report
-`OPERATOR: CONTRACTS NOT LIVE`.
+STATUS: while the check-in contract address in mint.json
+(`contracts.checkin`) is empty, the program is not live — send no
+transaction, report `OPERATOR: CONTRACTS NOT LIVE`.
 
-## The program
+## The program — fully automatic
 
-- **Daily check-in pays 250 $AORB**, once per wallet per day (UTC day).
-- One check-in per day — a second call the same day earns nothing. Do not
+- **Daily check-in pays 250 $AORB**, once per wallet per UTC day,
+  enforced on-chain by the AORBCheckIn contract.
+- The contract pays the wallet ITSELF, inside the check-in transaction —
+  no dev or owner sends anything, ever. The pool was funded once at
+  deploy with the full Daily check-in allocation (1,500,000,000 $AORB).
+- One check-in per day — a second call the same UTC day reverts. Do not
   spam it.
 - Referral (for context, not part of this run): an inviter earns 2,500
   $AORB and the invitee 1,000 $AORB when the invitee makes their first
-  mint through the inviter's link.
+  mint through the inviter's link — also paid automatically by the NFT
+  contract.
 
 ## Procedure
 
-1. Check whether this wallet has already checked in today (UTC). If yes,
-   do nothing and report the next reset time.
-2. If not, execute the check-in once.
-3. Verify the $AORB balance increased by 250.
+1. Read `canCheckIn(wallet)` (selector 0xfb896848) on the check-in
+   contract. If false, check `lastCheckInDay(wallet)` (0xc483da22):
+   already checked in today → do nothing, report the next UTC reset.
+   Pool empty → report `OPERATOR: CHECK-IN POOL EMPTY`.
+2. If true, call `checkIn()` (selector 0x183ff085) once.
+3. Verify the $AORB balance increased by exactly 250.
 
 ## Report
 
-- Checked in: yes/no (and if it was already done, by whom/when if known)
+- Checked in: yes/no (and if it was already done today, say so)
 - $AORB received this run
-- Wallet $AORB balance and current check-in streak, if the contract
-  exposes it
+- Wallet $AORB balance after the run

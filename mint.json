@@ -1,5 +1,5 @@
 {
-  "agentOrder": "skill.md \u2014 STEP 0 claim sweep, then mint, then report",
+  "agentOrder": "skill.md — STEP 0 claim sweep, then mint, then report",
   "chain": "BNB Chain",
   "chainId": 56,
   "claim": {
@@ -37,7 +37,9 @@
     "nft": "",
     "presale": "",
     "staking": "",
-    "token": ""
+    "token": "",
+    "checkin": "",
+    "prizes": ""
   },
   "costVsClaim": {
     "claimAorbByWindowFill": {
@@ -177,5 +179,39 @@
     "bindSelector": "0x04f618cb",
     "setAorbTokenSelector": "0x65d11058",
     "referralPaidSelector": "0xb851d7ea"
+  },
+  "checkin": {
+    "contract": "",
+    "status": "AUTOMATIC — AORBCheckIn pays the wallet itself, no dev sending",
+    "amountPerDay": "250 $AORB per wallet per UTC day",
+    "how": "The wallet calls checkIn() (or taps Check in on the site / the agent runs checkin.md); the contract transfers 250 $AORB to the caller in the same transaction. One per wallet per UTC day, enforced on-chain.",
+    "pool": "Funded ONCE at deploy with the full Daily check-in allocation: 1,500,000,000 $AORB (5%).",
+    "functionSelectors": {
+      "checkIn()": "0x183ff085",
+      "canCheckIn(address)": "0xfb896848",
+      "lastCheckInDay(address)": "0xc483da22"
+    }
+  },
+  "prizes": {
+    "contract": "",
+    "status": "AUTOMATIC DELIVERY — AORBPrizes: the owner only publishes winner lists; winners claim their own prizes. The dev never sends tokens by hand.",
+    "covers": [
+      "Leaderboard (weekly)",
+      "Quiz & mini games (weekly)",
+      "X promotion (per campaign)",
+      "Airdrop (at listing)"
+    ],
+    "how": "Owner: createRound(label) -> addWinners(roundId, wallets, amounts) in batches -> openRound(roundId, claimWindowSeconds). Winner: claim(roundId) — the exact published amount lands in the winner's wallet in that transaction, once. After the deadline the owner sweeps unclaimed prizes back for reuse.",
+    "pool": "Funded ONCE at deploy with 6,000,000,000 $AORB (Leaderboard 1.5B + Quiz & mini games 1.2B + X promotion 0.9B + Community & airdrop 2.4B).",
+    "functionSelectors": {
+      "createRound(string)": "0x2f88a3ce",
+      "addWinners(uint256,address[],uint256[])": "0xb83e97b3",
+      "openRound(uint256,uint256)": "0x0bf09985",
+      "claim(uint256)": "0x379607f5",
+      "sweepRound(uint256)": "0x6d969475",
+      "prizeOf(uint256,address)": "0x5acf2135",
+      "claimed(uint256,address)": "0x120aa877",
+      "roundsCount()": "0x9f5cfe03"
+    }
   }
 }

@@ -527,6 +527,29 @@
   html[dir="rtl"] .final-cta::before{right:auto;left:-90px}
   html[dir="rtl"] .sec-num::after{order:0}
   @media(max-width:760px){.lang-box{margin-left:auto}.lang-box label{display:none}.lang-select{max-width:150px;font-size:12.5px;padding:9px 30px 9px 13px}}
+
+  /* ---------- global wallet button ---------- */
+  .btn-global-wallet{display:inline-flex;align-items:center;gap:9px;background:var(--gold);color:#1a1405;border:1px solid var(--gold);border-radius:999px;padding:10px 18px;font-weight:800;font-size:14px;white-space:nowrap;min-height:44px;flex-shrink:0}
+  .btn-global-wallet:hover{background:var(--gold2);border-color:var(--gold2)}
+  .btn-global-wallet .gw-dot{width:8px;height:8px;border-radius:50%;background:#1a1405;flex-shrink:0}
+  .btn-global-wallet.connected{background:rgba(43,217,143,.13);color:var(--green);border-color:rgba(43,217,143,.6);font-family:var(--mono);font-size:13px}
+  .btn-global-wallet.connected .gw-dot{background:var(--green);box-shadow:0 0 8px var(--green)}
+  .btn-global-wallet.wrong{background:rgba(255,106,61,.12);color:#ff9d8a;border-color:rgba(255,106,61,.55);font-family:var(--mono);font-size:13px}
+  .btn-global-wallet.wrong .gw-dot{background:var(--ember)}
+  @media(max-width:760px){.lang-box{margin-left:0}.btn-global-wallet{margin-left:auto;padding:9px 14px;font-size:13px}html[dir="rtl"] .btn-global-wallet{margin-left:0;margin-right:auto}}
+  /* ---------- presale instant delivery ---------- */
+  .presale-instant{margin-top:16px;background:var(--green-dim);border:1px solid rgba(43,217,143,.5);border-radius:14px;padding:15px 18px}
+  .presale-instant span{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--green);text-transform:uppercase}
+  .presale-instant p{font-size:14.5px;line-height:1.65;color:#ddd3bd;margin-top:7px}
+  .presale-instant p strong{color:#fff}
+  /* ---------- wallet safety guarantee ---------- */
+  .wallet-safety{margin-top:16px;background:#0a0806;border:1px solid rgba(43,217,143,.4);border-radius:14px;padding:18px 20px}
+  .wallet-safety h4{font-size:15px;font-weight:800;color:var(--green)}
+  .wallet-safety ul{margin-top:10px;display:grid;gap:8px}
+  .wallet-safety li{font-size:13.5px;color:var(--muted);line-height:1.6;padding-left:20px;position:relative}
+  .wallet-safety li::before{content:"\2713";position:absolute;left:0;color:var(--green);font-weight:800}
+  .wallet-safety li strong{color:var(--text)}
+  .wallet-safety p{font-size:12.5px;color:var(--muted2);margin-top:12px;line-height:1.6}
   @media (prefers-reduced-motion: reduce){.ticker-track{animation:none}.tag .dot{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -552,6 +575,7 @@
         <option value="ms">Melayu (Singapura)</option>
       </select>
     </div>
+    <button class="btn-global-wallet" type="button" id="btn-connect-global" aria-pressed="false" title="Connect your wallet once — the same connection covers mint, claim, presale and stake"><span class="gw-dot" aria-hidden="true"></span><span id="global-wallet-label">Connect Wallet</span></button>
     <nav class="topnav" aria-label="Page sections">
       <a href="#loop">System</a>
       <a href="#scan">Mint &amp; Claim</a>
@@ -776,10 +800,22 @@
       <article class="tx-panel" id="mint-panel">
         <div class="tx-tag">Mint Panel</div>
         <h3>Mint in this window</h3>
-        <p class="tx-sub">Window <strong style="color:var(--text)" id="mp-window">—</strong> · <span id="mp-left">—</span> left. Connect a wallet now so you are ready the moment the contracts publish — the mint buttons unlock with the Orb contract address, here and nowhere else.</p>
+        <p class="tx-sub">Window <strong style="color:var(--text)" id="mp-window">—</strong> · <span id="mp-left">—</span> left. Connect once — with the <strong style="color:var(--text)">Connect Wallet</strong> button in the header, or right here — so you are ready the moment the contracts publish. One connection covers mint, claim, presale and stake. The action buttons unlock with the contract addresses at launch, here and nowhere else.</p>
         <div class="wallet-row">
           <div class="wallet-state" id="wallet-state">No wallet connected</div>
           <button class="btn-connect" type="button" id="btn-connect">Connect wallet</button>
+        </div>
+        <div class="wallet-safety" data-i18n="walletSafety">
+          <h4>Wallet safety — what we guarantee</h4>
+          <ul>
+            <li><strong>Read-only connect.</strong> Connecting only reads your public address.</li>
+            <li><strong>Never your seed phrase or private key.</strong> We never ask for them — and never ask you to sign a login message.</li>
+            <li><strong>You start every transaction.</strong> Mint, buy, claim, stake, bind — each one is shown in your wallet for your approval before it runs. Nothing else is ever requested.</li>
+            <li><strong>Exact approvals only.</strong> Token approvals are for the exact amount of that one action — never unlimited.</li>
+            <li><strong>Non-custodial.</strong> Your keys never leave your wallet. Disconnect any time. This site has no server or database holding anything of yours.</li>
+            <li><strong>Public source.</strong> Every contract and this page’s code are public in the repo — verify everything yourself.</li>
+          </ul>
+          <p>These are guarantees about how this site behaves — and every one of them can be checked in the public source.</p>
         </div>
         <div class="slot-viz" aria-label="Window capacity: 100 free slots and 10 paid slots">
           <div class="sv-label"><span>Window capacity · 110 slots</span><span id="sv-fill">Fill goes live at launch</span></div>
@@ -1146,7 +1182,7 @@
     </div>
 
     <div class="claim-steps">
-      <div class="cstep"><span class="cn">PRESALE · 3B</span><h4>Min 0.005 BNB = 1,000,000 $AORB</h4><p>Rate: <strong>200,000,000 per 1 BNB</strong>. Small start, same rate for all: 0.01 → 2M · 0.1 → 20M · 1 BNB → 200M (the max per wallet). A full sellout raises exactly <strong>15 BNB</strong> — exactly what liquidity needs. Presale BNB goes <strong>straight to the owner wallet</strong>, not held in a contract. <strong>Unsold tokens burn.</strong></p></div>
+      <div class="cstep"><span class="cn">PRESALE · 3B</span><h4>Min 0.005 BNB = 1,000,000 $AORB</h4><p>Rate: <strong>200,000,000 per 1 BNB</strong>. Small start, same rate for all: 0.01 → 2M · 0.1 → 20M · 1 BNB → 200M (the max per wallet). A full sellout raises exactly <strong>15 BNB</strong> — exactly what liquidity needs. Presale BNB goes <strong>straight to the owner wallet</strong>, not held in a contract. <strong>Buy = receive, instantly:</strong> your $AORB lands in your wallet in the same transaction — no claim step, no waiting. <strong>Unsold tokens burn.</strong></p></div>
       <div class="cstep"><span class="cn">LIQUIDITY · 3B</span><h4>Trading starts at listing</h4><p>At listing, the owner pairs 3B $AORB with the 15 BNB from presale, at the same price. Fair start for everyone.</p></div>
       <div class="cstep"><span class="cn">AIRDROP · 2.4B · LATER</span><h4>Airdrop comes at listing</h4><p>No airdrop now. The 2.4B pool waits, untouched, until $AORB is about to list. Rules are announced then — not before.</p></div>
     </div>
@@ -1154,7 +1190,8 @@
     <article class="tx-panel" style="margin-top:16px" aria-label="Presale panel">
       <div class="tx-tag">Presale Panel</div>
       <h3>Buy $AORB in the presale</h3>
-      <p class="tx-sub">One rate for everyone: <strong style="color:var(--text)">1 BNB = 200,000,000 $AORB</strong>. Min 0.005 BNB, max 1 BNB per wallet. The quote below is exact — the buy button sends exactly what you type, nothing more. Uses the wallet connected in the Mint panel (§02).</p>
+      <p class="tx-sub">One rate for everyone: <strong style="color:var(--text)">1 BNB = 200,000,000 $AORB</strong>. Min 0.005 BNB, max 1 BNB per wallet. The quote below is exact — the buy button sends exactly what you type, nothing more. Uses the one wallet connection from the header — the same connection covers mint and presale.</p>
+      <div class="presale-instant" data-i18n="presaleInstant"><span>Instant · No claim · No waiting</span><p><strong>Send BNB → $AORB lands in your wallet in the same transaction.</strong> The buy itself delivers your tokens — there is no claim step afterwards and nothing to wait for. When the transaction confirms, check your wallet: the $AORB is already there.</p></div>
       <div class="tx-form">
         <div class="tx-field">
           <label for="presale-amount">Amount in BNB (0.005 – 1)</label>
@@ -1165,7 +1202,7 @@
           <button class="btn-mint paid" type="button" id="btn-presale" disabled>Buy — at launch</button>
         </div>
         <p class="tx-status" id="presale-status" aria-live="polite"></p>
-        <p class="tx-note">The buy button unlocks when the presale contract address is published in <strong>mint.json</strong> on agentorb.live and the presale is open. BNB goes straight to the owner wallet — that is the design, not an error.</p>
+        <p class="tx-note">The buy button unlocks when the presale contract address is published in <strong>mint.json</strong> on agentorb.live and the presale is open. BNB goes straight to the owner wallet — that is the design, not an error. <strong>Your $AORB arrives in that same buy transaction</strong> — no claim, no waiting.</p>
       </div>
     </article>
 
@@ -1206,8 +1243,8 @@
           <p>Anyone who opens AgentOrb with your link can bind you as their referrer — <strong>once</strong>, and only <strong>before their first mint</strong>. The first bind wins; after that first mint, the binding is locked forever.</p>
           <div class="ref-link-row">
             <input id="ref-link" type="text" readonly value="https://agentorb.live/?ref=…" aria-label="Your personal referral invite link" />
-            <button class="btn-connect" type="button" id="btn-copy-ref">Copy link</button>
           </div>
+          <p class="tx-note" style="margin-top:8px">Tap the field to select the whole link, then copy it from your keyboard or long-press menu.</p>
           <p class="tx-note" id="ref-link-note" style="margin-top:10px">Connect your wallet in the Mint panel (§02) and this becomes your personal link: <span class="mono">agentorb.live/?ref=&lt;your wallet&gt;</span>.</p>
           <div class="ref-rewards">
             <div class="ref-reward"><div class="rv2">2,500 $AORB</div><div class="rk2">To the inviter — paid automatically by the contract in the invitee's first-mint transaction</div></div>
@@ -1667,7 +1704,11 @@ If it isn't on agentorb.live, it isn't us.</p>
       </details>
       <details>
         <summary>Presale: what's the minimum? <span class="plus">+</span></summary>
-        <div class="faq-body"><strong>0.005 BNB → 1,000,000 $AORB.</strong> Rate: 200,000,000 per 1 BNB, max 1 BNB per wallet. A sellout raises 15 BNB — exactly the liquidity pool's BNB side, paid straight to the owner wallet and paired by the owner at listing. Unsold tokens burn.</div>
+        <div class="faq-body"><strong>0.005 BNB → 1,000,000 $AORB.</strong> Rate: 200,000,000 per 1 BNB, max 1 BNB per wallet. A sellout raises 15 BNB — exactly the liquidity pool's BNB side, paid straight to the owner wallet and paired by the owner at listing. Unsold tokens burn. <strong>And your tokens arrive instantly — in the same transaction as your buy (see the next answer).</strong></div>
+      </details>
+      <details>
+        <summary>Presale: when do I receive my $AORB? <span class="plus">+</span></summary>
+        <div class="faq-body"><strong>Instantly — in the very same transaction as your buy.</strong> Send BNB and the presale contract sends your $AORB straight back to your wallet inside that one transaction. There is <strong>no claim step, no waiting period, and no second transaction</strong>. The moment your buy confirms on BNB Chain, the tokens are already in your wallet — unlike Orb claims, presale tokens never need to be claimed.</div>
       </details>
       <details>
         <summary>Are the agent prompts on the web? <span class="plus">+</span></summary>
@@ -1932,6 +1973,13 @@ If it isn't on agentorb.live, it isn't us.</p>
   function sendTx(to, data, valueWei){
     return window.ethereum.request({ method: "eth_sendTransaction", params: [{ from: connectedAddr, to: to, data: data, value: weiToHex(valueWei || 0n) }] });
   }
+  /* Exact-amount approvals ONLY: this page never requests an unlimited
+     (max-uint) allowance. The approved amount is exactly the amount of
+     the single action the user just started — nothing more. */
+  function approveExact(token, spender, amountWei){
+    if (!(amountWei > 0n)) return Promise.reject(new Error("Approval amount must be above zero."));
+    return sendTx(token, SEL.approve + encAddr(spender) + encUint(amountWei), 0n);
+  }
   function setStatus(id, msg, cls){
     var el = document.getElementById(id);
     if (!el) return;
@@ -1948,7 +1996,7 @@ If it isn't on agentorb.live, it isn't us.</p>
   }
   function requireWallet(statusId){
     if (!hasProvider()) { setStatus(statusId, "No browser wallet detected in this view. Open this page in a wallet browser (MetaMask, Trust Wallet…) to transact.", "err"); return false; }
-    if (!connectedAddr) { setStatus(statusId, "Connect your wallet first — use the Connect button in the Mint panel (§02).", "err"); return false; }
+    if (!connectedAddr) { setStatus(statusId, "Connect your wallet first — use the Connect Wallet button in the header (or the Mint panel, §02). One connection covers mint, buy, claim and stake.", "err"); return false; }
     return true;
   }
 
@@ -1959,44 +2007,148 @@ If it isn't on agentorb.live, it isn't us.</p>
   }
   function fmtNum(v){ return Math.round(v).toLocaleString("en-US"); }
 
-  /* --- wallet connect (EIP-1193, read-only: address + chain) --- */
+  /* --- wallet connect: ONE shared connection for the whole page ---
+     The header button (#btn-connect-global), the Mint panel button
+     (#btn-connect) and every panel (Mint · Claim · Presale · Stake ·
+     Referral) all read and write the same connectedAddr. EIP-1193 via
+     window.ethereum. If the wallet is on another network, connecting
+     prompts a switch to BNB Chain (chainId 56 / 0x38). Connecting
+     works now; the transaction buttons stay locked until the contract
+     addresses publish at launch (see refreshLive). Clicking either
+     connect button while connected disconnects this site locally. */
+  var BNB_CHAIN_ID = "0x38"; /* BNB Chain · 56 */
   var walletState = document.getElementById("wallet-state");
   var btnConnect = document.getElementById("btn-connect");
-  function setWalletState(text, cls){
-    if (!walletState) return;
-    walletState.textContent = text;
-    walletState.className = "wallet-state" + (cls ? " " + cls : "");
+  var btnConnectGlobal = document.getElementById("btn-connect-global");
+  var globalWalletLabel = document.getElementById("global-wallet-label");
+  var walletChainId = "";
+  var walletConnecting = false;
+  var walletNotice = ""; /* "" | "nowallet" | "noaccount" | "declined" */
+  var WALLET_T = {
+    en:{connect:"Connect Wallet",panelConnect:"Connect wallet",panelConnected:"Connected",connecting:"Connecting…",connectedWord:"Connected",noWallet:"No wallet connected",noWalletDetected:"No browser wallet detected in this view. Open this page in a wallet browser (MetaMask, Trust Wallet…) to connect.",noAccount:"No account shared by the wallet.",declined:"Connection declined in the wallet. Nothing was sent.",wrongSuffix:" · wrong network — switch to BNB Chain (56) before launch transactions.",connectTitle:"Connect your wallet once — the same connection covers mint, claim, presale and stake",connectedTitle:"Connected — click to disconnect",wrongTitle:"Wrong network — click to disconnect, then reconnect to switch to BNB Chain (56)"},
+    zh:{connect:"连接钱包",panelConnect:"连接钱包",panelConnected:"已连接",connecting:"连接中…",connectedWord:"已连接",noWallet:"未连接钱包",noWalletDetected:"在此视图中未检测到浏览器钱包。请在钱包浏览器（MetaMask、Trust Wallet…）中打开此页面以连接。",noAccount:"钱包未共享任何账户。",declined:"在钱包中拒绝了连接。未发送任何内容。",wrongSuffix:" · 网络错误 — 请先切换到 BNB Chain (56) 再进行上线交易。",connectTitle:"连接一次钱包 — 同一连接可用于铸造、领取、预售和质押",connectedTitle:"已连接 — 点击断开",wrongTitle:"网络错误 — 点击断开，然后重新连接以切换到 BNB Chain (56)"},
+    vi:{connect:"Kết nối ví",panelConnect:"Kết nối ví",panelConnected:"Đã kết nối",connecting:"Đang kết nối…",connectedWord:"Đã kết nối",noWallet:"Chưa kết nối ví",noWalletDetected:"Không phát hiện ví trình duyệt trong chế độ xem này. Hãy mở trang này trong trình duyệt ví (MetaMask, Trust Wallet…) để kết nối.",noAccount:"Ví không chia sẻ tài khoản nào.",declined:"Kết nối bị từ chối trong ví. Chưa gửi gì cả.",wrongSuffix:" · sai mạng — hãy chuyển sang BNB Chain (56) trước giao dịch ra mắt.",connectTitle:"Kết nối ví một lần — cùng một kết nối dùng cho mint, claim, presale và stake",connectedTitle:"Đã kết nối — nhấp để ngắt kết nối",wrongTitle:"Sai mạng — nhấp để ngắt kết nối, rồi kết nối lại để chuyển sang BNB Chain (56)"},
+    id:{connect:"Hubungkan Dompet",panelConnect:"Hubungkan dompet",panelConnected:"Terhubung",connecting:"Menghubungkan…",connectedWord:"Terhubung",noWallet:"Tidak ada dompet terhubung",noWalletDetected:"Tidak ada dompet browser terdeteksi di tampilan ini. Buka halaman ini di browser dompet (MetaMask, Trust Wallet…) untuk terhubung.",noAccount:"Tidak ada akun yang dibagikan dompet.",declined:"Koneksi ditolak di dompet. Tidak ada yang terkirim.",wrongSuffix:" · jaringan salah — beralih ke BNB Chain (56) sebelum transaksi peluncuran.",connectTitle:"Hubungkan dompet sekali — koneksi yang sama berlaku untuk mint, klaim, presale, dan stake",connectedTitle:"Terhubung — klik untuk putuskan",wrongTitle:"Jaringan salah — klik untuk putuskan, lalu hubungkan lagi untuk beralih ke BNB Chain (56)"},
+    ru:{connect:"Подключить кошелёк",panelConnect:"Подключить кошелёк",panelConnected:"Подключено",connecting:"Подключение…",connectedWord:"Подключено",noWallet:"Кошелёк не подключён",noWalletDetected:"В этом представлении не обнаружен браузерный кошелёк. Откройте страницу в кошельковом браузере (MetaMask, Trust Wallet…), чтобы подключиться.",noAccount:"Кошелёк не предоставил аккаунт.",declined:"Подключение отклонено в кошельке. Ничего не отправлено.",wrongSuffix:" · неверная сеть — переключитесь на BNB Chain (56) перед транзакциями запуска.",connectTitle:"Подключите кошелёк один раз — то же подключение действует для минта, получения, пресейла и стейкинга",connectedTitle:"Подключено — нажмите, чтобы отключить",wrongTitle:"Неверная сеть — нажмите, чтобы отключить, затем подключитесь снова для перехода на BNB Chain (56)"},
+    ar:{connect:"اتصال المحفظة",panelConnect:"اتصال المحفظة",panelConnected:"متصل",connecting:"جارٍ الاتصال…",connectedWord:"متصل",noWallet:"لا توجد محفظة متصلة",noWalletDetected:"لم يتم اكتشاف محفظة متصفح في هذا العرض. افتح هذه الصفحة في متصفح محفظة (MetaMask, Trust Wallet…) للاتصال.",noAccount:"لم تشارك المحفظة أي حساب.",declined:"تم رفض الاتصال في المحفظة. لم يتم إرسال شيء.",wrongSuffix:" · شبكة خاطئة — بدّل إلى BNB Chain (56) قبل معاملات الإطلاق.",connectTitle:"صِل محفظتك مرة واحدة — الاتصال نفسه يغطي السكّ والمطالبة والبيع المسبق والستيكينغ",connectedTitle:"متصل — انقر لقطع الاتصال",wrongTitle:"شبكة خاطئة — انقر لقطع الاتصال، ثم أعد الاتصال للتبديل إلى BNB Chain (56)"},
+    ms:{connect:"Sambungkan Dompet",panelConnect:"Sambungkan dompet",panelConnected:"Disambungkan",connecting:"Menyambung…",connectedWord:"Disambungkan",noWallet:"Tiada dompet disambungkan",noWalletDetected:"Tiada dompet pelayar dikesan dalam paparan ini. Buka halaman ini dalam pelayar dompet (MetaMask, Trust Wallet…) untuk menyambung.",noAccount:"Tiada akaun dikongsi oleh dompet.",declined:"Sambungan ditolak dalam dompet. Tiada apa-apa dihantar.",wrongSuffix:" · rangkaian salah — tukar ke BNB Chain (56) sebelum transaksi pelancaran.",connectTitle:"Sambungkan dompet sekali — sambungan yang sama meliputi mint, tuntutan, prajualan dan staking",connectedTitle:"Disambungkan — klik untuk putuskan",wrongTitle:"Rangkaian salah — klik untuk putuskan, kemudian sambung semula untuk tukar ke BNB Chain (56)"}
+  };
+  function walletLang(){
+    var l = (document.documentElement.lang || "en").toLowerCase();
+    if (l.indexOf("zh") === 0) return "zh";
+    if (l.indexOf("vi") === 0) return "vi";
+    if (l.indexOf("id") === 0) return "id";
+    if (l.indexOf("ms") === 0) return "ms";
+    if (l.indexOf("ru") === 0) return "ru";
+    if (l.indexOf("ar") === 0) return "ar";
+    return "en";
   }
-  if (btnConnect) btnConnect.addEventListener("click", function(){
-    if (!window.ethereum || !window.ethereum.request) {
-      setWalletState("No browser wallet detected in this view. Open this page in a wallet browser (MetaMask, Trust Wallet…) to connect.", "warn");
-      return;
+  function wt(k){ var d = WALLET_T[walletLang()] || WALLET_T.en; return d[k] || WALLET_T.en[k] || k; }
+  function setBtnText(el, text){
+    if (!el) return;
+    var n = el.firstChild;
+    if (n && n.nodeType === 3) n.nodeValue = text; else el.textContent = text;
+  }
+  function renderWalletUI(){
+    var wrong = !!(connectedAddr && walletChainId && walletChainId !== BNB_CHAIN_ID);
+    if (btnConnectGlobal) {
+      btnConnectGlobal.classList.toggle("connected", !!connectedAddr && !wrong);
+      btnConnectGlobal.classList.toggle("wrong", wrong);
+      btnConnectGlobal.setAttribute("aria-pressed", connectedAddr ? "true" : "false");
+      if (walletConnecting) { setBtnText(globalWalletLabel, wt("connecting")); btnConnectGlobal.title = wt("connecting"); }
+      else if (connectedAddr) { setBtnText(globalWalletLabel, shortAddr(connectedAddr)); btnConnectGlobal.title = wrong ? wt("wrongTitle") : wt("connectedTitle"); }
+      else { setBtnText(globalWalletLabel, wt("connect")); btnConnectGlobal.title = wt("connectTitle"); }
     }
-    setWalletState("Connecting…", "");
+    if (btnConnect) setBtnText(btnConnect, walletConnecting ? wt("connecting") : (connectedAddr ? wt("panelConnected") : wt("panelConnect")));
+    if (walletState) {
+      var text, cls = "";
+      if (walletConnecting) text = wt("connecting");
+      else if (walletNotice === "nowallet") { text = wt("noWalletDetected"); cls = "warn"; }
+      else if (walletNotice === "noaccount") { text = wt("noAccount"); cls = "warn"; }
+      else if (walletNotice === "declined") { text = wt("declined"); cls = "warn"; }
+      else if (connectedAddr && wrong) { text = wt("connectedWord") + " · " + shortAddr(connectedAddr) + wt("wrongSuffix"); cls = "warn"; }
+      else if (connectedAddr) { text = wt("connectedWord") + " · " + shortAddr(connectedAddr) + " · BNB Chain"; cls = "on"; }
+      else text = wt("noWallet");
+      walletState.textContent = text;
+      walletState.className = "wallet-state" + (cls ? " " + cls : "");
+    }
+  }
+  window.__aorbRenderWallet = renderWalletUI;
+  function ensureBnbChain(){
+    return window.ethereum.request({ method: "eth_chainId" }).then(function(cid){
+      walletChainId = cid;
+      if (cid === BNB_CHAIN_ID) return cid;
+      return window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: BNB_CHAIN_ID }] })
+        .then(function(){ return window.ethereum.request({ method: "eth_chainId" }); })
+        .then(function(cid2){ walletChainId = cid2; return cid2; })
+        .catch(function(e){
+          if (e && e.code === 4902) {
+            return window.ethereum.request({ method: "wallet_addEthereumChain", params: [{ chainId: BNB_CHAIN_ID, chainName: "BNB Smart Chain", nativeCurrency: { name: "BNB", symbol: "BNB", decimals: 18 }, rpcUrls: ["https://bsc-dataseed.binance.org/"], blockExplorerUrls: ["https://bscscan.com"] }] })
+              .then(function(){ return window.ethereum.request({ method: "eth_chainId" }); })
+              .then(function(cid3){ walletChainId = cid3; return cid3; })
+              .catch(function(){ return walletChainId; });
+          }
+          return walletChainId;
+        });
+    }).catch(function(){ return walletChainId; });
+  }
+  function connectWallet(){
+    if (connectedAddr) { disconnectWallet(); return; }
+    if (!hasProvider()) { walletNotice = "nowallet"; renderWalletUI(); return; }
+    walletConnecting = true; walletNotice = ""; renderWalletUI();
     window.ethereum.request({ method: "eth_requestAccounts" }).then(function(accs){
-      if (!accs || !accs.length) { setWalletState("No account shared by the wallet.", "warn"); return; }
+      if (!accs || !accs.length) { walletConnecting = false; walletNotice = "noaccount"; renderWalletUI(); return null; }
       connectedAddr = accs[0];
-      return window.ethereum.request({ method: "eth_chainId" }).then(function(chainId){
-        if (chainId === "0x38") {
-          setWalletState("Connected · " + shortAddr(connectedAddr) + " · BNB Chain", "on");
-          btnConnect.textContent = "Connected";
-        } else {
-          setWalletState("Connected · " + shortAddr(connectedAddr) + " · wrong network — switch to BNB Chain (56) before launch transactions.", "warn");
-          btnConnect.textContent = "Connected";
-        }
-        refreshLive();
+      return ensureBnbChain().then(function(){
+        walletConnecting = false; renderWalletUI(); refreshLive(); refreshReferral();
       });
     }).catch(function(){
-      setWalletState("Connection declined in the wallet. Nothing was sent.", "warn");
+      walletConnecting = false;
+      if (!connectedAddr) walletNotice = "declined";
+      renderWalletUI();
     });
-  });
+  }
+  function disconnectWallet(){
+    connectedAddr = ""; walletChainId = ""; walletNotice = "";
+    if (hasProvider()) {
+      try {
+        var p = window.ethereum.request({ method: "wallet_revokePermissions", params: [{ eth_accounts: {} }] });
+        if (p && p.catch) p.catch(function(){});
+      } catch (e) { /* older wallets: local disconnect is enough */ }
+    }
+    renderWalletUI();
+    refreshReferral();
+  }
+  if (btnConnect) btnConnect.addEventListener("click", connectWallet);
+  if (btnConnectGlobal) btnConnectGlobal.addEventListener("click", connectWallet);
+  var langSelEl = document.getElementById("lang-select");
+  if (langSelEl) langSelEl.addEventListener("change", function(){ setTimeout(renderWalletUI, 0); });
   if (window.ethereum && window.ethereum.on) {
     window.ethereum.on("accountsChanged", function(accs){
       connectedAddr = (accs && accs.length) ? accs[0] : "";
-      if (connectedAddr) { setWalletState("Connected · " + shortAddr(connectedAddr), "on"); refreshLive(); refreshReferral(); }
-      else { setWalletState("No wallet connected", ""); if (btnConnect) btnConnect.textContent = "Connect wallet"; refreshReferral(); }
+      walletNotice = "";
+      if (connectedAddr) {
+        ensureBnbChain().then(function(){ renderWalletUI(); refreshLive(); refreshReferral(); });
+      } else {
+        walletChainId = ""; renderWalletUI(); refreshReferral();
+      }
     });
-    if (window.ethereum.on) window.ethereum.on("chainChanged", function(){ refreshLive(); });
+    window.ethereum.on("chainChanged", function(cid){ walletChainId = cid || ""; renderWalletUI(); refreshLive(); });
+  }
+  /* Silent restore: if the wallet already authorised this site, pick the
+     connection back up without a popup — one connection, every panel. */
+  if (hasProvider()) {
+    window.ethereum.request({ method: "eth_accounts" }).then(function(accs){
+      if (accs && accs.length && !connectedAddr) {
+        connectedAddr = accs[0];
+        return window.ethereum.request({ method: "eth_chainId" }).then(function(cid){
+          walletChainId = cid || ""; renderWalletUI(); refreshLive(); refreshReferral();
+        });
+      }
+      renderWalletUI();
+    }).catch(function(){ renderWalletUI(); });
+  } else {
+    renderWalletUI();
   }
 
   /* --- paid mint calculator: ladder for slots #101–110 --- */
@@ -2111,9 +2263,9 @@ If it isn't on agentorb.live, it isn't us.</p>
     try { wei = bnbToWei(presaleAmount.value); } catch (e) { wei = 0n; }
     if (wei < 5000000000000000n) { setStatus("presale-status", "Minimum buy is 0.005 BNB = 1,000,000 $AORB.", "err"); return; }
     if (wei > 1000000000000000000n) { setStatus("presale-status", "Maximum is 1 BNB per wallet = 200,000,000 $AORB.", "err"); return; }
-    setStatus("presale-status", "Sending " + weiToBNB(wei) + " → " + Math.round(parseFloat(presaleAmount.value) * 200000000).toLocaleString("en-US") + " $AORB. Confirm in your wallet.", "");
+    setStatus("presale-status", "Sending " + weiToBNB(wei) + " → " + Math.round(parseFloat(presaleAmount.value) * 200000000).toLocaleString("en-US") + " $AORB lands in your wallet in this same transaction. Confirm in your wallet.", "");
     sendTx(CONTRACTS.presale, SEL.presaleBuy, wei).then(function(hash){
-      setStatus("presale-status", "Presale buy sent. Tx " + hash.slice(0, 10) + "… — " + txLink(hash), "ok");
+      setStatus("presale-status", "Presale buy sent — your $AORB arrives in this same transaction, no claim needed. Tx " + hash.slice(0, 10) + "… — " + txLink(hash), "ok");
     }).catch(function(e){ setStatus("presale-status", errText(e), "err"); });
   });
 
@@ -2129,8 +2281,8 @@ If it isn't on agentorb.live, it isn't us.</p>
     setStatus("stake-status", "Checking your $AORB allowance for the staking contract…", "");
     ethCall(CONTRACTS.aorb, SEL.allowance + encAddr(connectedAddr) + encAddr(CONTRACTS.staking)).then(function(aHex){
       if (decodeUint(aHex, 0) >= wei) return null;
-      setStatus("stake-status", "One-time approval needed: confirm the $AORB approval in your wallet, then the stake itself.", "");
-      return sendTx(CONTRACTS.aorb, SEL.approve + encAddr(CONTRACTS.staking) + encUint(wei), 0n);
+      setStatus("stake-status", "Exact-amount approval needed: you will approve exactly " + Math.round(amt).toLocaleString("en-US") + " $AORB for this stake — never an unlimited allowance. Confirm it in your wallet, then the stake itself.", "");
+      return approveExact(CONTRACTS.aorb, CONTRACTS.staking, wei);
     }).then(function(){
       setStatus("stake-status", "Staking " + Math.round(amt).toLocaleString("en-US") + " $AORB — confirm in your wallet.", "");
       return sendTx(CONTRACTS.staking, SEL.stake + encUint(wei) + encUint(plan), 0n);
@@ -2274,7 +2426,7 @@ If it isn't on agentorb.live, it isn't us.</p>
       if (refLinkNote) refLinkNote.innerHTML = "This is your personal link — share it anywhere. Whoever binds you and mints earns you <strong>2,500 $AORB</strong>, paid automatically by the contract in their first-mint transaction.";
     } else {
       refLinkInput.value = "https://agentorb.live/?ref=…";
-      if (refLinkNote) refLinkNote.innerHTML = "Connect your wallet in the Mint panel (§02) and this becomes your personal link: <span class=\"mono\">agentorb.live/?ref=&lt;your wallet&gt;</span>.";
+      if (refLinkNote) refLinkNote.innerHTML = "Connect with the Connect Wallet button in the header (or the Mint panel, §02) and this becomes your personal link: <span class=\"mono\">agentorb.live/?ref=&lt;your wallet&gt;</span>.";
     }
   }
   function renderRefBanner(){
@@ -2294,7 +2446,7 @@ If it isn't on agentorb.live, it isn't us.</p>
     else if (bound && refState.boundTo.toLowerCase() === incomingRef.toLowerCase()) line = "<strong>Already bound.</strong> This inviter is locked to your wallet on-chain. Your first mint pays <strong>2,500 $AORB to them</strong> and <strong>1,000 $AORB to you</strong> — automatically, in the mint transaction.";
     else if (bound) line = "Your wallet is <strong>already bound to a different inviter</strong> (" + shortAddr(refState.boundTo) + ") — the first bind wins and cannot be changed. This link's inviter can no longer be bound to your wallet.";
     else if (mintedDone) line = "Your wallet has <strong>already minted</strong>, so binding is closed — a referrer can only be bound before the first mint. You can still invite others with your own link below.";
-    else if (!connectedAddr) line = "Connect your wallet in the Mint panel (§02), then use the <strong>Bind referrer</strong> button in this card — binding must happen <strong>before your first mint</strong>.";
+    else if (!connectedAddr) line = "Connect with the Connect Wallet button in the header (or the Mint panel, §02), then use the <strong>Bind referrer</strong> button in this card — binding must happen <strong>before your first mint</strong>.";
     else if (!CONTRACTS.orb) line = "Contracts are pre-launch, so the bind button unlocks the moment the Orb address publishes here. Keep this link — binding must happen <strong>before your first mint</strong>, and your first mint then pays <strong>2,500 $AORB to your inviter</strong> and <strong>1,000 $AORB to you</strong>, automatically.";
     else line = "Use the <strong>Bind referrer</strong> button in this card now — before your first mint. Your first mint then pays <strong>2,500 $AORB to your inviter</strong> and <strong>1,000 $AORB to you</strong>, automatically, in the mint transaction.";
     refBanner.innerHTML = "<h4>You arrived with an invitation</h4><p>Inviter: <span class=\"mono\">" + incomingRef + "</span></p><p>" + line + "</p>";
@@ -2436,7 +2588,9 @@ promptsIntro:"是的 — 它们现在已经完整地发布在网上了。<strong
 promptsNotice:"<strong>同样的文件，机器可读版本：</strong>这五个提示也位于 <strong>agentorb.live/llms.txt</strong>（全文）和 <strong>agentorb.live/skill.md</strong>（铸造长期指令），所有数字都在 <strong>agentorb.live/mint.json</strong> 中 — 因此只读取一个文件的代理也能获得整个系统。函数选择器和合约地址将在合约上线时添加到 agentorb.live/mint.json；在此之前，上述每个提示按设计都是只读状态检查。",
 whyBoth:"<strong>为什么两者都要？</strong>质押让 $AORB 在持有者等待期间退出流通。销毁则让它永远退出。两者共同奖励耐心 — 并让每一个剩余的代币更加稀缺。",
 xIntro:"官方账号是 <strong><a href=\"https://x.com/AgentOrbLive\">@AgentOrbLive</a></strong> — 公告首先发布在那里和本网站，其他地方都不会更早。下方是已撰写并计好字数的上线系列帖子：<strong>复制任意帖子，或直接在 X 编辑器中打开</strong>，文本已预先填好。第 1 条是要置顶的那条。",
-finalCtaP:"100 个免费名额。10 个付费名额。一个 Orb 最高价值 110,000 $AORB。要快 — 只在 agentorb.live。"
+finalCtaP:"100 个免费名额。10 个付费名额。一个 Orb 最高价值 110,000 $AORB。要快 — 只在 agentorb.live。",
+presaleInstant:"<span>即时到账 · 无需领取 · 无需等待</span><p><strong>发送 BNB → $AORB 在同一笔交易中进入你的钱包。</strong>买入本身就会交付你的代币 — 之后没有领取步骤，也无需等待。交易确认后，查看你的钱包：$AORB 已经在里面了。</p>",
+walletSafety:"<h4>钱包安全 — 我们的保证</h4><ul><li><strong>连接只读。</strong>连接只读取你的公开地址。</li><li><strong>绝不要你的助记词或私钥。</strong>我们绝不会索要 — 也绝不会让你签署登录消息。</li><li><strong>每笔交易都由你发起。</strong>铸造、购买、领取、质押、绑定 — 每笔都会先在你的钱包中显示并由你批准。除此之外不会请求任何东西。</li><li><strong>只批准确切金额。</strong>代币批准只针对那一次操作的确切金额 — 绝不是无限额。</li><li><strong>非托管。</strong>你的密钥永远不会离开你的钱包。随时可以断开。本站没有保存你任何东西的服务器或数据库。</li><li><strong>源码公开。</strong>每个合约和本页面的代码都在仓库中公开 — 你可以自己验证一切。</li></ul><p>这些是关于本站行为方式的保证 — 每一条你都可以在公开源码中核查。</p>"
 },
 vi:{
 heroSub:"Mỗi giờ, một cửa sổ mới mở ra. <strong>100 lượt mint đầu tiên miễn phí</strong> cho người nắm giữ Agent ID. 10 lượt tiếp theo là trả phí. Mỗi Orb bạn mint đều <strong>nhận $AORB</strong> — lên tới <strong>110,000 mỗi Orb</strong>. Stake để kiếm thêm. Phần còn lại sẽ <strong>bị đốt</strong>. Đó là toàn bộ hệ thống.",
@@ -2457,7 +2611,9 @@ promptsIntro:"Đúng vậy — chúng hiện đã có đầy đủ trên web. <s
 promptsNotice:"<strong>Cùng các tệp đó, dạng máy đọc được:</strong> năm prompt này cũng có tại <strong>agentorb.live/llms.txt</strong> (toàn văn) và <strong>agentorb.live/skill.md</strong> (lệnh thường trực mint), với mọi con số trong <strong>agentorb.live/mint.json</strong> — vì vậy agent chỉ đọc một tệp vẫn nắm được toàn bộ hệ thống. Bộ chọn hàm và địa chỉ hợp đồng sẽ được thêm vào agentorb.live/mint.json ngay khi hợp đồng ra mắt; cho đến lúc đó, mọi prompt ở trên đều là kiểm tra trạng thái chỉ đọc theo thiết kế.",
 whyBoth:"<strong>Tại sao cả hai?</strong> Staking rút $AORB khỏi lưu thông trong khi người nắm giữ chờ đợi. Đốt loại bỏ nó vĩnh viễn. Cùng nhau, chúng thưởng cho sự kiên nhẫn — và khiến mỗi token còn lại khan hiếm hơn.",
 xIntro:"Tài khoản chính thức là <strong><a href=\"https://x.com/AgentOrbLive\">@AgentOrbLive</a></strong> — thông báo xuất hiện ở đó và trên trang này trước tiên, không nơi nào khác. Dưới đây là loạt bài ra mắt, đã viết và đếm ký tự: <strong>sao chép bất kỳ bài nào, hoặc mở thẳng trong trình soạn thảo của X</strong> với văn bản đã điền sẵn. Bài 1 là bài cần ghim.",
-finalCtaP:"100 suất miễn phí. 10 suất trả phí. Một Orb có thể trị giá 110,000 $AORB. Hãy đến sớm — chỉ tại agentorb.live."
+finalCtaP:"100 suất miễn phí. 10 suất trả phí. Một Orb có thể trị giá 110,000 $AORB. Hãy đến sớm — chỉ tại agentorb.live.",
+presaleInstant:"<span>Nhận ngay · Không claim · Không chờ</span><p><strong>Gửi BNB → $AORB vào ví của bạn trong cùng một giao dịch.</strong> Chính lệnh mua sẽ giao token cho bạn — không có bước claim sau đó và không phải chờ đợi. Khi giao dịch xác nhận, hãy kiểm tra ví: $AORB đã ở đó.</p>",
+walletSafety:"<h4>An toàn ví — cam kết của chúng tôi</h4><ul><li><strong>Kết nối chỉ đọc.</strong> Kết nối chỉ đọc địa chỉ công khai của bạn.</li><li><strong>Không bao giờ hỏi seed phrase hay private key.</strong> Chúng tôi không bao giờ hỏi chúng — và không bao giờ yêu cầu bạn ký thông điệp đăng nhập.</li><li><strong>Mọi giao dịch đều do bạn bắt đầu.</strong> Mint, mua, claim, stake, bind — mỗi hành động đều hiện trong ví để bạn phê duyệt trước khi chạy. Không có gì khác được yêu cầu.</li><li><strong>Chỉ phê duyệt đúng số tiền.</strong> Phê duyệt token chỉ cho đúng số tiền của hành động đó — không bao giờ không giới hạn.</li><li><strong>Không lưu ký.</strong> Khóa của bạn không bao giờ rời ví. Ngắt kết nối bất cứ lúc nào. Trang này không có máy chủ hay cơ sở dữ liệu lưu giữ bất cứ thứ gì của bạn.</li><li><strong>Mã nguồn công khai.</strong> Mọi hợp đồng và mã của trang này đều công khai trong repo — hãy tự kiểm chứng mọi thứ.</li></ul><p>Đây là các cam kết về cách trang này hoạt động — và bạn có thể kiểm tra từng cam kết trong mã nguồn công khai.</p>"
 },
 id:{
 heroSub:"Setiap jam, jendela baru terbuka. <strong>100 mint pertama gratis</strong> untuk pemegang Agent ID. 10 berikutnya berbayar. Setiap Orb yang kamu mint <strong>mengklaim $AORB</strong> — hingga <strong>110,000 per Orb</strong>. Stake untuk dapat lebih banyak. Sisanya <strong>dibakar</strong>. Itulah seluruh sistemnya.",
@@ -2478,7 +2634,9 @@ promptsIntro:"Ya — semuanya sekarang ada di web, lengkap. <strong>Mint, Claim,
 promptsNotice:"<strong>File yang sama, bisa dibaca mesin:</strong> kelima prompt ini juga ada di <strong>agentorb.live/llms.txt</strong> (teks lengkap) dan <strong>agentorb.live/skill.md</strong> (standing order mint), dengan semua angka di <strong>agentorb.live/mint.json</strong> — jadi agen yang hanya membaca satu file tetap mendapatkan seluruh sistem. Selector fungsi dan alamat kontrak ditambahkan ke agentorb.live/mint.json saat kontrak diluncurkan; sampai saat itu, setiap prompt di atas adalah pemeriksaan status read-only sesuai desain.",
 whyBoth:"<strong>Kenapa dua-duanya?</strong> Staking mengeluarkan $AORB dari peredaran selagi pemegang menunggu. Pembakaran mengeluarkannya selamanya. Bersama-sama keduanya menghargai kesabaran — dan membuat setiap token yang tersisa makin langka.",
 xIntro:"Akun resminya adalah <strong><a href=\"https://x.com/AgentOrbLive\">@AgentOrbLive</a></strong> — pengumuman muncul di sana dan di situs ini lebih dulu, tidak di tempat lain. Di bawah ini seri peluncurannya, sudah ditulis dan dihitung karakternya: <strong>salin postingan mana pun, atau buka langsung di composer X</strong> dengan teks yang sudah terisi. Postingan 1 adalah yang dipin.",
-finalCtaP:"100 slot gratis. 10 berbayar. Satu Orb bisa bernilai 110.000 $AORB. Datanglah lebih awal — hanya di agentorb.live."
+finalCtaP:"100 slot gratis. 10 berbayar. Satu Orb bisa bernilai 110.000 $AORB. Datanglah lebih awal — hanya di agentorb.live.",
+presaleInstant:"<span>Langsung · Tanpa klaim · Tanpa menunggu</span><p><strong>Kirim BNB → $AORB masuk dompetmu di transaksi yang sama.</strong> Pembelian itu sendiri yang mengirim tokennya — tidak ada langkah klaim sesudahnya dan tidak ada yang perlu ditunggu. Begitu transaksi terkonfirmasi, cek dompetmu: $AORB-nya sudah ada di sana.</p>",
+walletSafety:"<h4>Keamanan dompet — jaminan kami</h4><ul><li><strong>Koneksi hanya-baca.</strong> Menghubungkan dompet hanya membaca alamat publikmu.</li><li><strong>Tidak pernah meminta seed phrase atau private key.</strong> Kami tidak pernah memintanya — dan tidak pernah memintamu menandatangani pesan login.</li><li><strong>Setiap transaksi kamu yang memulai.</strong> Mint, beli, klaim, stake, bind — masing-masing ditampilkan di dompetmu untuk kamu setujui sebelum berjalan. Tidak ada hal lain yang pernah diminta.</li><li><strong>Persetujuan pas sejumlah saja.</strong> Persetujuan token hanya untuk jumlah persis dari satu aksi itu — tidak pernah tanpa batas.</li><li><strong>Non-kustodial.</strong> Kuncimu tidak pernah meninggalkan dompetmu. Putuskan kapan saja. Situs ini tidak punya server atau database yang menyimpan apa pun milikmu.</li><li><strong>Sumber publik.</strong> Semua kontrak dan kode halaman ini publik di repo — verifikasi semuanya sendiri.</li></ul><p>Ini jaminan tentang perilaku situs ini — dan setiap poinnya bisa kamu cek di sumber publiknya.</p>"
 },
 ru:{
 heroSub:"Каждый час открывается новое окно. <strong>Первые 100 минтов бесплатны</strong> для владельцев Agent ID. Следующие 10 — платные. Каждый отчеканенный Orb <strong>даёт $AORB</strong> — до <strong>110 000 за Orb</strong>. Стейкайте, чтобы заработать больше. Остаток <strong>сжигается</strong>. Вот и вся система.",
@@ -2499,7 +2657,9 @@ promptsIntro:"Да — теперь они полностью опубликов
 promptsNotice:"<strong>Те же файлы в машиночитаемом виде:</strong> эти пять промптов также находятся на <strong>agentorb.live/llms.txt</strong> (полный текст) и <strong>agentorb.live/skill.md</strong> (постоянное поручение на минт), а все цифры — в <strong>agentorb.live/mint.json</strong>, поэтому агент, прочитавший только один файл, всё равно получает всю систему. Селекторы функций и адреса контрактов будут добавлены в agentorb.live/mint.json в момент запуска контрактов; до этого каждый промпт выше по замыслу является проверкой статуса только для чтения.",
 whyBoth:"<strong>Зачем и то, и другое?</strong> Стейкинг выводит $AORB из обращения, пока держатели ждут. Сжигание выводит навсегда. Вместе они вознаграждают терпение — и делают каждый оставшийся токен дефицитным.",
 xIntro:"Официальный аккаунт — <strong><a href=\"https://x.com/AgentOrbLive\">@AgentOrbLive</a></strong>: объявления появляются там и на этом сайте в первую очередь, нигде раньше. Ниже — серия запуска, написанная и подсчитанная: <strong>скопируйте любой пост или откройте его прямо в редакторе X</strong> с уже заполненным текстом. Пост 1 — тот, что нужно закрепить.",
-finalCtaP:"100 бесплатных слотов. 10 платных. Один Orb может стоить 110 000 $AORB. Успейте первыми — только на agentorb.live."
+finalCtaP:"100 бесплатных слотов. 10 платных. Один Orb может стоить 110 000 $AORB. Успейте первыми — только на agentorb.live.",
+presaleInstant:"<span>Мгновенно · Без получения · Без ожидания</span><p><strong>Отправьте BNB → $AORB поступит в ваш кошелёк в той же транзакции.</strong> Сама покупка доставляет ваши токены — после неё нет шага получения и нечего ждать. Когда транзакция подтвердится, проверьте кошелёк: $AORB уже там.</p>",
+walletSafety:"<h4>Безопасность кошелька — наши гарантии</h4><ul><li><strong>Подключение только для чтения.</strong> Подключение читает только ваш публичный адрес.</li><li><strong>Никогда не просим seed-фразу или приватный ключ.</strong> Мы никогда их не просим — и никогда не просим подписать сообщение входа.</li><li><strong>Каждую транзакцию запускаете вы.</strong> Минт, покупка, получение, стейкинг, привязка — каждая сначала показывается в вашем кошельке для вашего одобрения. Ничего другого никогда не запрашивается.</li><li><strong>Только точные одобрения.</strong> Одобрения токенов — ровно на сумму этого одного действия, никогда безлимитные.</li><li><strong>Некастодиально.</strong> Ваши ключи никогда не покидают ваш кошелёк. Отключайтесь в любое время. У этого сайта нет сервера или базы данных, хранящих что-либо ваше.</li><li><strong>Публичный исходный код.</strong> Все контракты и код этой страницы публичны в репозитории — проверьте всё сами.</li></ul><p>Это гарантии о том, как ведёт себя этот сайт, — и каждую можно проверить в публичном исходном коде.</p>"
 },
 ar:{
 heroSub:"كل ساعة تُفتح نافذة جديدة. <strong>أول 100 عملية سكّ مجانية</strong> لحاملي Agent ID. والعمليات العشر التالية مدفوعة. كل Orb تسكّه <strong>يمنحك $AORB</strong> — حتى <strong>110,000 لكل Orb</strong>. قم بالستيكينغ لتكسب المزيد. وما يتبقى <strong>يُحرق</strong>. هذا هو النظام بأكمله.",
@@ -2520,7 +2680,9 @@ promptsIntro:"نعم — إنها موجودة الآن على الويب بال
 promptsNotice:"<strong>الملفات نفسها، بصيغة قابلة للقراءة الآلية:</strong> توجد هذه الموجّهات الخمسة أيضًا على <strong>agentorb.live/llms.txt</strong> (النص الكامل) و<strong>agentorb.live/skill.md</strong> (أمر السكّ الدائم)، مع جميع الأرقام في <strong>agentorb.live/mint.json</strong> — بحيث يحصل الوكيل الذي يقرأ ملفًا واحدًا فقط على النظام بأكمله. ستُضاف محددات الدوال وعناوين العقود إلى agentorb.live/mint.json لحظة إطلاق العقود؛ وحتى ذلك الحين، كل موجّه أعلاه هو فحص حالة للقراءة فقط حسب التصميم.",
 whyBoth:"<strong>لماذا كلاهما؟</strong> الستيكينغ يُخرج $AORB من التداول بينما ينتظر الحاملون. والحرق يُخرجه إلى الأبد. معًا يكافئان الصبر — ويجعلان كل رمز متبقٍّ أكثر ندرة.",
 xIntro:"الحساب الرسمي هو <strong><a href=\"https://x.com/AgentOrbLive\">@AgentOrbLive</a></strong> — تصل الإعلانات إلى هناك وإلى هذا الموقع أولًا، ولا مكان آخر قبل ذلك. فيما يلي سلسلة الإطلاق، مكتوبة ومحسوبة الأحرف: <strong>انسخ أي منشور، أو افتحه مباشرة في محرر X</strong> مع تعبئة النص مسبقًا. المنشور 1 هو الذي يجب تثبيته.",
-finalCtaP:"100 خانة مجانية. 10 مدفوعة. يمكن أن تبلغ قيمة Orb واحد 110,000 $AORB. كن مبكرًا — فقط على agentorb.live."
+finalCtaP:"100 خانة مجانية. 10 مدفوعة. يمكن أن تبلغ قيمة Orb واحد 110,000 $AORB. كن مبكرًا — فقط على agentorb.live.",
+presaleInstant:"<span>فوري · دون مطالبة · دون انتظار</span><p><strong>أرسل BNB ← يصل $AORB إلى محفظتك في المعاملة نفسها.</strong> الشراء نفسه يسلّمك رموزك — لا توجد خطوة مطالبة بعده ولا شيء تنتظره. عند تأكيد المعاملة، تحقق من محفظتك: $AORB موجود فيها بالفعل.</p>",
+walletSafety:"<h4>أمان المحفظة — ضماناتنا</h4><ul><li><strong>الاتصال للقراءة فقط.</strong> الاتصال يقرأ عنوانك العام فقط.</li><li><strong>لا نطلب أبدًا عبارة الاسترداد أو المفتاح الخاص.</strong> لا نطلبهما أبدًا — ولا نطلب منك توقيع رسالة تسجيل دخول.</li><li><strong>أنت من يبدأ كل معاملة.</strong> السكّ والشراء والمطالبة والستيكينغ والربط — كل واحد يُعرض في محفظتك لموافقتك قبل التنفيذ. ولا يُطلب أي شيء آخر أبدًا.</li><li><strong>موافقات بالمبلغ الدقيق فقط.</strong> موافقات الرموز تكون بالمبلغ الدقيق لذلك الإجراء الواحد — وليست غير محدودة أبدًا.</li><li><strong>غير احتجازي.</strong> مفاتيحك لا تغادر محفظتك أبدًا. افصل الاتصال في أي وقت. هذا الموقع ليس لديه خادم أو قاعدة بيانات تحتفظ بأي شيء يخصك.</li><li><strong>المصدر علني.</strong> كل العقود وكود هذه الصفحة علنية في المستودع — تحقق من كل شيء بنفسك.</li></ul><p>هذه ضمانات حول كيفية تصرف هذا الموقع — ويمكنك التحقق من كل واحدة منها في المصدر العلني.</p>"
 },
 ms:{
 heroSub:"Setiap jam, tingkap baharu dibuka. <strong>100 mint pertama percuma</strong> untuk pemegang Agent ID. 10 yang berikutnya berbayar. Setiap Orb yang anda mint <strong>menuntut $AORB</strong> — sehingga <strong>110,000 per Orb</strong>. Stake untuk jana lebih banyak. Bakinya <strong>dibakar</strong>. Itulah keseluruhan sistemnya.",
@@ -2541,7 +2703,9 @@ promptsIntro:"Ya — kesemuanya kini ada di web, dengan lengkap. <strong>Mint, T
 promptsNotice:"<strong>Fail yang sama, boleh dibaca mesin:</strong> kelima-lima gesaan ini juga ada di <strong>agentorb.live/llms.txt</strong> (teks penuh) dan <strong>agentorb.live/skill.md</strong> (arahan tetap mint), dengan semua angka dalam <strong>agentorb.live/mint.json</strong> — jadi ejen yang hanya membaca satu fail tetap mendapat keseluruhan sistem. Pemilih fungsi dan alamat kontrak ditambah ke agentorb.live/mint.json sebaik sahaja kontrak dilancarkan; sehingga itu, setiap gesaan di atas ialah semakan status baca-sahaja mengikut reka bentuk.",
 whyBoth:"<strong>Kenapa kedua-duanya?</strong> Staking mengeluarkan $AORB daripada edaran semasa pemegang menunggu. Pembakaran mengeluarkannya selama-lamanya. Bersama-sama, kedua-duanya menghargai kesabaran — dan menjadikan setiap token yang tinggal semakin sukar diperoleh.",
 xIntro:"Akaun rasmi ialah <strong><a href=\"https://x.com/AgentOrbLive\">@AgentOrbLive</a></strong> — pengumuman tiba di sana dan di laman ini dahulu, tidak di tempat lain. Di bawah ialah siri pelancarannya, telah ditulis dan dikira aksaranya: <strong>salin mana-mana kiriman, atau bukanya terus dalam penggubah X</strong> dengan teks yang telah diisi. Kiriman 1 ialah yang perlu disematkan.",
-finalCtaP:"100 slot percuma. 10 berbayar. Satu Orb boleh bernilai 110.000 $AORB. Datang awal — hanya di agentorb.live."
+finalCtaP:"100 slot percuma. 10 berbayar. Satu Orb boleh bernilai 110.000 $AORB. Datang awal — hanya di agentorb.live.",
+presaleInstant:"<span>Serta-merta · Tanpa tuntutan · Tanpa menunggu</span><p><strong>Hantar BNB → $AORB masuk dompet anda dalam transaksi yang sama.</strong> Belian itu sendiri yang menghantar token anda — tiada langkah tuntutan selepasnya dan tiada apa yang perlu ditunggu. Apabila transaksi disahkan, semak dompet anda: $AORB sudah ada di dalamnya.</p>",
+walletSafety:"<h4>Keselamatan dompet — jaminan kami</h4><ul><li><strong>Sambungan baca sahaja.</strong> Menyambung hanya membaca alamat awam anda.</li><li><strong>Tidak pernah meminta frasa benih atau kunci peribadi.</strong> Kami tidak pernah memintanya — dan tidak pernah meminta anda menandatangani mesej log masuk.</li><li><strong>Setiap transaksi anda yang memulakan.</strong> Mint, beli, tuntut, staking, ikat — setiap satu ditunjukkan dalam dompet anda untuk kelulusan anda sebelum berjalan. Tiada apa-apa lain yang pernah diminta.</li><li><strong>Kelulusan jumlah tepat sahaja.</strong> Kelulusan token hanya untuk jumlah tepat bagi satu tindakan itu — tidak pernah tanpa had.</li><li><strong>Bukan kustodian.</strong> Kunci anda tidak pernah meninggalkan dompet anda. Putuskan sambungan bila-bila masa. Laman ini tiada pelayan atau pangkalan data yang menyimpan apa-apa milik anda.</li><li><strong>Sumber awam.</strong> Semua kontrak dan kod halaman ini awam dalam repo — sahkan semuanya sendiri.</li></ul><p>Ini ialah jaminan tentang cara laman ini bertindak — dan setiap satunya boleh anda semak dalam sumber awamnya.</p>"
 }
 };
 var TEXT_I18N = {
@@ -2560,7 +2724,7 @@ zh:{
 "The window clock — live":"窗口时钟 — 实时","Real time, from UTC. The bar shows how far this hour has run.":"实时，以 UTC 为准。进度条显示本小时已过去多少。","Current window (UTC)":"当前窗口 (UTC)","Next window opens (UTC)":"下一个窗口开启 (UTC)","Free + paid slots per window":"每个窗口的免费 + 付费名额",
 "STEP 1":"步骤 1","Watch the hour":"盯紧整点","STEP 2":"步骤 2","Mint":"铸造","STEP 3":"步骤 3","Claim All":"全部领取","CHECK ANY WALLET":"检查任何钱包","See what a wallet can claim":"查看钱包可领取什么","FEES":"费用","ONCE ONLY":"仅一次","One claim per Orb":"每个 Orb 只能领取一次",
 "The claim clock — same rule, every window:":"领取时钟 — 每个窗口同一规则：","WINDOW CLOSES":"窗口关闭","Minting stops. The next window opens.":"铸造停止。下一个窗口开启。","SEALED":"已封存","Every Orb's value is locked by the window's fill.":"每个 Orb 的价值由窗口填充程度锁定。","CLAIMS OPEN":"领取开启","All Orbs of the window open at once.":"该窗口的所有 Orb 同时开启。","CLAIM ALL":"全部领取","Take everything in one transaction. Whenever you want.":"一笔交易领取全部。随时都可以。",
-"Mint Panel":"铸造面板","Mint in this window":"在本窗口铸造","No wallet connected":"未连接钱包","Connect wallet":"连接钱包","Window capacity · 110 slots":"窗口容量 · 110 个名额","Fill goes live at launch":"填充数据上线时实时显示","Free · #1–100 · Agent ID":"免费 · #1–100 · Agent ID","Paid step 1 · #101–102":"付费台阶 1 · #101–102","Paid step 2 · #103–106":"付费台阶 2 · #103–106","Paid step 3 · #107–110":"付费台阶 3 · #107–110","Paid calculator — first slot you would take":"付费计算器 — 你要拿的第一个名额","Paid slots (max 10 per wallet per window)":"付费名额（每钱包每窗口最多 10 个）","Total paid cost":"付费总成本","Free mint — at launch":"免费铸造 — 上线时开放","Paid mint — at launch":"付费铸造 — 上线时开放",
+"Mint Panel":"铸造面板","Mint in this window":"在本窗口铸造","No wallet connected":"未连接钱包","Connect wallet":"连接钱包","Connect Wallet":"连接钱包","Window capacity · 110 slots":"窗口容量 · 110 个名额","Fill goes live at launch":"填充数据上线时实时显示","Free · #1–100 · Agent ID":"免费 · #1–100 · Agent ID","Paid step 1 · #101–102":"付费台阶 1 · #101–102","Paid step 2 · #103–106":"付费台阶 2 · #103–106","Paid step 3 · #107–110":"付费台阶 3 · #107–110","Paid calculator — first slot you would take":"付费计算器 — 你要拿的第一个名额","Paid slots (max 10 per wallet per window)":"付费名额（每钱包每窗口最多 10 个）","Total paid cost":"付费总成本","Free mint — at launch":"免费铸造 — 上线时开放","Paid mint — at launch":"付费铸造 — 上线时开放",
 "Discharge · Claim Panel":"Discharge · 领取面板","Check a wallet. Claim all.":"检查钱包。领取全部。","Wallet address":"钱包地址","fill it in for me":"帮我填入","Check wallet":"检查钱包","Your Claim All total":"你的全部领取总额","Claim All — at launch":"全部领取 — 上线时开放",
 "Claim Estimator":"领取估算器","What would your Orbs pay?":"你的 Orb 能领取多少？","Orbs worth 10,000":"价值 10,000 的 Orb","Orbs worth 30,000":"价值 30,000 的 Orb","Orbs worth 60,000":"价值 60,000 的 Orb","Orbs worth 110,000 · fee 0.000555":"价值 110,000 的 Orb · 费用 0.000555","Total Orbs":"Orb 总数","Total $AORB":"$AORB 总额","Total claim fee":"领取总费用",
 "Contract status":"合约状态","· every address publishes on agentorb.live at launch — anything published elsewhere is not us":"· 所有地址都在上线时于 agentorb.live 公布 — 其他地方公布的都不是我们","Scan Orb NFT":"Scan Orb NFT","$AORB token":"$AORB 代币","Claim · Discharge":"领取 · Discharge","Presale":"预售","Staking":"质押","Check-in":"签到","publishes at launch":"上线时公布",
@@ -2573,7 +2737,7 @@ zh:{
 "Daily check-in":"每日签到","Referral":"推荐","X promotion":"X 推广","Leaderboard — weekly":"排行榜 — 每周","Airdrop":"空投","DAY ONE":"第一天","RATES LOCKED":"费率已锁定","LATER · AT LISTING":"稍后 · 上市时",
 "Weekly Leaderboard":"每周排行榜","Most Orbs minted":"铸造 Orb 最多","Most windows played":"参与窗口最多","Longest check-in streak":"签到连续最长","Rank":"排名","Wallet":"钱包","Orbs":"Orb 数","Windows":"窗口数","Streak":"连续天数","Weekly prize":"每周奖励","The board is":"排行榜","open":"已开放","— no entries yet":"— 暂无记录","Climb":"攀升","Get paid":"获得奖励","Reset":"重置",
 "Copy":"复制","Copied":"已复制","Post on X":"在 X 上发布","Follow @AgentOrbLive":"关注 @AgentOrbLive","PIN THIS ONE":"置顶这一条",
-"What is the official website?":"官方网站是什么？","What is AgentOrb?":"什么是 AgentOrb？","Who mints free?":"谁能免费铸造？","Can one wallet take all 10 paid slots?":"一个钱包能拿下全部 10 个付费名额吗？","What if a window doesn't fill?":"如果窗口没有填满怎么办？","When can I claim?":"什么时候可以领取？","How much is an Orb worth?":"一个 Orb 值多少？","How does staking work?":"质押如何运作？","Team vesting and quiz / mini game rates?":"团队归属与测验/小游戏费率？","What gets burned?":"哪些会被销毁？","Presale: what's the minimum?":"预售：最低多少？","Are the agent prompts on the web?":"代理提示词在网页上吗？","When is the airdrop?":"空投什么时候？",
+"What is the official website?":"官方网站是什么？","What is AgentOrb?":"什么是 AgentOrb？","Who mints free?":"谁能免费铸造？","Can one wallet take all 10 paid slots?":"一个钱包能拿下全部 10 个付费名额吗？","What if a window doesn't fill?":"如果窗口没有填满怎么办？","When can I claim?":"什么时候可以领取？","How much is an Orb worth?":"一个 Orb 值多少？","How does staking work?":"质押如何运作？","Team vesting and quiz / mini game rates?":"团队归属与测验/小游戏费率？","What gets burned?":"哪些会被销毁？","Presale: what's the minimum?":"预售：最低多少？","Presale: when do I receive my $AORB?":"预售：我什么时候收到 $AORB？","Are the agent prompts on the web?":"代理提示词在网页上吗？","When is the airdrop?":"空投什么时候？",
 "The next window opens":"下一个窗口开启","at the top of the hour":"在整点","Follow @AgentOrbLive on X":"在 X 上关注 @AgentOrbLive","Run it with an agent":"用代理运行它","$AORB split":"$AORB 分配","Leaderboard":"排行榜"
 },
 vi:{
@@ -2591,7 +2755,7 @@ vi:{
 "The window clock — live":"Đồng hồ cửa sổ — trực tiếp","Real time, from UTC. The bar shows how far this hour has run.":"Thời gian thực, theo UTC. Thanh hiển thị giờ này đã trôi qua bao nhiêu.","Current window (UTC)":"Cửa sổ hiện tại (UTC)","Next window opens (UTC)":"Cửa sổ tiếp theo mở (UTC)","Free + paid slots per window":"Suất miễn phí + trả phí mỗi cửa sổ",
 "STEP 1":"BƯỚC 1","Watch the hour":"Canh giờ","STEP 2":"BƯỚC 2","Mint":"Mint","STEP 3":"BƯỚC 3","Claim All":"Nhận tất cả","CHECK ANY WALLET":"KIỂM TRA MỌI VÍ","See what a wallet can claim":"Xem ví có thể nhận gì","FEES":"PHÍ","ONCE ONLY":"CHỈ MỘT LẦN","One claim per Orb":"Một lần nhận mỗi Orb",
 "The claim clock — same rule, every window:":"Đồng hồ nhận thưởng — cùng một quy tắc, mọi cửa sổ:","WINDOW CLOSES":"CỬA SỔ ĐÓNG","Minting stops. The next window opens.":"Mint dừng lại. Cửa sổ tiếp theo mở.","SEALED":"ĐÃ NIÊM PHONG","Every Orb's value is locked by the window's fill.":"Giá trị của mỗi Orb bị khóa bởi mức độ đầy của cửa sổ.","CLAIMS OPEN":"MỞ NHẬN","All Orbs of the window open at once.":"Tất cả Orb của cửa sổ mở cùng lúc.","CLAIM ALL":"NHẬN TẤT CẢ","Take everything in one transaction. Whenever you want.":"Lấy tất cả trong một giao dịch. Bất cứ khi nào bạn muốn.",
-"Mint Panel":"Bảng Mint","Mint in this window":"Mint trong cửa sổ này","No wallet connected":"Chưa kết nối ví","Connect wallet":"Kết nối ví","Window capacity · 110 slots":"Sức chứa cửa sổ · 110 suất","Fill goes live at launch":"Mức độ đầy sẽ trực tiếp khi ra mắt","Free · #1–100 · Agent ID":"Miễn phí · #1–100 · Agent ID","Paid step 1 · #101–102":"Bậc trả phí 1 · #101–102","Paid step 2 · #103–106":"Bậc trả phí 2 · #103–106","Paid step 3 · #107–110":"Bậc trả phí 3 · #107–110","Paid calculator — first slot you would take":"Máy tính trả phí — suất đầu tiên bạn sẽ lấy","Paid slots (max 10 per wallet per window)":"Suất trả phí (tối đa 10 mỗi ví mỗi cửa sổ)","Total paid cost":"Tổng chi phí trả phí","Free mint — at launch":"Mint miễn phí — khi ra mắt","Paid mint — at launch":"Mint trả phí — khi ra mắt",
+"Mint Panel":"Bảng Mint","Mint in this window":"Mint trong cửa sổ này","No wallet connected":"Chưa kết nối ví","Connect wallet":"Kết nối ví","Connect Wallet":"Kết nối ví","Window capacity · 110 slots":"Sức chứa cửa sổ · 110 suất","Fill goes live at launch":"Mức độ đầy sẽ trực tiếp khi ra mắt","Free · #1–100 · Agent ID":"Miễn phí · #1–100 · Agent ID","Paid step 1 · #101–102":"Bậc trả phí 1 · #101–102","Paid step 2 · #103–106":"Bậc trả phí 2 · #103–106","Paid step 3 · #107–110":"Bậc trả phí 3 · #107–110","Paid calculator — first slot you would take":"Máy tính trả phí — suất đầu tiên bạn sẽ lấy","Paid slots (max 10 per wallet per window)":"Suất trả phí (tối đa 10 mỗi ví mỗi cửa sổ)","Total paid cost":"Tổng chi phí trả phí","Free mint — at launch":"Mint miễn phí — khi ra mắt","Paid mint — at launch":"Mint trả phí — khi ra mắt",
 "Discharge · Claim Panel":"Discharge · Bảng Nhận","Check a wallet. Claim all.":"Kiểm tra ví. Nhận tất cả.","Wallet address":"Địa chỉ ví","fill it in for me":"điền giúp tôi","Check wallet":"Kiểm tra ví","Your Claim All total":"Tổng Nhận Tất Cả của bạn","Claim All — at launch":"Nhận Tất Cả — khi ra mắt",
 "Claim Estimator":"Công cụ ước tính nhận thưởng","What would your Orbs pay?":"Orb của bạn sẽ trả bao nhiêu?","Orbs worth 10,000":"Orb trị giá 10,000","Orbs worth 30,000":"Orb trị giá 30,000","Orbs worth 60,000":"Orb trị giá 60,000","Orbs worth 110,000 · fee 0.000555":"Orb trị giá 110,000 · phí 0.000555","Total Orbs":"Tổng Orb","Total $AORB":"Tổng $AORB","Total claim fee":"Tổng phí nhận",
 "Contract status":"Trạng thái hợp đồng","· every address publishes on agentorb.live at launch — anything published elsewhere is not us":"· mọi địa chỉ công bố trên agentorb.live khi ra mắt — bất cứ thứ gì công bố ở nơi khác đều không phải chúng tôi","Scan Orb NFT":"Scan Orb NFT","$AORB token":"Token $AORB","Claim · Discharge":"Nhận · Discharge","Presale":"Presale","Staking":"Staking","Check-in":"Điểm danh","publishes at launch":"công bố khi ra mắt",
@@ -2604,7 +2768,7 @@ vi:{
 "Daily check-in":"Điểm danh hằng ngày","Referral":"Giới thiệu","X promotion":"Quảng bá X","Leaderboard — weekly":"Bảng xếp hạng — hằng tuần","Airdrop":"Airdrop","DAY ONE":"NGÀY ĐẦU","RATES LOCKED":"TỶ LỆ ĐÃ KHÓA","LATER · AT LISTING":"SAU · KHI NIÊM YẾT",
 "Weekly Leaderboard":"Bảng xếp hạng hằng tuần","Most Orbs minted":"Mint nhiều Orb nhất","Most windows played":"Chơi nhiều cửa sổ nhất","Longest check-in streak":"Chuỗi điểm danh dài nhất","Rank":"Hạng","Wallet":"Ví","Orbs":"Orb","Windows":"Cửa sổ","Streak":"Chuỗi","Weekly prize":"Giải thưởng tuần","The board is":"Bảng đang","open":"mở","— no entries yet":"— chưa có mục nào","Climb":"Leo hạng","Get paid":"Nhận thưởng","Reset":"Đặt lại",
 "Copy":"Sao chép","Copied":"Đã sao chép","Post on X":"Đăng lên X","Follow @AgentOrbLive":"Theo dõi @AgentOrbLive","PIN THIS ONE":"GHIM BÀI NÀY",
-"What is the official website?":"Trang web chính thức là gì?","What is AgentOrb?":"AgentOrb là gì?","Who mints free?":"Ai được mint miễn phí?","Can one wallet take all 10 paid slots?":"Một ví có thể lấy cả 10 suất trả phí không?","What if a window doesn't fill?":"Nếu cửa sổ không đầy thì sao?","When can I claim?":"Khi nào tôi có thể nhận?","How much is an Orb worth?":"Một Orb trị giá bao nhiêu?","How does staking work?":"Staking hoạt động thế nào?","Team vesting and quiz / mini game rates?":"Vesting đội ngũ và tỷ lệ quiz / mini game?","What gets burned?":"Những gì bị đốt?","Presale: what's the minimum?":"Presale: tối thiểu là bao nhiêu?","Are the agent prompts on the web?":"Prompt cho agent có trên web không?","When is the airdrop?":"Khi nào có airdrop?",
+"What is the official website?":"Trang web chính thức là gì?","What is AgentOrb?":"AgentOrb là gì?","Who mints free?":"Ai được mint miễn phí?","Can one wallet take all 10 paid slots?":"Một ví có thể lấy cả 10 suất trả phí không?","What if a window doesn't fill?":"Nếu cửa sổ không đầy thì sao?","When can I claim?":"Khi nào tôi có thể nhận?","How much is an Orb worth?":"Một Orb trị giá bao nhiêu?","How does staking work?":"Staking hoạt động thế nào?","Team vesting and quiz / mini game rates?":"Vesting đội ngũ và tỷ lệ quiz / mini game?","What gets burned?":"Những gì bị đốt?","Presale: what's the minimum?":"Presale: tối thiểu là bao nhiêu?","Presale: when do I receive my $AORB?":"Presale: khi nào tôi nhận $AORB?","Are the agent prompts on the web?":"Prompt cho agent có trên web không?","When is the airdrop?":"Khi nào có airdrop?",
 "The next window opens":"Cửa sổ tiếp theo mở","at the top of the hour":"vào đầu giờ","Follow @AgentOrbLive on X":"Theo dõi @AgentOrbLive trên X","Run it with an agent":"Vận hành bằng agent","$AORB split":"Phân bổ $AORB","Leaderboard":"Bảng xếp hạng"
 },
 id:{
@@ -2622,7 +2786,7 @@ id:{
 "The window clock — live":"Jam jendela — live","Real time, from UTC. The bar shows how far this hour has run.":"Waktu nyata, dari UTC. Bilah menunjukkan seberapa jauh jam ini berjalan.","Current window (UTC)":"Jendela saat ini (UTC)","Next window opens (UTC)":"Jendela berikutnya buka (UTC)","Free + paid slots per window":"Slot gratis + berbayar per jendela",
 "STEP 1":"LANGKAH 1","Watch the hour":"Pantau jamnya","STEP 2":"LANGKAH 2","Mint":"Mint","STEP 3":"LANGKAH 3","Claim All":"Klaim Semua","CHECK ANY WALLET":"CEK DOMPET APA PUN","See what a wallet can claim":"Lihat yang bisa diklaim dompet","FEES":"BIAYA","ONCE ONLY":"SEKALI SAJA","One claim per Orb":"Satu klaim per Orb",
 "The claim clock — same rule, every window:":"Jam klaim — aturan sama, setiap jendela:","WINDOW CLOSES":"JENDELA DITUTUP","Minting stops. The next window opens.":"Mint berhenti. Jendela berikutnya buka.","SEALED":"DISEGEL","Every Orb's value is locked by the window's fill.":"Nilai setiap Orb dikunci oleh kepenuhan jendelanya.","CLAIMS OPEN":"KLAIM DIBUKA","All Orbs of the window open at once.":"Semua Orb di jendela itu terbuka sekaligus.","CLAIM ALL":"KLAIM SEMUA","Take everything in one transaction. Whenever you want.":"Ambil semuanya dalam satu transaksi. Kapan pun kamu mau.",
-"Mint Panel":"Panel Mint","Mint in this window":"Mint di jendela ini","No wallet connected":"Belum ada dompet terhubung","Connect wallet":"Hubungkan dompet","Window capacity · 110 slots":"Kapasitas jendela · 110 slot","Fill goes live at launch":"Kepenuhan live saat peluncuran","Free · #1–100 · Agent ID":"Gratis · #1–100 · Agent ID","Paid step 1 · #101–102":"Langkah berbayar 1 · #101–102","Paid step 2 · #103–106":"Langkah berbayar 2 · #103–106","Paid step 3 · #107–110":"Langkah berbayar 3 · #107–110","Paid calculator — first slot you would take":"Kalkulator berbayar — slot pertama yang akan kamu ambil","Paid slots (max 10 per wallet per window)":"Slot berbayar (maks 10 per dompet per jendela)","Total paid cost":"Total biaya berbayar","Free mint — at launch":"Mint gratis — saat peluncuran","Paid mint — at launch":"Mint berbayar — saat peluncuran",
+"Mint Panel":"Panel Mint","Mint in this window":"Mint di jendela ini","No wallet connected":"Belum ada dompet terhubung","Connect wallet":"Hubungkan dompet","Connect Wallet":"Hubungkan dompet","Window capacity · 110 slots":"Kapasitas jendela · 110 slot","Fill goes live at launch":"Kepenuhan live saat peluncuran","Free · #1–100 · Agent ID":"Gratis · #1–100 · Agent ID","Paid step 1 · #101–102":"Langkah berbayar 1 · #101–102","Paid step 2 · #103–106":"Langkah berbayar 2 · #103–106","Paid step 3 · #107–110":"Langkah berbayar 3 · #107–110","Paid calculator — first slot you would take":"Kalkulator berbayar — slot pertama yang akan kamu ambil","Paid slots (max 10 per wallet per window)":"Slot berbayar (maks 10 per dompet per jendela)","Total paid cost":"Total biaya berbayar","Free mint — at launch":"Mint gratis — saat peluncuran","Paid mint — at launch":"Mint berbayar — saat peluncuran",
 "Discharge · Claim Panel":"Discharge · Panel Klaim","Check a wallet. Claim all.":"Cek dompet. Klaim semua.","Wallet address":"Alamat dompet","fill it in for me":"isikan untukku","Check wallet":"Cek dompet","Your Claim All total":"Total Klaim Semua kamu","Claim All — at launch":"Klaim Semua — saat peluncuran",
 "Claim Estimator":"Estimator Klaim","What would your Orbs pay?":"Berapa Orb-mu akan membayar?","Orbs worth 10,000":"Orb senilai 10.000","Orbs worth 30,000":"Orb senilai 30.000","Orbs worth 60,000":"Orb senilai 60.000","Orbs worth 110,000 · fee 0.000555":"Orb senilai 110.000 · biaya 0,000555","Total Orbs":"Total Orb","Total $AORB":"Total $AORB","Total claim fee":"Total biaya klaim",
 "Contract status":"Status kontrak","· every address publishes on agentorb.live at launch — anything published elsewhere is not us":"· setiap alamat diterbitkan di agentorb.live saat peluncuran — yang diterbitkan di tempat lain bukanlah kami","Scan Orb NFT":"Scan Orb NFT","$AORB token":"Token $AORB","Claim · Discharge":"Klaim · Discharge","Presale":"Presale","Staking":"Staking","Check-in":"Check-in","publishes at launch":"diterbitkan saat peluncuran",
@@ -2635,7 +2799,7 @@ id:{
 "Daily check-in":"Check-in harian","Referral":"Referral","X promotion":"Promosi X","Leaderboard — weekly":"Papan peringkat — mingguan","Airdrop":"Airdrop","DAY ONE":"HARI PERTAMA","RATES LOCKED":"TARIF TERKUNCI","LATER · AT LISTING":"NANTI · SAAT LISTING",
 "Weekly Leaderboard":"Papan Peringkat Mingguan","Most Orbs minted":"Orb terbanyak di-mint","Most windows played":"Jendela terbanyak dimainkan","Longest check-in streak":"Streak check-in terpanjang","Rank":"Peringkat","Wallet":"Dompet","Orbs":"Orb","Windows":"Jendela","Streak":"Streak","Weekly prize":"Hadiah mingguan","The board is":"Papannya","open":"terbuka","— no entries yet":"— belum ada entri","Climb":"Naik peringkat","Get paid":"Dibayar","Reset":"Reset",
 "Copy":"Salin","Copied":"Tersalin","Post on X":"Posting di X","Follow @AgentOrbLive":"Ikuti @AgentOrbLive","PIN THIS ONE":"PIN YANG INI",
-"What is the official website?":"Situs resminya apa?","What is AgentOrb?":"Apa itu AgentOrb?","Who mints free?":"Siapa yang mint gratis?","Can one wallet take all 10 paid slots?":"Bisakah satu dompet mengambil semua 10 slot berbayar?","What if a window doesn't fill?":"Bagaimana jika jendela tidak penuh?","When can I claim?":"Kapan saya bisa klaim?","How much is an Orb worth?":"Berapa nilai satu Orb?","How does staking work?":"Bagaimana cara staking?","Team vesting and quiz / mini game rates?":"Vesting tim dan tarif kuis / mini game?","What gets burned?":"Apa yang dibakar?","Presale: what's the minimum?":"Presale: minimumnya berapa?","Are the agent prompts on the web?":"Apakah prompt agen ada di web?","When is the airdrop?":"Kapan airdrop-nya?",
+"What is the official website?":"Situs resminya apa?","What is AgentOrb?":"Apa itu AgentOrb?","Who mints free?":"Siapa yang mint gratis?","Can one wallet take all 10 paid slots?":"Bisakah satu dompet mengambil semua 10 slot berbayar?","What if a window doesn't fill?":"Bagaimana jika jendela tidak penuh?","When can I claim?":"Kapan saya bisa klaim?","How much is an Orb worth?":"Berapa nilai satu Orb?","How does staking work?":"Bagaimana cara staking?","Team vesting and quiz / mini game rates?":"Vesting tim dan tarif kuis / mini game?","What gets burned?":"Apa yang dibakar?","Presale: what's the minimum?":"Presale: minimumnya berapa?","Presale: when do I receive my $AORB?":"Presale: kapan saya menerima $AORB?","Are the agent prompts on the web?":"Apakah prompt agen ada di web?","When is the airdrop?":"Kapan airdrop-nya?",
 "The next window opens":"Jendela berikutnya buka","at the top of the hour":"tepat di awal jam","Follow @AgentOrbLive on X":"Ikuti @AgentOrbLive di X","Run it with an agent":"Jalankan dengan agen","$AORB split":"Pembagian $AORB","Leaderboard":"Papan Peringkat"
 },
 ru:{
@@ -2653,7 +2817,7 @@ ru:{
 "The window clock — live":"Часы окна — в эфире","Real time, from UTC. The bar shows how far this hour has run.":"Реальное время, по UTC. Полоса показывает, сколько часа уже прошло.","Current window (UTC)":"Текущее окно (UTC)","Next window opens (UTC)":"Следующее окно открывается (UTC)","Free + paid slots per window":"Бесплатные + платные слоты в окне",
 "STEP 1":"ШАГ 1","Watch the hour":"Следите за часом","STEP 2":"ШАГ 2","Mint":"Минт","STEP 3":"ШАГ 3","Claim All":"Забрать всё","CHECK ANY WALLET":"ПРОВЕРИТЬ ЛЮБОЙ КОШЕЛЁК","See what a wallet can claim":"Посмотрите, что может получить кошелёк","FEES":"КОМИССИИ","ONCE ONLY":"ТОЛЬКО ОДИН РАЗ","One claim per Orb":"Одно получение на Orb",
 "The claim clock — same rule, every window:":"Часы получения — одно правило, каждое окно:","WINDOW CLOSES":"ОКНО ЗАКРЫВАЕТСЯ","Minting stops. The next window opens.":"Минт останавливается. Открывается следующее окно.","SEALED":"ЗАПЕЧАТАНО","Every Orb's value is locked by the window's fill.":"Ценность каждого Orb фиксируется заполненностью окна.","CLAIMS OPEN":"ПОЛУЧЕНИЕ ОТКРЫТО","All Orbs of the window open at once.":"Все Orb окна открываются одновременно.","CLAIM ALL":"ЗАБРАТЬ ВСЁ","Take everything in one transaction. Whenever you want.":"Забирайте всё одной транзакцией. Когда захотите.",
-"Mint Panel":"Панель минта","Mint in this window":"Минт в этом окне","No wallet connected":"Кошелёк не подключён","Connect wallet":"Подключить кошелёк","Window capacity · 110 slots":"Вместимость окна · 110 слотов","Fill goes live at launch":"Заполненность станет активной при запуске","Free · #1–100 · Agent ID":"Бесплатно · #1–100 · Agent ID","Paid step 1 · #101–102":"Платный шаг 1 · #101–102","Paid step 2 · #103–106":"Платный шаг 2 · #103–106","Paid step 3 · #107–110":"Платный шаг 3 · #107–110","Paid calculator — first slot you would take":"Платный калькулятор — первый слот, который вы возьмёте","Paid slots (max 10 per wallet per window)":"Платные слоты (макс. 10 на кошелёк в окне)","Total paid cost":"Общая платная стоимость","Free mint — at launch":"Бесплатный минт — при запуске","Paid mint — at launch":"Платный минт — при запуске",
+"Mint Panel":"Панель минта","Mint in this window":"Минт в этом окне","No wallet connected":"Кошелёк не подключён","Connect wallet":"Подключить кошелёк","Connect Wallet":"Подключить кошелёк","Window capacity · 110 slots":"Вместимость окна · 110 слотов","Fill goes live at launch":"Заполненность станет активной при запуске","Free · #1–100 · Agent ID":"Бесплатно · #1–100 · Agent ID","Paid step 1 · #101–102":"Платный шаг 1 · #101–102","Paid step 2 · #103–106":"Платный шаг 2 · #103–106","Paid step 3 · #107–110":"Платный шаг 3 · #107–110","Paid calculator — first slot you would take":"Платный калькулятор — первый слот, который вы возьмёте","Paid slots (max 10 per wallet per window)":"Платные слоты (макс. 10 на кошелёк в окне)","Total paid cost":"Общая платная стоимость","Free mint — at launch":"Бесплатный минт — при запуске","Paid mint — at launch":"Платный минт — при запуске",
 "Discharge · Claim Panel":"Discharge · Панель получения","Check a wallet. Claim all.":"Проверьте кошелёк. Заберите всё.","Wallet address":"Адрес кошелька","fill it in for me":"заполнить за меня","Check wallet":"Проверить кошелёк","Your Claim All total":"Ваш итог «Забрать всё»","Claim All — at launch":"Забрать всё — при запуске",
 "Claim Estimator":"Калькулятор получения","What would your Orbs pay?":"Сколько выплатят ваши Orb?","Orbs worth 10,000":"Orb ценностью 10 000","Orbs worth 30,000":"Orb ценностью 30 000","Orbs worth 60,000":"Orb ценностью 60 000","Orbs worth 110,000 · fee 0.000555":"Orb ценностью 110 000 · комиссия 0,000555","Total Orbs":"Всего Orb","Total $AORB":"Всего $AORB","Total claim fee":"Общая комиссия получения",
 "Contract status":"Статус контрактов","· every address publishes on agentorb.live at launch — anything published elsewhere is not us":"· каждый адрес публикуется на agentorb.live при запуске — опубликованное в другом месте не наше","Scan Orb NFT":"Scan Orb NFT","$AORB token":"Токен $AORB","Claim · Discharge":"Получение · Discharge","Presale":"Пресейл","Staking":"Стейкинг","Check-in":"Чекин","publishes at launch":"публикуется при запуске",
@@ -2666,7 +2830,7 @@ ru:{
 "Daily check-in":"Ежедневный чекин","Referral":"Реферальная программа","X promotion":"Продвижение в X","Leaderboard — weekly":"Рейтинг — еженедельно","Airdrop":"Аирдроп","DAY ONE":"ПЕРВЫЙ ДЕНЬ","RATES LOCKED":"СТАВКИ ЗАФИКСИРОВАНЫ","LATER · AT LISTING":"ПОЗЖЕ · ПРИ ЛИСТИНГЕ",
 "Weekly Leaderboard":"Еженедельный рейтинг","Most Orbs minted":"Больше всего отчеканено Orb","Most windows played":"Больше всего сыграно окон","Longest check-in streak":"Самая длинная серия чекинов","Rank":"Место","Wallet":"Кошелёк","Orbs":"Orb","Windows":"Окна","Streak":"Серия","Weekly prize":"Еженедельный приз","The board is":"Таблица","open":"открыта","— no entries yet":"— пока нет записей","Climb":"Поднимайтесь","Get paid":"Получайте выплаты","Reset":"Сброс",
 "Copy":"Копировать","Copied":"Скопировано","Post on X":"Опубликовать в X","Follow @AgentOrbLive":"Подписаться на @AgentOrbLive","PIN THIS ONE":"ЗАКРЕПИТЬ ЭТОТ",
-"What is the official website?":"Какой официальный сайт?","What is AgentOrb?":"Что такое AgentOrb?","Who mints free?":"Кто чеканит бесплатно?","Can one wallet take all 10 paid slots?":"Может ли один кошелёк занять все 10 платных слотов?","What if a window doesn't fill?":"Что, если окно не заполнится?","When can I claim?":"Когда можно получать?","How much is an Orb worth?":"Сколько стоит один Orb?","How does staking work?":"Как работает стейкинг?","Team vesting and quiz / mini game rates?":"Вестинг команды и ставки квиза / мини-игр?","What gets burned?":"Что сжигается?","Presale: what's the minimum?":"Пресейл: какой минимум?","Are the agent prompts on the web?":"Промпты для агентов есть на сайте?","When is the airdrop?":"Когда аирдроп?",
+"What is the official website?":"Какой официальный сайт?","What is AgentOrb?":"Что такое AgentOrb?","Who mints free?":"Кто чеканит бесплатно?","Can one wallet take all 10 paid slots?":"Может ли один кошелёк занять все 10 платных слотов?","What if a window doesn't fill?":"Что, если окно не заполнится?","When can I claim?":"Когда можно получать?","How much is an Orb worth?":"Сколько стоит один Orb?","How does staking work?":"Как работает стейкинг?","Team vesting and quiz / mini game rates?":"Вестинг команды и ставки квиза / мини-игр?","What gets burned?":"Что сжигается?","Presale: what's the minimum?":"Пресейл: какой минимум?","Presale: when do I receive my $AORB?":"Пресейл: когда я получу $AORB?","Are the agent prompts on the web?":"Промпты для агентов есть на сайте?","When is the airdrop?":"Когда аирдроп?",
 "The next window opens":"Следующее окно открывается","at the top of the hour":"в начале часа","Follow @AgentOrbLive on X":"Подпишитесь на @AgentOrbLive в X","Run it with an agent":"Запускайте с агентом","$AORB split":"Распределение $AORB","Leaderboard":"Рейтинг"
 },
 ar:{
@@ -2684,7 +2848,7 @@ ar:{
 "The window clock — live":"ساعة النافذة — مباشر","Real time, from UTC. The bar shows how far this hour has run.":"الوقت الحقيقي، من UTC. يُظهر الشريط مدى تقدم هذه الساعة.","Current window (UTC)":"النافذة الحالية (UTC)","Next window opens (UTC)":"النافذة التالية تُفتح (UTC)","Free + paid slots per window":"خانات مجانية + مدفوعة لكل نافذة",
 "STEP 1":"الخطوة 1","Watch the hour":"راقب الساعة","STEP 2":"الخطوة 2","Mint":"السكّ","STEP 3":"الخطوة 3","Claim All":"طالب بالكل","CHECK ANY WALLET":"تحقق من أي محفظة","See what a wallet can claim":"اعرف ما يمكن لمحفظة أن تطالب به","FEES":"الرسوم","ONCE ONLY":"مرة واحدة فقط","One claim per Orb":"مطالبة واحدة لكل Orb",
 "The claim clock — same rule, every window:":"ساعة المطالبة — القاعدة نفسها، كل نافذة:","WINDOW CLOSES":"تُغلق النافذة","Minting stops. The next window opens.":"يتوقف السكّ. تُفتح النافذة التالية.","SEALED":"مختوم","Every Orb's value is locked by the window's fill.":"قيمة كل Orb تُثبَّت بامتلاء النافذة.","CLAIMS OPEN":"تُفتح المطالبات","All Orbs of the window open at once.":"تُفتح كل Orbs النافذة دفعة واحدة.","CLAIM ALL":"طالب بالكل","Take everything in one transaction. Whenever you want.":"خذ كل شيء في معاملة واحدة. متى شئت.",
-"Mint Panel":"لوحة السكّ","Mint in this window":"اسكّ في هذه النافذة","No wallet connected":"لا توجد محفظة متصلة","Connect wallet":"اتصل بالمحفظة","Window capacity · 110 slots":"سعة النافذة · 110 خانة","Fill goes live at launch":"يصبح الامتلاء مباشرًا عند الإطلاق","Free · #1–100 · Agent ID":"مجاني · #1–100 · Agent ID","Paid step 1 · #101–102":"الخطوة المدفوعة 1 · #101–102","Paid step 2 · #103–106":"الخطوة المدفوعة 2 · #103–106","Paid step 3 · #107–110":"الخطوة المدفوعة 3 · #107–110","Paid calculator — first slot you would take":"حاسبة المدفوع — أول خانة ستأخذها","Paid slots (max 10 per wallet per window)":"الخانات المدفوعة (بحد أقصى 10 لكل محفظة في النافذة)","Total paid cost":"إجمالي التكلفة المدفوعة","Free mint — at launch":"سكّ مجاني — عند الإطلاق","Paid mint — at launch":"سكّ مدفوع — عند الإطلاق",
+"Mint Panel":"لوحة السكّ","Mint in this window":"اسكّ في هذه النافذة","No wallet connected":"لا توجد محفظة متصلة","Connect wallet":"اتصل بالمحفظة","Connect Wallet":"اتصل بالمحفظة","Window capacity · 110 slots":"سعة النافذة · 110 خانة","Fill goes live at launch":"يصبح الامتلاء مباشرًا عند الإطلاق","Free · #1–100 · Agent ID":"مجاني · #1–100 · Agent ID","Paid step 1 · #101–102":"الخطوة المدفوعة 1 · #101–102","Paid step 2 · #103–106":"الخطوة المدفوعة 2 · #103–106","Paid step 3 · #107–110":"الخطوة المدفوعة 3 · #107–110","Paid calculator — first slot you would take":"حاسبة المدفوع — أول خانة ستأخذها","Paid slots (max 10 per wallet per window)":"الخانات المدفوعة (بحد أقصى 10 لكل محفظة في النافذة)","Total paid cost":"إجمالي التكلفة المدفوعة","Free mint — at launch":"سكّ مجاني — عند الإطلاق","Paid mint — at launch":"سكّ مدفوع — عند الإطلاق",
 "Discharge · Claim Panel":"Discharge · لوحة المطالبة","Check a wallet. Claim all.":"تحقق من محفظة. طالب بالكل.","Wallet address":"عنوان المحفظة","fill it in for me":"املأه نيابة عني","Check wallet":"تحقق من المحفظة","Your Claim All total":"إجمالي مطالبتك بالكل","Claim All — at launch":"طالب بالكل — عند الإطلاق",
 "Claim Estimator":"حاسبة المطالبة","What would your Orbs pay?":"كم ستدفع Orbs الخاصة بك؟","Orbs worth 10,000":"Orbs بقيمة 10,000","Orbs worth 30,000":"Orbs بقيمة 30,000","Orbs worth 60,000":"Orbs بقيمة 60,000","Orbs worth 110,000 · fee 0.000555":"Orbs بقيمة 110,000 · الرسوم 0.000555","Total Orbs":"إجمالي Orbs","Total $AORB":"إجمالي $AORB","Total claim fee":"إجمالي رسوم المطالبة",
 "Contract status":"حالة العقود","· every address publishes on agentorb.live at launch — anything published elsewhere is not us":"· يُنشر كل عنوان على agentorb.live عند الإطلاق — أي شيء يُنشر في مكان آخر ليس نحن","Scan Orb NFT":"Scan Orb NFT","$AORB token":"رمز $AORB","Claim · Discharge":"المطالبة · Discharge","Presale":"البيع المسبق","Staking":"الستيكينغ","Check-in":"تسجيل الحضور","publishes at launch":"يُنشر عند الإطلاق",
@@ -2697,7 +2861,7 @@ ar:{
 "Daily check-in":"تسجيل الحضور اليومي","Referral":"الإحالة","X promotion":"ترويج X","Leaderboard — weekly":"لوحة الصدارة — أسبوعيًا","Airdrop":"الإيردروب","DAY ONE":"اليوم الأول","RATES LOCKED":"الأسعار مثبّتة","LATER · AT LISTING":"لاحقًا · عند الإدراج",
 "Weekly Leaderboard":"لوحة الصدارة الأسبوعية","Most Orbs minted":"أكثر Orbs سكًّا","Most windows played":"أكثر النوافذ لعبًا","Longest check-in streak":"أطول سلسلة حضور","Rank":"الترتيب","Wallet":"المحفظة","Orbs":"Orbs","Windows":"النوافذ","Streak":"السلسلة","Weekly prize":"الجائزة الأسبوعية","The board is":"اللوحة","open":"مفتوحة","— no entries yet":"— لا إدخالات بعد","Climb":"اصعد","Get paid":"احصل على المكافأة","Reset":"إعادة الضبط",
 "Copy":"نسخ","Copied":"تم النسخ","Post on X":"انشر على X","Follow @AgentOrbLive":"تابع @AgentOrbLive","PIN THIS ONE":"ثبّت هذا",
-"What is the official website?":"ما هو الموقع الرسمي؟","What is AgentOrb?":"ما هو AgentOrb؟","Who mints free?":"من يسكّ مجانًا؟","Can one wallet take all 10 paid slots?":"هل يمكن لمحفظة واحدة أخذ جميع الخانات المدفوعة العشر؟","What if a window doesn't fill?":"ماذا لو لم تمتلئ النافذة؟","When can I claim?":"متى يمكنني المطالبة؟","How much is an Orb worth?":"كم تبلغ قيمة Orb واحد؟","How does staking work?":"كيف يعمل الستيكينغ؟","Team vesting and quiz / mini game rates?":"استحقاق الفريق وأسعار الاختبار / الألعاب المصغرة؟","What gets burned?":"ما الذي يُحرق؟","Presale: what's the minimum?":"البيع المسبق: ما هو الحد الأدنى؟","Are the agent prompts on the web?":"هل موجّهات الوكيل موجودة على الويب؟","When is the airdrop?":"متى الإيردروب؟",
+"What is the official website?":"ما هو الموقع الرسمي؟","What is AgentOrb?":"ما هو AgentOrb؟","Who mints free?":"من يسكّ مجانًا؟","Can one wallet take all 10 paid slots?":"هل يمكن لمحفظة واحدة أخذ جميع الخانات المدفوعة العشر؟","What if a window doesn't fill?":"ماذا لو لم تمتلئ النافذة؟","When can I claim?":"متى يمكنني المطالبة؟","How much is an Orb worth?":"كم تبلغ قيمة Orb واحد؟","How does staking work?":"كيف يعمل الستيكينغ؟","Team vesting and quiz / mini game rates?":"استحقاق الفريق وأسعار الاختبار / الألعاب المصغرة؟","What gets burned?":"ما الذي يُحرق؟","Presale: what's the minimum?":"البيع المسبق: ما هو الحد الأدنى؟","Presale: when do I receive my $AORB?":"البيع المسبق: متى أستلم $AORB؟","Are the agent prompts on the web?":"هل موجّهات الوكيل موجودة على الويب؟","When is the airdrop?":"متى الإيردروب؟",
 "The next window opens":"النافذة التالية تُفتح","at the top of the hour":"في بداية الساعة","Follow @AgentOrbLive on X":"تابع @AgentOrbLive على X","Run it with an agent":"شغّله مع وكيل","$AORB split":"توزيع $AORB","Leaderboard":"لوحة الصدارة"
 },
 ms:{
@@ -2715,7 +2879,7 @@ ms:{
 "The window clock — live":"Jam tingkap — langsung","Real time, from UTC. The bar shows how far this hour has run.":"Masa sebenar, daripada UTC. Bar menunjukkan sejauh mana jam ini telah berjalan.","Current window (UTC)":"Tingkap semasa (UTC)","Next window opens (UTC)":"Tingkap seterusnya dibuka (UTC)","Free + paid slots per window":"Slot percuma + berbayar per tingkap",
 "STEP 1":"LANGKAH 1","Watch the hour":"Pantau jam","STEP 2":"LANGKAH 2","Mint":"Mint","STEP 3":"LANGKAH 3","Claim All":"Tuntut Semua","CHECK ANY WALLET":"SEMAK MANA-MANA DOMPET","See what a wallet can claim":"Lihat apa yang boleh dituntut oleh dompet","FEES":"FI","ONCE ONLY":"SEKALI SAHAJA","One claim per Orb":"Satu tuntutan per Orb",
 "The claim clock — same rule, every window:":"Jam tuntutan — peraturan sama, setiap tingkap:","WINDOW CLOSES":"TINGKAP DITUTUP","Minting stops. The next window opens.":"Mint berhenti. Tingkap seterusnya dibuka.","SEALED":"DIMETERAIKAN","Every Orb's value is locked by the window's fill.":"Nilai setiap Orb dikunci oleh isian tingkapnya.","CLAIMS OPEN":"TUNTUTAN DIBUKA","All Orbs of the window open at once.":"Semua Orb dalam tingkap dibuka sekali gus.","CLAIM ALL":"TUNTUT SEMUA","Take everything in one transaction. Whenever you want.":"Ambil semuanya dalam satu transaksi. Bila-bila masa anda mahu.",
-"Mint Panel":"Panel Mint","Mint in this window":"Mint dalam tingkap ini","No wallet connected":"Tiada dompet disambungkan","Connect wallet":"Sambungkan dompet","Window capacity · 110 slots":"Kapasiti tingkap · 110 slot","Fill goes live at launch":"Isian menjadi langsung semasa pelancaran","Free · #1–100 · Agent ID":"Percuma · #1–100 · Agent ID","Paid step 1 · #101–102":"Langkah berbayar 1 · #101–102","Paid step 2 · #103–106":"Langkah berbayar 2 · #103–106","Paid step 3 · #107–110":"Langkah berbayar 3 · #107–110","Paid calculator — first slot you would take":"Kalkulator berbayar — slot pertama yang akan anda ambil","Paid slots (max 10 per wallet per window)":"Slot berbayar (maksimum 10 per dompet per tingkap)","Total paid cost":"Jumlah kos berbayar","Free mint — at launch":"Mint percuma — semasa pelancaran","Paid mint — at launch":"Mint berbayar — semasa pelancaran",
+"Mint Panel":"Panel Mint","Mint in this window":"Mint dalam tingkap ini","No wallet connected":"Tiada dompet disambungkan","Connect wallet":"Sambungkan dompet","Connect Wallet":"Sambungkan dompet","Window capacity · 110 slots":"Kapasiti tingkap · 110 slot","Fill goes live at launch":"Isian menjadi langsung semasa pelancaran","Free · #1–100 · Agent ID":"Percuma · #1–100 · Agent ID","Paid step 1 · #101–102":"Langkah berbayar 1 · #101–102","Paid step 2 · #103–106":"Langkah berbayar 2 · #103–106","Paid step 3 · #107–110":"Langkah berbayar 3 · #107–110","Paid calculator — first slot you would take":"Kalkulator berbayar — slot pertama yang akan anda ambil","Paid slots (max 10 per wallet per window)":"Slot berbayar (maksimum 10 per dompet per tingkap)","Total paid cost":"Jumlah kos berbayar","Free mint — at launch":"Mint percuma — semasa pelancaran","Paid mint — at launch":"Mint berbayar — semasa pelancaran",
 "Discharge · Claim Panel":"Discharge · Panel Tuntutan","Check a wallet. Claim all.":"Semak dompet. Tuntut semua.","Wallet address":"Alamat dompet","fill it in for me":"isikan untuk saya","Check wallet":"Semak dompet","Your Claim All total":"Jumlah Tuntut Semua anda","Claim All — at launch":"Tuntut Semua — semasa pelancaran",
 "Claim Estimator":"Penganggar Tuntutan","What would your Orbs pay?":"Berapakah Orb anda akan bayar?","Orbs worth 10,000":"Orb bernilai 10.000","Orbs worth 30,000":"Orb bernilai 30.000","Orbs worth 60,000":"Orb bernilai 60.000","Orbs worth 110,000 · fee 0.000555":"Orb bernilai 110.000 · fi 0,000555","Total Orbs":"Jumlah Orb","Total $AORB":"Jumlah $AORB","Total claim fee":"Jumlah fi tuntutan",
 "Contract status":"Status kontrak","· every address publishes on agentorb.live at launch — anything published elsewhere is not us":"· setiap alamat diterbitkan di agentorb.live semasa pelancaran — apa-apa yang diterbitkan di tempat lain bukan kami","Scan Orb NFT":"Scan Orb NFT","$AORB token":"Token $AORB","Claim · Discharge":"Tuntutan · Discharge","Presale":"Prajualan","Staking":"Staking","Check-in":"Daftar masuk","publishes at launch":"diterbitkan semasa pelancaran",
@@ -2728,7 +2892,7 @@ ms:{
 "Daily check-in":"Daftar masuk harian","Referral":"Rujukan","X promotion":"Promosi X","Leaderboard — weekly":"Papan pendahulu — mingguan","Airdrop":"Airdrop","DAY ONE":"HARI PERTAMA","RATES LOCKED":"KADAR DIKUNCI","LATER · AT LISTING":"KEMUDIAN · SEMASA PENYENARAIAN",
 "Weekly Leaderboard":"Papan Pendahulu Mingguan","Most Orbs minted":"Orb paling banyak di-mint","Most windows played":"Tingkap paling banyak dimainkan","Longest check-in streak":"Rentetan daftar masuk terpanjang","Rank":"Kedudukan","Wallet":"Dompet","Orbs":"Orb","Windows":"Tingkap","Streak":"Rentetan","Weekly prize":"Hadiah mingguan","The board is":"Papan ini","open":"terbuka","— no entries yet":"— belum ada penyertaan","Climb":"Naik kedudukan","Get paid":"Terima bayaran","Reset":"Set semula",
 "Copy":"Salin","Copied":"Disalin","Post on X":"Terbitkan di X","Follow @AgentOrbLive":"Ikuti @AgentOrbLive","PIN THIS ONE":"SEMATKAN YANG INI",
-"What is the official website?":"Apakah laman web rasmi?","What is AgentOrb?":"Apakah AgentOrb?","Who mints free?":"Siapa yang mint secara percuma?","Can one wallet take all 10 paid slots?":"Bolehkah satu dompet ambil kesemua 10 slot berbayar?","What if a window doesn't fill?":"Bagaimana jika tingkap tidak penuh?","When can I claim?":"Bilakah saya boleh menuntut?","How much is an Orb worth?":"Berapakah nilai satu Orb?","How does staking work?":"Bagaimanakah staking berfungsi?","Team vesting and quiz / mini game rates?":"Peletakhakan pasukan dan kadar kuiz / permainan mini?","What gets burned?":"Apa yang dibakar?","Presale: what's the minimum?":"Prajualan: berapakah minimumnya?","Are the agent prompts on the web?":"Adakah gesaan ejen ada di web?","When is the airdrop?":"Bilakah airdrop?",
+"What is the official website?":"Apakah laman web rasmi?","What is AgentOrb?":"Apakah AgentOrb?","Who mints free?":"Siapa yang mint secara percuma?","Can one wallet take all 10 paid slots?":"Bolehkah satu dompet ambil kesemua 10 slot berbayar?","What if a window doesn't fill?":"Bagaimana jika tingkap tidak penuh?","When can I claim?":"Bilakah saya boleh menuntut?","How much is an Orb worth?":"Berapakah nilai satu Orb?","How does staking work?":"Bagaimanakah staking berfungsi?","Team vesting and quiz / mini game rates?":"Peletakhakan pasukan dan kadar kuiz / permainan mini?","What gets burned?":"Apa yang dibakar?","Presale: what's the minimum?":"Prajualan: berapakah minimumnya?","Presale: when do I receive my $AORB?":"Prajualan: bilakah saya menerima $AORB?","Are the agent prompts on the web?":"Adakah gesaan ejen ada di web?","When is the airdrop?":"Bilakah airdrop?",
 "The next window opens":"Tingkap seterusnya dibuka","at the top of the hour":"tepat pada awal jam","Follow @AgentOrbLive on X":"Ikuti @AgentOrbLive di X","Run it with an agent":"Jalankannya dengan ejen","$AORB split":"Pembahagian $AORB","Leaderboard":"Papan Pendahulu"
 }
 };
@@ -2803,6 +2967,7 @@ ms:{
     document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
     document.title = TITLES[lang];
     if (sel && sel.value !== lang) sel.value = lang;
+    if (window.__aorbRenderWallet) { try { window.__aorbRenderWallet(); } catch (e) {} }
   }
   if (sel) sel.addEventListener("change", function(){ applyLang(sel.value); });
   var nav = (navigator.language || "en").toLowerCase();

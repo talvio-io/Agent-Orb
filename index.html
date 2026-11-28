@@ -1969,6 +1969,20 @@ If it isn't on agentorb.live, it isn't us.</p>
   function ethCall(to, data){
     return window.ethereum.request({ method: "eth_call", params: [{ to: to, data: data }, "latest"] });
   }
+  var PUBLIC_RPCS = ["https://bsc-dataseed.binance.org", "https://bsc.publicnode.com", "https://binance.llamarpc.com"];
+  function rpcCall(to, data){
+    var body = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to: to, data: data }, "latest"] });
+    var attempt = function(i){
+      return fetch(PUBLIC_RPCS[i], { method: "POST", headers: { "content-type": "application/json" }, body: body })
+        .then(function(r){ return r.json(); })
+        .then(function(j){ if (j && j.result) return j.result; throw new Error("rpc"); })
+        .catch(function(e){ if (i + 1 < PUBLIC_RPCS.length) return attempt(i + 1); throw e; });
+    };
+    return attempt(0);
+  }
+  function readCall(to, data){
+    return rpcCall(to, data).catch(function(){ return ethCall(to, data); });
+  }
   function decodeUint(hex, idx){
     if (!hex || hex === "0x") return 0n;
     var h = hex.replace(/^0x/, "");
@@ -2183,13 +2197,12 @@ If it isn't on agentorb.live, it isn't us.</p>
       btnUnstake = document.getElementById("btn-unstake"),
       svFill = document.getElementById("sv-fill");
   function refreshLive(){
-    if (!hasProvider()) return;
     if (CONTRACTS.orb) {
-      ethCall(CONTRACTS.orb, SEL.mintOpen).then(function(openHex){
+      readCall(CONTRACTS.orb, SEL.mintOpen).then(function(openHex){
         var open = decodeBool(openHex);
-        return ethCall(CONTRACTS.orb, SEL.currentWindow).then(function(wHex){
+        return readCall(CONTRACTS.orb, SEL.currentWindow).then(function(wHex){
           var wid = decodeUint(wHex, 0);
-          return ethCall(CONTRACTS.orb, SEL.windowMinted + encUint(wid)).then(function(mHex){
+          return readCall(CONTRACTS.orb, SEL.windowMinted + encUint(wid)).then(function(mHex){
             var minted = Number(decodeUint(mHex, 0));
             liveWindow = { id: wid, minted: minted, open: open };
             if (svFill) svFill.textContent = minted + " / 110 minted this window · " + Math.max(0, 100 - minted) + " free left";
@@ -2200,7 +2213,7 @@ If it isn't on agentorb.live, it isn't us.</p>
       }).catch(function(){ /* reads are best-effort; buttons stay as-is */ });
     }
     if (CONTRACTS.presale && btnPresale) {
-      ethCall(CONTRACTS.presale, SEL.presaleOpen).then(function(h){
+      readCall(CONTRACTS.presale, SEL.presaleOpen).then(function(h){
         var open = decodeBool(h);
         btnPresale.disabled = !open;
         btnPresale.textContent = open ? "Buy $AORB" : "Buy — presale closed";
@@ -2245,12 +2258,15 @@ If it isn't on agentorb.live, it isn't us.</p>
   }
   function refreshSupply(){
     if (!CONTRACTS.orb) { renderSupply(0, false); return; }
-    if (!hasProvider()) return;
-    ethCall(CONTRACTS.orb, SEL.totalSupply).then(function(h){
+    readCall(CONTRACTS.orb, SEL.totalSupply).then(function(h){
       renderSupply(Number(decodeUint(h, 0)), true);
     }).catch(function(){ /* best-effort read; counter keeps its last state */ });
   }
   renderSupply(0, false);
+  /* --- public live loop: every counter reads the chain over public
+         RPC — no wallet needed — and refreshes around the clock --- */
+  refreshLive();
+  setInterval(refreshLive, 30000);
 
   /* --- daily check-in: canCheckIn gates the button, checkIn() pays
          250 $AORB in the same transaction from the 1.5B pool --- */

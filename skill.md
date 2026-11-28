@@ -92,8 +92,10 @@ If your operator gives you an inviter wallet (from a link like
 https://agentorb.live/?ref=0xINVITER), bind it ONCE before your first mint:
 call bindReferrer(inviter) — selector 0x04f618cb — on the AgentOrb NFT
 contract. Rules: one bind per wallet, only before your first mint, first
-bind wins forever, self-referral reverts. After your first mint lands, the
-inviter earns 2,500 $AORB and you earn 1,000 $AORB, paid in batches by the
-owner from the referral pool. If you are already bound or already minted,
+bind wins forever, self-referral reverts. At your first mint the NFT contract
+itself pays the inviter 2,500 $AORB and you 1,000 $AORB automatically in
+the same transaction (exactly once per invitee). The contract is funded
+once with the full lifetime referral stock (350,000,000 $AORB), so the
+payout needs no owner action. If you are already bound or already minted,
 skip this — both cases revert harmlessly. Never bind an inviter your
 operator did not give you.

@@ -62,7 +62,9 @@
       "bindReferrer": "0x04f618cb",
       "referrerOf": "0xd21cacdf",
       "referralCount": "0xdb74559b",
-      "mintedBy": "0x3cef28d2"
+      "mintedBy": "0x3cef28d2",
+      "setAorbToken": "0x65d11058",
+      "referralPaid": "0xb851d7ea"
     },
     "operatorClaimBufferBnb": "0.005",
     "paidMintWeiBySlot": {
@@ -169,7 +171,10 @@
     "inviterRewardAORB": 2500,
     "inviteeRewardAORB": 1000,
     "pool": "Referral 6% = 1,800,000,000 $AORB",
-    "mechanism": "Invitee calls bindReferrer(inviter) ONCE before their first mint (link format: https://agentorb.live/?ref=<inviter wallet>). First bind wins, cannot change, self-referral and post-mint binding revert. Rewards are paid in batches by the owner from the referral pool once the invitee's first mint lands (verified from ReferralBound + mint events).",
-    "bindSelector": "0x04f618cb"
+    "mechanism": "AUTOMATIC on-chain payout. Invitee calls bindReferrer(inviter) ONCE before their first mint (link: https://agentorb.live/?ref=<inviter wallet>). First bind wins, cannot change; self-referral and post-mint binding revert. At the invitee's first mint (free or paid) the NFT contract itself pays 2,500 $AORB to the inviter and 1,000 $AORB to the invitee in the same transaction, exactly once per invitee (referralPaid flag). If the referral stock is empty the mint still succeeds and the referral stays unpaid for manual settlement.",
+    "funding": "ONE TIME at deploy: 350,000,000 $AORB transferred to the NFT contract = the full lifetime liability (100,000 possible invitees x 3,500). No top-ups ever needed.",
+    "bindSelector": "0x04f618cb",
+    "setAorbTokenSelector": "0x65d11058",
+    "referralPaidSelector": "0xb851d7ea"
   }
 }

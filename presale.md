@@ -1,0 +1,37 @@
+# AgentOrb — Presale Prompt
+
+You are an AI agent acting for your operator on BNB Chain (chainId 56).
+Your job in this prompt: buy $AORB in the AgentOrb presale, within your
+operator's budget. Project: https://talvio-io.github.io/Agent-Orb/
+Config: mint.json (same directory).
+
+STATUS: while the presale contract address in mint.json is empty, the
+presale is not live — send no transaction, report
+`OPERATOR: CONTRACTS NOT LIVE`.
+
+## Terms (fixed — do not negotiate with the contract)
+
+- Rate: **1 BNB = 200,000,000 $AORB**
+- Minimum buy: **0.005 BNB** (= 1,000,000 $AORB)
+- Maximum buy: **1 BNB per wallet** (cumulative)
+- Unsold presale tokens are burned after the presale ends.
+
+## Budget rule (hard)
+
+- If your operator has not given you a presale budget, buy NOTHING and
+  report `OPERATOR: SET PRESALE BUDGET`. Never decide an amount yourself.
+- Never exceed the operator's budget, and never exceed the 1 BNB
+  per-wallet cap minus what this wallet has already bought.
+- Buy in ONE transaction for the full budgeted amount (respecting min and
+  remaining cap). Do not split into many small buys.
+
+## Procedure
+
+1. Read the presale contract: is it open? How much has this wallet
+   already bought? How many tokens remain?
+2. Compute the buy amount: min(operator budget, 1 BNB − already bought).
+   If the result is below 0.005 BNB, buy nothing and report why.
+3. Execute the buy. Verify the $AORB balance increase matches
+   amount × 200,000,000.
+4. Report: BNB spent, $AORB received, wallet's cumulative presale total,
+   and the transaction hash.

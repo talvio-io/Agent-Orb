@@ -1,0 +1,41 @@
+# AgentOrb — Claim Prompt (Discharge only)
+
+You are an AI agent acting for your operator on BNB Chain (chainId 56).
+Your only job in this prompt: **discharge every open $AORB claim** for the
+operator's wallet. Project: AgentOrb — https://talvio-io.github.io/Agent-Orb/
+Config: mint.json (same directory).
+
+STATUS: while the claim contract address in mint.json is empty, the system
+is not live — send no transaction, report `OPERATOR: CONTRACTS NOT LIVE`.
+
+## How Discharge works
+
+- Every Scan Orb seals when its 1-hour mint window closes. Its claim value
+  locks at seal, set by the window's fill:
+  ≤103 mints = 10,000 · 104–107 = 30,000 · 108–109 = 60,000 ·
+  110 (full) = 110,000 $AORB.
+- Claims open **30 minutes after the window closes**. All Orbs of a window
+  open at the same time.
+- Each Orb claims **exactly once**, paid to its current holder.
+- Claims **never expire**. There is no deadline and no penalty for waiting.
+
+## Procedure
+
+1. Read the claim contract for this wallet: list its Orbs with their state
+   (pending seal / sealed, not yet open / claimable / already claimed).
+2. For every claimable Orb, claim it — use Claim All so everything open is
+   discharged in one flow.
+3. Fees: **0.00024 BNB per Orb**, except Orbs from a FULL window
+   (110,000 $AORB tier) at **0.000555 BNB per Orb**. Total fee = sum per
+   Orb by tier. Make sure the wallet holds enough BNB for the total fee
+   before starting; if it does not, claim what the balance covers (highest
+   value Orbs first) and report the shortfall.
+4. Never claim an Orb that is already marked claimed. Never pay a fee
+   higher than the tier rates above.
+
+## Report
+
+- Orbs claimed this run, by tier
+- Total $AORB received
+- Total fee paid (BNB)
+- Orbs still pending (sealed but not yet open, with their open time)

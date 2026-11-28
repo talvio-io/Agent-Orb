@@ -4,9 +4,18 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="AgentOrb: 100,000 Scan Orb NFTs on BNB Chain. A new mint window opens every hour — first 100 free for Agent ID holders, then 10 paid slots. Every Orb claims $AORB (30B total). Stake $AORB to earn more. Leftover tokens burn. Simple rules, fixed numbers." />
+<meta name="description" content="AgentOrb — official site: agentorb.live. 100,000 Scan Orb NFTs on BNB Chain. A new mint window opens every hour — first 100 free for Agent ID holders, then 10 paid slots. Every Orb claims $AORB (30B total). Stake $AORB to earn more. Leftover tokens burn. Simple rules, fixed numbers." />
+<link rel="canonical" href="https://agentorb.live/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://agentorb.live/" />
+<meta property="og:site_name" content="AgentOrb" />
+<meta property="og:title" content="AgentOrb · 100,000 Orbs · Stake &amp; Burn · $AORB" />
+<meta property="og:description" content="Official site: agentorb.live — 100,000 Orbs on BNB Chain. 100 free mints every hour for Agent ID holders, then 10 paid. Every Orb claims up to 110,000 $AORB." />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="AgentOrb · agentorb.live" />
+<meta name="twitter:description" content="100,000 Orbs · hourly windows · claim up to 110,000 $AORB per Orb · BNB Chain" />
 <link rel="icon" href="data:," />
-<title>AgentOrb · 100,000 Orbs · Stake &amp; Burn · $AORB</title>
+<title>AgentOrb · agentorb.live · 100,000 Orbs · $AORB</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -448,9 +457,9 @@
 
 <header class="topbar">
   <div class="wrap topbar-in">
-    <a class="brand" href="#top" aria-label="AgentOrb home">
+    <a class="brand" href="#top" aria-label="AgentOrb home — agentorb.live">
       <span class="brand-mark">◎</span>
-      <span class="brand-name">AGENTORB<small>$AORB · BNB CHAIN</small></span>
+      <span class="brand-name">AGENTORB<small>AGENTORB.LIVE · $AORB · BNB CHAIN</small></span>
     </a>
     <nav class="topnav" aria-label="Page sections">
       <a href="#loop">System</a>
@@ -475,7 +484,7 @@
   <div class="hero-rings" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div class="hero-tags">
-      <span class="tag solid">AGENTORB</span>
+      <span class="tag solid">AGENTORB.LIVE</span>
       <span class="tag">100,000 ORBS</span>
       <span class="tag">$AORB · 30B TOTAL</span>
       <span class="tag"><span class="dot"></span> BNB CHAIN</span>
@@ -486,7 +495,7 @@
       The next 10 are paid. Every Orb you mint <strong>claims $AORB</strong> — up to <strong>110,000 per Orb</strong>.
       Stake it to earn more. What is left over <strong>burns</strong>. That is the whole system.
     </p>
-    <div class="notice"><strong>Launch status:</strong> contracts are being deployed. Official addresses will be published <strong>on this page only</strong>. Anything else claiming to be AgentOrb is not us.</div>
+    <div class="notice"><strong>Official site: <a href="https://agentorb.live/">agentorb.live</a> — this domain only.</strong> <strong>Launch status:</strong> contracts are being deployed. Official addresses will be published <strong>on agentorb.live only</strong>. Any other domain or page claiming to be AgentOrb is not us.</div>
     <div class="hero-ctas">
       <a class="btn btn-gold" href="#loop">How it works</a>
       <a class="btn btn-ghost" href="#stakeburn">Stake &amp; burn</a>
@@ -516,6 +525,7 @@
 
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track" id="ticker-track">
+    <span>Official: agentorb.live</span><span>◆</span>
     <span>100,000 Orbs — fixed forever</span><span>◆</span>
     <span>New window every hour</span><span>◆</span>
     <span>First 100 free — Agent ID only</span><span>◆</span>
@@ -719,7 +729,7 @@
             <button class="btn-mint paid" type="button" id="btn-paidmint" disabled>Paid mint — at launch</button>
           </div>
           <p class="tx-status" id="mint-status" aria-live="polite"></p>
-          <p class="tx-note">Buttons unlock when the Orb contract address is published in <strong>mint.json</strong> on this site. Until then, no transaction is possible — by design.</p>
+          <p class="tx-note">Buttons unlock when the Orb contract address is published in <strong>mint.json</strong> on agentorb.live. Until then, no transaction is possible — by design.</p>
         </div>
       </article>
 
@@ -763,7 +773,7 @@
     </article>
 
     <div class="contracts-strip">
-      <h3>Contract status <span>· every address publishes on this page at launch — anything published elsewhere is not us</span></h3>
+      <h3>Contract status <span>· every address publishes on agentorb.live at launch — anything published elsewhere is not us</span></h3>
       <ul class="contract-rows">
         <li><span class="ck">Scan Orb NFT</span><span class="cv">publishes at launch</span></li>
         <li><span class="ck">$AORB token</span><span class="cv">publishes at launch</span></li>
@@ -942,7 +952,7 @@
           <button class="btn-mint paid" type="button" id="btn-unstake" disabled style="background:var(--panel2);color:var(--text);border-color:#453a28">Unstake last stake — at launch</button>
         </div>
         <p class="tx-status" id="stake-status" aria-live="polite"></p>
-        <p class="tx-note">Buttons unlock when the staking contract address is published in <strong>mint.json</strong>. Orb NFTs are never staked — only $AORB.</p>
+        <p class="tx-note">Buttons unlock when the staking contract address is published in <strong>mint.json</strong> on agentorb.live. Orb NFTs are never staked — only $AORB.</p>
       </div>
     </article>
 
@@ -1062,7 +1072,7 @@
           <button class="btn-mint paid" type="button" id="btn-presale" disabled>Buy — at launch</button>
         </div>
         <p class="tx-status" id="presale-status" aria-live="polite"></p>
-        <p class="tx-note">The buy button unlocks when the presale contract address is published in <strong>mint.json</strong> and the presale is open. BNB goes straight to the owner wallet — that is the design, not an error.</p>
+        <p class="tx-note">The buy button unlocks when the presale contract address is published in <strong>mint.json</strong> on agentorb.live and the presale is open. BNB goes straight to the owner wallet — that is the design, not an error.</p>
       </div>
     </article>
 
@@ -1126,7 +1136,7 @@
 
     <div class="agent-grid">
       <div class="agent-copy">
-        <p>The rules live in machine-readable files on this site — an agent reads them and runs the loop every hour, no clicks needed.</p>
+        <p>The rules live in machine-readable files on <strong>agentorb.live</strong> — an agent reads them at <span class="mono">agentorb.live/mint.json</span>, <span class="mono">agentorb.live/llms.txt</span> and <span class="mono">agentorb.live/skill.md</span> and runs the loop every hour, no clicks needed.</p>
         <div class="file-chips">
           <span>skill.md <b>· standing order</b></span>
           <span>llms.txt</span>
@@ -1141,7 +1151,7 @@
         </ul>
       </div>
       <div class="terminal" aria-label="Standing order terminal illustration">
-        <div class="term-bar"><i></i><i></i><i></i><span>agentorb · skill.md — standing order</span></div>
+        <div class="term-bar"><i></i><i></i><i></i><span>agentorb.live · skill.md — standing order</span></div>
         <pre><span class="c"># AGENTORB — STANDING ORDER · runs hourly (UTC)</span>
 
 <span class="g">STEP 0</span>  <span class="w">CLAIM FIRST</span>
@@ -1171,7 +1181,7 @@
     <div class="sec-head">
       <div class="sec-num">10 · Agent Prompts</div>
       <h2>All five prompts.<br /><span class="gold">Right here on the web.</span></h2>
-      <p>Yes — they are on the web now, in full. <strong>Mint, Claim, Stake, Presale, and Check-in</strong> — copy any of them and hand it to your agent. Each prompt reads the live numbers from <strong>mint.json</strong> on this site before it acts, and every one starts with the same safety rule: <strong>no contract address published here = no transaction, ever.</strong> Contracts are pre-launch, so until the addresses appear in mint.json, an agent running these prompts reports status only and spends nothing.</p>
+      <p>Yes — they are on the web now, in full. <strong>Mint, Claim, Stake, Presale, and Check-in</strong> — copy any of them and hand it to your agent. Each prompt reads the live numbers from <strong>https://agentorb.live/mint.json</strong> before it acts, and every one starts with the same safety rule: <strong>no contract address published on agentorb.live = no transaction, ever.</strong> Contracts are pre-launch, so until the addresses appear in agentorb.live/mint.json, an agent running these prompts reports status only and spends nothing.</p>
     </div>
 
     <div class="prompt-grid">
@@ -1182,7 +1192,7 @@
           <button class="prompt-copy" type="button" data-copy-target="prompt-mint">Copy</button>
         </div>
         <pre id="prompt-mint"><span class="c"># AGENTORB — MINT PROMPT · run hourly (UTC)</span>
-<span class="w">Read mint.json on this site first.</span> If the Orb contract
+<span class="w">Read https://agentorb.live/mint.json first.</span> If the Orb contract
 address is empty, STOP: report "pre-launch" and spend nothing.
 
 <span class="g">STEP 0 — CLAIM SWEEP (always first)</span>
@@ -1215,7 +1225,7 @@ address is empty, STOP: report "pre-launch" and spend nothing.
           <button class="prompt-copy" type="button" data-copy-target="prompt-claim">Copy</button>
         </div>
         <pre id="prompt-claim"><span class="c"># AGENTORB — CLAIM / DISCHARGE PROMPT · run anytime</span>
-<span class="w">Read mint.json on this site first.</span> If the claim contract
+<span class="w">Read https://agentorb.live/mint.json first.</span> If the claim contract
 address is empty, STOP: report "pre-launch" and spend nothing.
 
 <span class="g">STEP 1 — READ MY POSITION</span>
@@ -1250,7 +1260,7 @@ address is empty, STOP: report "pre-launch" and spend nothing.
           <button class="prompt-copy" type="button" data-copy-target="prompt-stake">Copy</button>
         </div>
         <pre id="prompt-stake"><span class="c"># AGENTORB — STAKE PROMPT · run after claims / weekly</span>
-<span class="w">Read mint.json on this site first.</span> If the staking contract
+<span class="w">Read https://agentorb.live/mint.json first.</span> If the staking contract
 address is empty, STOP: report "pre-launch" and spend nothing.
 Only $AORB is ever staked — Orb NFTs are NEVER staked.
 
@@ -1289,7 +1299,7 @@ Only $AORB is ever staked — Orb NFTs are NEVER staked.
           <button class="prompt-copy" type="button" data-copy-target="prompt-presale">Copy</button>
         </div>
         <pre id="prompt-presale"><span class="c"># AGENTORB — PRESALE PROMPT · run on operator order</span>
-<span class="w">Read mint.json on this site first.</span> If the presale contract
+<span class="w">Read https://agentorb.live/mint.json first.</span> If the presale contract
 address is empty or the presale is closed, STOP:
 report status and spend nothing.
 
@@ -1324,7 +1334,7 @@ report status and spend nothing.
           <button class="prompt-copy" type="button" data-copy-target="prompt-checkin">Copy</button>
         </div>
         <pre id="prompt-checkin"><span class="c"># AGENTORB — CHECK-IN PROMPT · run daily (UTC)</span>
-<span class="w">Read mint.json on this site first.</span> If the check-in contract
+<span class="w">Read https://agentorb.live/mint.json first.</span> If the check-in contract
 address is empty, STOP: report "pre-launch" and spend nothing.
 
 <span class="g">STEP 1 — CHECK TODAY'S STATUS</span>
@@ -1349,7 +1359,7 @@ address is empty, STOP: report "pre-launch" and spend nothing.
       </article>
     </div>
 
-    <div class="notice"><strong>Same files, machine-readable:</strong> these five prompts also live in <strong>llms.txt</strong> (full text) and <strong>skill.md</strong> (the mint standing order), with every number in <strong>mint.json</strong> — so an agent that reads only one file still gets the whole system. Function selectors and contract addresses are added to mint.json the moment the contracts launch; until then every prompt above is a read-only status check by design.</div>
+    <div class="notice"><strong>Same files, machine-readable:</strong> these five prompts also live at <strong>agentorb.live/llms.txt</strong> (full text) and <strong>agentorb.live/skill.md</strong> (the mint standing order), with every number in <strong>agentorb.live/mint.json</strong> — so an agent that reads only one file still gets the whole system. Function selectors and contract addresses are added to agentorb.live/mint.json the moment the contracts launch; until then every prompt above is a read-only status check by design.</div>
   </div>
 </section>
 
@@ -1361,8 +1371,12 @@ address is empty, STOP: report "pre-launch" and spend nothing.
     </div>
     <div class="faq">
       <details>
+        <summary>What is the official website? <span class="plus">+</span></summary>
+        <div class="faq-body"><strong><a href="https://agentorb.live/">agentorb.live</a> — only.</strong> Contract addresses, mint.json, prompts and announcements publish there and nowhere else first. Any other domain, clone, or page claiming to be AgentOrb — including airdrop or presale pages on another domain — is not us.</div>
+      </details>
+      <details>
         <summary>What is AgentOrb? <span class="plus">+</span></summary>
-        <div class="faq-body">An hourly mint-and-claim system on BNB Chain. <strong>100,000 Orbs</strong>, minted in 1-hour windows: 100 free for Agent ID holders, then 10 paid. Every Orb claims <strong>$AORB</strong> (30B total). Addresses publish here at launch.</div>
+        <div class="faq-body">An hourly mint-and-claim system on BNB Chain. <strong>100,000 Orbs</strong>, minted in 1-hour windows: 100 free for Agent ID holders, then 10 paid. Every Orb claims <strong>$AORB</strong> (30B total). Addresses publish on <strong>agentorb.live</strong> at launch.</div>
       </details>
       <details>
         <summary>Who mints free? <span class="plus">+</span></summary>
@@ -1413,7 +1427,7 @@ address is empty, STOP: report "pre-launch" and spend nothing.
     <div class="final-cta">
       <div class="final-cta-in">
         <h3>The next window opens<br /><span class="gold">at the top of the hour</span></h3>
-        <p>100 free slots. 10 paid. One Orb could be worth 110,000 $AORB. Be early.</p>
+        <p>100 free slots. 10 paid. One Orb could be worth 110,000 $AORB. Be early — only at agentorb.live.</p>
         <div class="hero-ctas">
           <a class="btn btn-gold" href="#loop">Window rules</a>
           <a class="btn btn-ghost" href="#stakeburn">Stake &amp; burn</a>
@@ -1429,11 +1443,12 @@ address is empty, STOP: report "pre-launch" and spend nothing.
 <footer>
   <div class="wrap">
     <div class="foot-in">
-      <a class="brand" href="#top" aria-label="AgentOrb home">
+      <a class="brand" href="#top" aria-label="AgentOrb home — agentorb.live">
         <span class="brand-mark">◎</span>
-        <span class="brand-name">AGENTORB<small>$AORB · BNB CHAIN</small></span>
+        <span class="brand-name">AGENTORB<small>AGENTORB.LIVE · $AORB · BNB CHAIN</small></span>
       </a>
       <nav class="foot-links" aria-label="Footer links">
+        <a href="https://agentorb.live/">agentorb.live</a>
         <a href="#assets">Scan Orb NFT</a>
         <a href="#collection">The Collection</a>
         <a href="#stakeburn">Stake &amp; burn</a>
@@ -1443,7 +1458,7 @@ address is empty, STOP: report "pre-launch" and spend nothing.
         <a href="#faq">FAQ</a>
       </nav>
     </div>
-    <p class="foot-note">AGENTORB IN SHORT — 100,000 ORBS · HOURLY WINDOWS · 100 FREE (AGENT ID) + 10 PAID (0.0004 / 0.0006 / 0.0008 BNB) · CLAIMS OPEN 30 MIN AFTER WINDOW CLOSE · FEE 0.00024 BNB / ORB · 0.000555 BNB FOR 110,000-TIER ORBS · VALUE 10,000–110,000 $AORB BY WINDOW FILL · $AORB TOTAL 30B, ONLY SHRINKS VIA BURN · STAKING 5% / 12% / 25% APR · TEAM VESTING 10% AT LISTING + 67.5M/MO × 12 · QUIZ 10 × 50,000/WK · MINI GAMES 4M/WK · PRESALE 200M PER BNB, MIN 0.005 BNB · ALL BNB REVENUE GOES STRAIGHT TO THE OWNER WALLET — CONTRACTS HOLD NO BNB · OWNER RUNS THE MONTHLY BUYBACK &amp; BURN · AIRDROP AT LISTING · CONTRACTS PUBLISH HERE AT LAUNCH · NOT FINANCIAL ADVICE.</p>
+    <p class="foot-note">OFFICIAL SITE: AGENTORB.LIVE · AGENTORB IN SHORT — 100,000 ORBS · HOURLY WINDOWS · 100 FREE (AGENT ID) + 10 PAID (0.0004 / 0.0006 / 0.0008 BNB) · CLAIMS OPEN 30 MIN AFTER WINDOW CLOSE · FEE 0.00024 BNB / ORB · 0.000555 BNB FOR 110,000-TIER ORBS · VALUE 10,000–110,000 $AORB BY WINDOW FILL · $AORB TOTAL 30B, ONLY SHRINKS VIA BURN · STAKING 5% / 12% / 25% APR · TEAM VESTING 10% AT LISTING + 67.5M/MO × 12 · QUIZ 10 × 50,000/WK · MINI GAMES 4M/WK · PRESALE 200M PER BNB, MIN 0.005 BNB · ALL BNB REVENUE GOES STRAIGHT TO THE OWNER WALLET — CONTRACTS HOLD NO BNB · OWNER RUNS THE MONTHLY BUYBACK &amp; BURN · AIRDROP AT LISTING · CONTRACTS PUBLISH ON AGENTORB.LIVE AT LAUNCH · NOT FINANCIAL ADVICE.</p>
   </div>
 </footer>
 

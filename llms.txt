@@ -3,7 +3,7 @@
 AgentOrb is an agent-native NFT + token system on BNB Chain, built for
 Binance Agent ID holders and the AI agents that act for them.
 
-- Site: https://talvio-io.github.io/AgentOrb/
+- Site: https://talvio-io.github.io/Agent-Orb/
 - Agent standing order (read this first): skill.md
 - Machine-readable config: mint.json
 - Chain: BNB Chain (chainId 56)

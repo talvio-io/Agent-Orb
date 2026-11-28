@@ -444,6 +444,14 @@
   .contract-rows li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px}
   .contract-rows .ck{font-weight:700}
   .contract-rows .cv{font-family:var(--mono);font-size:12px;color:var(--gold);text-align:right}
+  .addr-copy{cursor:pointer;min-width:0;overflow-wrap:anywhere;word-break:break-all}
+  .addr-copy:hover{text-decoration:underline}
+  .spec-list .sv.addr-copy{font-family:var(--mono);font-size:12.5px;font-weight:600}
+  .addr-copy.copied{color:#3ddc84;text-decoration:none}
+  @media(max-width:560px){
+    .contract-rows li:has(.addr-copy),.spec-list li:has(.addr-copy){flex-direction:column;gap:2px;align-items:flex-start}
+    .contract-rows .cv.addr-copy,.spec-list .sv.addr-copy{text-align:left}
+  }
   /* ---------- referral ---------- */
   .ref-panel{margin-top:16px;background:var(--panel);border:1px solid rgba(240,185,11,.45);border-radius:20px;padding:26px}
   .ref-panel h3{font-family:var(--display);font-size:21px;font-weight:800;line-height:1.2}
@@ -959,13 +967,13 @@ REPORT: claimed &lt;N Orbs · X $AORB · fee Y BNB · tx hash&gt; | pending &lt;
     <div class="contracts-strip">
       <h3>Contract status <span>· every address is published on agentorb.live — anything published elsewhere is not us</span></h3>
       <ul class="contract-rows">
-        <li><span class="ck">Scan Orb NFT</span><span class="cv">0x1D03…6c09</span></li>
-        <li><span class="ck">$AORB token</span><span class="cv">0x44fE…D229</span></li>
-        <li><span class="ck">Claim · Discharge</span><span class="cv">0xE9D9…92A9aA</span></li>
-        <li><span class="ck">Presale</span><span class="cv">0x55Db…8465</span></li>
-        <li><span class="ck">Staking</span><span class="cv">0xcbfa…cf1E</span></li>
-        <li><span class="ck">Check-in</span><span class="cv">0x40a0…20b2</span></li>
-        <li><span class="ck">Prizes · Leaderboard / Quiz / X / Airdrop</span><span class="cv">0x4AD1…560B</span></li>
+        <li><span class="ck">Scan Orb NFT</span><span class="cv addr-copy" role="button" tabindex="0" title="Tap to copy the full address">0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09</span></li>
+        <li><span class="ck">$AORB token</span><span class="cv addr-copy" role="button" tabindex="0" title="Tap to copy the full address">0x44fEa5F7E302a9bf973E7DB3bD859CCDE9d1D229</span></li>
+        <li><span class="ck">Claim · Discharge</span><span class="cv addr-copy" role="button" tabindex="0" title="Tap to copy the full address">0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA</span></li>
+        <li><span class="ck">Presale</span><span class="cv addr-copy" role="button" tabindex="0" title="Tap to copy the full address">0x55Db520c61A81257df61F443b533B4d5fb618465</span></li>
+        <li><span class="ck">Staking</span><span class="cv addr-copy" role="button" tabindex="0" title="Tap to copy the full address">0xcbfa65FD3cF8260Fe6DB1718617e62C1aEd8cf1E</span></li>
+        <li><span class="ck">Check-in</span><span class="cv addr-copy" role="button" tabindex="0" title="Tap to copy the full address">0x40a00C7E20D72543148B9e2E2FC4BE5eE98B20b2</span></li>
+        <li><span class="ck">Prizes · Leaderboard / Quiz / X / Airdrop</span><span class="cv addr-copy" role="button" tabindex="0" title="Tap to copy the full address">0x4AD15Cac575Ad5EF9aF02B55e0c2a80278BD560B</span></li>
       </ul>
     </div>
   </div>
@@ -1192,7 +1200,7 @@ REPORT: staked &lt;X $AORB · plan N&gt; | rewards pending &lt;X&gt; | free bala
             <li><span class="sk">Paid per wallet</span><span class="sv">Max 10 / window</span></li>
             <li><span class="sk">Claim opens</span><span class="sv">Window close + 30 min</span></li>
             <li><span class="sk">Claim fee</span><span class="sv">0.00024 BNB / Orb · 0.000555 at 110,000</span></li>
-            <li><span class="sk">Contract</span><span class="sv">0x1D03…6c09</span></li>
+            <li><span class="sk">Contract</span><span class="sv addr-copy" role="button" tabindex="0" title="Tap to copy the full address">0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09</span></li>
           </ul>
           <div class="asset-actions">
             <a class="mini-btn" href="#collection">See all 4 tiers</a>
@@ -1220,7 +1228,7 @@ REPORT: staked &lt;X $AORB · plan N&gt; | rewards pending &lt;X&gt; | free bala
             <li><span class="sk">Staking rewards</span><span class="sv">From Reserve &amp; Staking · 1.8B</span></li>
             <li><span class="sk">Burn</span><span class="sv">Unsold presale · claim excess · owner buyback &amp; burn</span></li>
             <li><span class="sk">BNB revenue</span><span class="sv">Straight to owner wallet · no contract balance</span></li>
-            <li><span class="sk">Contract</span><span class="sv">0x44fE…D229</span></li>
+            <li><span class="sk">Contract</span><span class="sv addr-copy" role="button" tabindex="0" title="Tap to copy the full address">0x44fEa5F7E302a9bf973E7DB3bD859CCDE9d1D229</span></li>
           </ul>
           <div class="asset-actions">
             <a class="mini-btn" href="#tokenomics">Full split ↓</a>
@@ -2805,6 +2813,49 @@ If it isn't on agentorb.live, it isn't us.</p>
   setInterval(refreshLive, 30000);
 
 })();
+</script>
+<script>
+  /* Tap-to-copy for the full contract addresses (.addr-copy). */
+  (function () {
+    function copyText(t) {
+      if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+      return new Promise(function (resolve, reject) {
+        var ta = document.createElement("textarea");
+        ta.value = t;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); resolve(); } catch (e) { reject(e); }
+        document.body.removeChild(ta);
+      });
+    }
+    function handle(el) {
+      if (!el || el.getAttribute("data-busy")) return;
+      var addr = el.textContent.replace(/\s+/g, "");
+      if (!/^0x[0-9a-fA-F]{40}$/.test(addr)) return;
+      copyText(addr).then(function () {
+        el.setAttribute("data-busy", "1");
+        var orig = el.textContent;
+        el.textContent = "Copied ✓";
+        el.classList.add("copied");
+        setTimeout(function () {
+          el.textContent = orig;
+          el.classList.remove("copied");
+          el.removeAttribute("data-busy");
+        }, 1500);
+      }).catch(function () { /* clipboard unavailable — address stays fully visible to copy by hand */ });
+    }
+    document.addEventListener("click", function (e) {
+      var el = e.target && e.target.closest ? e.target.closest(".addr-copy") : null;
+      handle(el);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var el = e.target && e.target.closest ? e.target.closest(".addr-copy") : null;
+      if (el) { e.preventDefault(); handle(el); }
+    });
+  })();
 </script>
 <script>
   /* PWA: register the service worker so the site is installable (Chrome "Instal"). */

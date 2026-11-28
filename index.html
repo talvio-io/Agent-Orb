@@ -1863,11 +1863,12 @@ If it isn't on agentorb.live, it isn't us.</p>
      panel's buttons stay locked and every read returns the honest
      pre-launch state. Selectors below are the deployed contracts'
      real function selectors (same set published in mint.json). */
-  var CONTRACTS = { orb: "", aorb: "", claim: "", presale: "", staking: "", checkin: "", prizes: "" };
+  var CONTRACTS = { orb: "0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09", aorb: "0x44fEa5F7E302a9bf973E7DB3bD859CCDE9d1D229", claim: "0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA", presale: "0x55Db520c61A81257df61F443b533B4d5fb618465", staking: "0xcbfa65FD3cF8260Fe6DB1718617e62C1aEd8cf1E", checkin: "0x40a00C7E20D72543148B9e2E2FC4BE5eE98B20b2", prizes: "0x4AD15Cac575Ad5EF9aF02B55e0c2a80278BD560B" };
   var SEL = {
     mintOpen: "0x24bbd049",            /* mintOpen() */
     currentWindow: "0xba0bafb4",       /* currentWindow() */
     windowMinted: "0xddb13af2",        /* windowMinted(uint256) */
+    windowPaid: "0x2caa0787",          /* windowPaid(uint256) */
     freeMint: "0x7c928fe9",            /* freeMint(uint256) */
     paidMint: "0x65cde733",            /* paidMint(uint256) */
     paidQuote: "0xb9cba19b",           /* paidQuote(uint256) */
@@ -1910,8 +1911,42 @@ If it isn't on agentorb.live, it isn't us.</p>
     arr.forEach(function(v){ out += encUint(v); });
     return out;
   }
+  var RPC_ENDPOINTS = [
+    "https://bsc-dataseed.binance.org",
+    "https://bsc-dataseed1.defibit.io",
+    "https://bsc-dataseed1.bnbchain.org",
+    "https://bsc.publicnode.com"
+  ];
+  function rpcCall(to, data){
+    var idx = 0;
+    function attempt(){
+      if (idx >= RPC_ENDPOINTS.length) return Promise.reject(new Error("All public RPC endpoints failed"));
+      var url = RPC_ENDPOINTS[idx++];
+      var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function(){ try { ctrl.abort(); } catch (e) {} }, 8000) : null;
+      return fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to: to, data: data }, "latest"] }),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function(res){
+        if (timer) clearTimeout(timer);
+        if (!res.ok) throw new Error("RPC HTTP " + res.status);
+        return res.json();
+      }).then(function(j){
+        if (!j || j.error) throw new Error((j && j.error && j.error.message) || "RPC error");
+        if (typeof j.result !== "string") throw new Error("RPC empty result");
+        return j.result;
+      }).catch(function(e){
+        if (timer) clearTimeout(timer);
+        if (idx >= RPC_ENDPOINTS.length) throw e;
+        return attempt();
+      });
+    }
+    return attempt();
+  }
   function ethCall(to, data){
-    return window.ethereum.request({ method: "eth_call", params: [{ to: to, data: data }, "latest"] });
+    return rpcCall(to, data);
   }
   function decodeUint(hex, idx){
     if (!hex || hex === "0x") return 0n;
@@ -2127,7 +2162,6 @@ If it isn't on agentorb.live, it isn't us.</p>
       btnUnstake = document.getElementById("btn-unstake"),
       svFill = document.getElementById("sv-fill");
   function refreshLive(){
-    if (!hasProvider()) return;
     if (CONTRACTS.orb) {
       ethCall(CONTRACTS.orb, SEL.mintOpen).then(function(openHex){
         var open = decodeBool(openHex);
@@ -2135,12 +2169,22 @@ If it isn't on agentorb.live, it isn't us.</p>
           var wid = decodeUint(wHex, 0);
           return ethCall(CONTRACTS.orb, SEL.windowMinted + encUint(wid)).then(function(mHex){
             var minted = Number(decodeUint(mHex, 0));
-            liveWindow = { id: wid, minted: minted, open: open };
-            if (svFill) svFill.textContent = minted + " / 110 minted this window · " + Math.max(0, 100 - minted) + " free left";
-            if (btnFree) { btnFree.disabled = !(open && minted < 100); btnFree.textContent = open ? "Free mint — 1 this hour" : "Free mint — mint closed"; }
-            if (btnPaid) { btnPaid.disabled = !(open && minted < 110); btnPaid.textContent = open ? "Paid mint" : "Paid mint — mint closed"; }
+            return ethCall(CONTRACTS.orb, SEL.windowPaid + encUint(wid)).then(function(pHex){
+              return { wid: wid, minted: minted, paid: Number(decodeUint(pHex, 0)), open: open };
+            }).catch(function(){
+              return { wid: wid, minted: minted, paid: 0, open: open };
+            });
           });
         });
+      }).then(function(state){
+        if (!state) return;
+        var minted = state.minted, paid = state.paid, open = state.open;
+        var freeLeft = Math.max(0, 100 - (minted - paid));
+        var paidLeft = Math.max(0, 10 - paid);
+        liveWindow = { id: state.wid, minted: minted, paid: paid, freeLeft: freeLeft, paidLeft: paidLeft, open: open };
+        if (svFill) svFill.textContent = minted + " / 110 minted this window · " + freeLeft + " free left · " + paidLeft + " paid left";
+        if (btnFree) { btnFree.disabled = !(open && freeLeft > 0); btnFree.textContent = open ? "Free mint — 1 this hour" : "Free mint — mint closed"; }
+        if (btnPaid) { btnPaid.disabled = !(open && paidLeft > 0); btnPaid.textContent = open ? "Paid mint" : "Paid mint — mint closed"; }
       }).catch(function(){ /* reads are best-effort; buttons stay as-is */ });
     }
     if (CONTRACTS.presale && btnPresale) {
@@ -2171,8 +2215,21 @@ If it isn't on agentorb.live, it isn't us.</p>
       supplyStateEl = document.getElementById("supply-state"),
       supplyNoteEl = document.getElementById("supply-note");
   var SUPPLY_TOTAL = 100000;
+  var supplyHasLanded = false;
+  var supplyLastMinted = 0;
   function renderSupply(minted, live){
+    var isLive = (live === true);
+    var isReading = (live === "reading");
+    /* Pre-launch is allowed ONLY when no Orb address is set. */
+    if (!isLive && !isReading && CONTRACTS.orb && supplyHasLanded) {
+      /* Keep the last good live render — never fall back. */
+      minted = supplyLastMinted; isLive = true;
+    } else if (!isLive && !isReading && CONTRACTS.orb && !supplyHasLanded) {
+      isReading = true; minted = supplyLastMinted;
+    }
+    if (isLive) { supplyHasLanded = true; supplyLastMinted = minted; }
     var m = Math.max(0, Math.min(SUPPLY_TOTAL, minted));
+    if (isReading) m = Math.max(0, Math.min(SUPPLY_TOTAL, supplyLastMinted));
     var rem = SUPPLY_TOTAL - m;
     var pct = (m / SUPPLY_TOTAL) * 100;
     if (supplyMintedEl) supplyMintedEl.textContent = m.toLocaleString("en-US");
@@ -2180,19 +2237,21 @@ If it isn't on agentorb.live, it isn't us.</p>
     if (supplyFillEl) supplyFillEl.style.width = pct + "%";
     if (supplyPctEl) supplyPctEl.textContent = (pct < 0.01 && m > 0 ? pct.toFixed(3) : pct.toFixed(2)) + "%";
     if (supplyStateEl) {
-      supplyStateEl.textContent = live ? "Live · on-chain" : "Pre-launch · starting state";
-      supplyStateEl.classList.toggle("live", !!live);
+      supplyStateEl.textContent = isLive ? "Live · on-chain" : (isReading ? "Live · reading chain…" : "Pre-launch · starting state");
+      supplyStateEl.classList.toggle("live", !!isLive);
     }
-    if (supplyNoteEl) supplyNoteEl.textContent = live
+    if (supplyNoteEl) supplyNoteEl.textContent = isLive
       ? "Read live from the Orb contract — totalSupply() 0x18160ddd. Remaining = 100,000 − minted."
-      : "Starting point before launch — the counter reads totalSupply() live on-chain the moment the Orb address publishes here.";
+      : (isReading
+        ? "Reading the Orb contract — totalSupply() updates every 30 seconds."
+        : "Starting point before launch — the counter reads totalSupply() live on-chain the moment the Orb address publishes here.");
   }
   function refreshSupply(){
     if (!CONTRACTS.orb) { renderSupply(0, false); return; }
-    if (!hasProvider()) return;
+    if (!supplyHasLanded) renderSupply(supplyLastMinted, "reading");
     ethCall(CONTRACTS.orb, SEL.totalSupply).then(function(h){
       renderSupply(Number(decodeUint(h, 0)), true);
-    }).catch(function(){ /* best-effort read; counter keeps its last state */ });
+    }).catch(function(){ /* best-effort read; counter keeps its last good numbers/state — never falls back to 0 / pre-launch */ });
   }
   renderSupply(0, false);
 
@@ -2204,7 +2263,6 @@ If it isn't on agentorb.live, it isn't us.</p>
     if (!btnCheckin) return;
     if (!CONTRACTS.checkin) { btnCheckin.disabled = true; btnCheckin.textContent = "Check in — at launch"; return; }
     if (!connectedAddr) { btnCheckin.disabled = true; btnCheckin.textContent = "Check in — connect a wallet first"; return; }
-    if (!hasProvider()) { btnCheckin.disabled = true; btnCheckin.textContent = "Check in — wallet browser needed"; return; }
     ethCall(CONTRACTS.checkin, SEL.canCheckIn + encAddr(connectedAddr)).then(function(h){
       if (decodeBool(h)) {
         btnCheckin.disabled = false;
@@ -2424,10 +2482,6 @@ If it isn't on agentorb.live, it isn't us.</p>
         '<div class="cr-msg">Correct — and true for every wallet: no Orbs exist yet because minting has not launched. The moment the claim contract publishes here, this checker reads pending, claimable, total $AORB and total fee live from it.</div>'
       );
       if (claimallTotal) claimallTotal.textContent = "0 $AORB · 0 BNB fee";
-      return;
-    }
-    if (!hasProvider()) {
-      showCheck('<div class="cr-msg err">Live reads need a wallet provider in this view. Open this page in a wallet browser (MetaMask, Trust Wallet…) and the checker reads the claim contract directly.</div>');
       return;
     }
     showCheck('<div class="cr-msg">Reading the claim contract…</div>');
@@ -2681,7 +2735,7 @@ If it isn't on agentorb.live, it isn't us.</p>
     renderRefLink();
     renderRefBanner();
     renderRefStatus();
-    if (!CONTRACTS.orb || !connectedAddr || !hasProvider()) return;
+    if (!CONTRACTS.orb || !connectedAddr) return;
     ethCall(CONTRACTS.orb, SEL.referrerOf + encAddr(connectedAddr)).then(function(h){
       var raw = (h || "").replace(/^0x/, "");
       refState.boundTo = raw.length >= 40 ? "0x" + raw.slice(-40) : ZERO_ADDR;
@@ -2745,6 +2799,10 @@ If it isn't on agentorb.live, it isn't us.</p>
     if (el) el.addEventListener("input", calcEst);
   });
   calcEst();
+
+  /* --- public reads run without a wallet: read on load and every 30s --- */
+  refreshLive();
+  setInterval(refreshLive, 30000);
 
 })();
 </script>

@@ -16,5 +16,5 @@ seal at close; each Orb's $AORB claim value is set by its window's fill
 **$AORB** — 30,000,000,000 supply. Presale 1 BNB = 200,000,000 $AORB.
 Staking, referral, check-in, leaderboard and owner-run buyback & burn.
 
-Status: pre-launch — contracts are not deployed yet; addresses are
-published in mint.json at launch.
+Status: LIVE — contracts are deployed on BNB Chain; addresses are
+published in mint.json.

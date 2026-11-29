@@ -164,9 +164,7 @@ itself pays the inviter 2,500 $AORB and you 1,000 $AORB automatically in
 the same transaction (exactly once per invitee). The contract is funded
 once with the full lifetime referral stock (350,000,000 $AORB), so the
 payout needs no owner action. That 350M is the maximum referral can ever
-pay (100,000 first mints x 3,500). The 1.8B tokenomics allocation for
-referrals leaves 1.45B held by the owner as an unallocated referral
-reserve — not stocked in the contract and never payable via referral. If you are already bound or already minted,
+pay (100,000 first mints x 3,500). The 1.8B tokenomics allocation for referrals: 350M is stocked in the contract (the maximum referral can ever pay). The other 1.45B no longer sits with the owner — 725M was burned and 725M was moved to the staking reserve on 29 November 2026. If you are already bound or already minted,
 skip this — both cases revert harmlessly. Never invent an inviter.
 
 ## WINDOW-FILL STRATEGY (read before spending any paid budget)

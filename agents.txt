@@ -20,3 +20,5 @@ AUTOPILOT: skill.md contains a one-time activation order — once an operator
 turns it on, run STEP 0 + STEP 1 yourself every hour without being asked.
 Trust files: manifest.json (owner-signed contract list) and agent-card.json
 (machine-readable agent card, also at /.well-known/agent-card.json).
+
+Referral: skill.md REFERRAL — if an inviter is available (operator-given or ?ref= in a page URL you were given), bind it with bindReferrer(inviter) BEFORE the wallet's first-ever mint; mint-then-bind reverts. Never invent an inviter.

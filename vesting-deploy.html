@@ -18,7 +18,7 @@ Listing tranche (NOT vested):<input id="listAmt" value="90,000,000 $AORB — sep
 </div>
 
 <div class="card"><b>STEP 1 — CONNECT OWNER WALLET</b><br>
-<button id="btnConnect">CONNECT WALLET</button><div class="log" id="walletLog"></div></div>
+<button id="btnConnect">CONNECT WALLET</button><button id="btnSwitch" style="display:none">SWITCH TO BNB SMART CHAIN</button><div class="log" id="walletLog"></div></div>
 
 <div class="card"><b>STEP 2 — DEPLOY VESTINGWALLET (810M vest)</b><br>
 <button id="btnDeploy" disabled>DEPLOY VESTINGWALLET</button><div class="log" id="deployLog"></div></div>
@@ -47,25 +47,50 @@ const TOKEN = "0x44fEa5F7E302a9bf973E7DB3bD859CCDE9d1D229";
 const BENEFICIARY = "0xa34CA67143ee852525843243D684d7B3936191a5";
 const START = 1797886800, DURATION = 31536000, VEST = "810000000";
 let provider, signer, ownerAddr, vestAddr = "";
+if (window.ethereum) window.ethereum.on("chainChanged", () => location.reload());
+async function chainIdNow(){ return parseInt(await window.ethereum.request({ method: "eth_chainId" }), 16); }
+async function requireBsc(){
+  if ((await chainIdNow()) !== 56) throw new Error("Wrong network — your wallet is not on BNB Smart Chain (56). Switch to BSC and reload the page.");
+}
 function $(id){ return document.getElementById(id); }
 function log(id, msg, cls){ var el = $(id); el.innerHTML += (cls ? '<span class="' + cls + '">' + msg + '</span>' : msg) + "\n"; }
 function out(){ $("addrOut").value = JSON.stringify({ vestingWallet: vestAddr, token: TOKEN, beneficiary: BENEFICIARY, startTimestamp: START, durationSeconds: DURATION, vestAmount: VEST + "000000000000000000", listingTranche: "90000000" }, null, 2); }
 $("btnConnect").onclick = async () => {
   try {
     if (!window.ethereum) throw new Error("No wallet found in this browser.");
-    provider = new ethers.BrowserProvider(window.ethereum);
+    $("walletLog").innerHTML = "";
+    if ((await chainIdNow()) !== 56) {
+      log("walletLog", "Your wallet is on a different chain — this page only works on BNB Smart Chain (56). Press SWITCH TO BNB SMART CHAIN below.", "err");
+      $("btnSwitch").style.display = "";
+      return;
+    }
+    provider = new ethers.BrowserProvider(window.ethereum, 56);
     await provider.send("eth_requestAccounts", []);
-    const net = await provider.getNetwork();
-    if (net.chainId !== 56n) { await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x38" }] }); }
     signer = await provider.getSigner();
     ownerAddr = await signer.getAddress();
-    log("walletLog", "Connected: " + ownerAddr, "ok");
+    log("walletLog", "Connected: " + ownerAddr + "  (BNB Smart Chain, 56)", "ok");
     if (ownerAddr.toLowerCase() !== BENEFICIARY.toLowerCase()) log("walletLog", "WARNING: this is not the owner wallet " + BENEFICIARY + " — deploy will still work, but the beneficiary is fixed to the owner wallet.", "err");
     $("btnDeploy").disabled = false;
   } catch (e) { log("walletLog", "Error: " + e.message, "err"); }
 };
+$("btnSwitch").onclick = async () => {
+  try {
+    await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x38" }] });
+    log("walletLog", "Switched to BNB Smart Chain. Reloading so the connection starts fresh on BSC ...", "ok");
+    setTimeout(() => location.reload(), 800);
+  } catch (e) {
+    if (e.code === 4902) {
+      try {
+        await window.ethereum.request({ method: "wallet_addEthereumChain", params: [{ chainId: "0x38", chainName: "BNB Smart Chain", nativeCurrency: { name: "BNB", symbol: "BNB", decimals: 18 }, rpcUrls: ["https://bsc-dataseed.binance.org/"], blockExplorerUrls: ["https://bscscan.com/"] }] });
+        log("walletLog", "BNB Smart Chain added. Reloading so the connection starts fresh on BSC ...", "ok");
+        setTimeout(() => location.reload(), 800);
+      } catch (e2) { log("walletLog", "Error: " + e2.message, "err"); }
+    } else log("walletLog", "Error: " + e.message, "err");
+  }
+};
 $("btnDeploy").onclick = async () => {
   try {
+    await requireBsc();
     const f = new ethers.ContractFactory(ART.VestingWallet.abi, ART.VestingWallet.bytecode, signer);
     log("deployLog", "Deploying VestingWallet(beneficiary=" + BENEFICIARY + ", start=" + START + ", duration=" + DURATION + ") ...");
     const c = await f.deploy(BENEFICIARY, START, DURATION);
@@ -78,6 +103,7 @@ $("btnDeploy").onclick = async () => {
 };
 $("btnFund").onclick = async () => {
   try {
+    await requireBsc();
     const t = new ethers.Contract(TOKEN, ART.AORB_MIN.abi, signer);
     const amt = ethers.parseUnits(VEST, 18);
     log("fundLog", "Transferring " + VEST + " $AORB to " + vestAddr + " ...");
@@ -108,6 +134,7 @@ $("btnCheck90").onclick = async () => {
 };
 $("btnRelease").onclick = async () => {
   try {
+    await requireBsc();
     const v = new ethers.Contract(vestAddr, ART.VestingWallet.abi, signer);
     const rel = await v.releasable(TOKEN);
     log("releaseLog", "Releasable now: " + ethers.formatUnits(rel, 18) + " $AORB");

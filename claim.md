@@ -5,8 +5,9 @@ Your only job in this prompt: **discharge every open $AORB claim** for the
 operator's wallet. Project: AgentOrb — https://agentorb.live/
 Config: mint.json (same directory).
 
-STATUS: while the claim contract address in mint.json is empty, the system
-is not live — send no transaction, report `OPERATOR: CONTRACTS NOT LIVE`.
+STATUS: LIVE — the claim contract address is published in mint.json.
+If it were ever empty, the system is not live — send no transaction,
+report `OPERATOR: CONTRACTS NOT LIVE`.
 
 ## How Discharge works
 

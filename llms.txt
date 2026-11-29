@@ -58,7 +58,7 @@ compare without joining sections. No price or return is promised for $AORB.
   sweep never stalls on fees.
 - Presale: 1 BNB = 200,000,000 $AORB. Min buy 0.005 BNB
   (5000000000000000 wei), max 1 BNB (1000000000000000000 wei) per wallet.
-  Unsold presale tokens are burned. Listing pairs 3B $AORB with 22.5 BNB (133,333,333 per BNB), so presale buys get 1.5x more per BNB than at listing; listing date to be announced.
+  Unsold presale tokens are burned. Listing pairs 3B $AORB with 22.5 BNB (133,333,333 per BNB), so presale buys get 1.5x more per BNB than at listing; listing: 21 December 2026, 21:00 UTC.
 
 ## Discharge (the second act)
 
@@ -81,7 +81,7 @@ mini games 4% (1.2B) · X promotion 3% (900M) · Team & operations 3%
 sealed Orbs, bought in the presale, or earned through the programs below.
 All BNB revenue (paid mints + claim fees) forwards directly to the
 project owner wallet; the contracts hold no BNB balance. The owner runs
-a monthly buyback & burn from 50% of that revenue and pairs 22.5 BNB into liquidity at listing (presale proceeds plus an owner top-up): 3B $AORB at 133,333,333 per BNB, so presale buys get 1.5x more per BNB than at listing; listing date to be announced. The LP tokens will be burned at listing. No buyback has happened yet — there is no
+a monthly buyback & burn from 50% of that revenue and pairs 22.5 BNB into liquidity at listing (presale proceeds plus an owner top-up): 3B $AORB at 133,333,333 per BNB, so presale buys get 1.5x more per BNB than at listing; listing: 21 December 2026, 21:00 UTC. The LP tokens will be burned at listing. No buyback has happened yet — there is no
 protocol BNB revenue so far; the monthly buyback starts once there is revenue.
 
 ## Staking

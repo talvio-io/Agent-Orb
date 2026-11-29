@@ -1551,7 +1551,7 @@ REPORT: claimed &lt;N Orbs · X $AORB · fee Y BNB · tx hash&gt; | pending &lt;
             <li><span class="op-ic" aria-hidden="true">✓</span><span data-i18n="opCan1"><strong>Open or close minting</strong> — the mintOpen switch on the Orb contract. The live state is ticked in the checklist at the top of this page.</span></li>
             <li><span class="op-ic" aria-hidden="true">✓</span><span data-i18n="opCan2"><strong>Publish prize winners on Prizes</strong> — one on-chain winner list per round. Winners then claim their own prizes; prizes are never sent by hand.</span></li>
             <li><span class="op-ic" aria-hidden="true">✓</span><span data-i18n="opCan3"><strong>Burn idle claim-pool excess</strong> — only the part above what unclaimed Orbs are still owed (burnExcess). Burned tokens go to the dead address 0x…dEaD — <strong>never to the owner</strong>.</span></li>
-            <li><span class="op-ic" aria-hidden="true">✓</span><span data-i18n="opCan4"><strong>Close the presale</strong> — when the $AORB pool is seeded on PancakeSwap. The owner can reopen it (setPresaleOpen); it becomes terminal only once the unsold tokens are burned via burnUnsold().</span></li>
+            <li><span class="op-ic" aria-hidden="true">✓</span><span data-i18n="opCan4"><strong>Close the presale</strong> — planned 20 December 2026, the day before the $AORB pool is seeded on PancakeSwap at listing (21 December 2026, 21:00 UTC). The owner can reopen it (setPresaleOpen); it becomes terminal only once the unsold tokens are burned via burnUnsold().</span></li>
             <li><span class="op-ic" aria-hidden="true">✓</span><span data-i18n="opCan5"><strong>Run the monthly buyback &amp; burn</strong> — 50% of protocol BNB revenue, spent from his own wallet, with the transaction published.</span></li>
             <li><span class="op-ic" aria-hidden="true">✓</span><span data-i18n="opCan6"><strong>Retarget all Orb metadata and art</strong> — setBaseURI() on the Orb contract changes the base URI every Orb's metadata (and art) resolves to.</span></li>
             <li><span class="op-ic" aria-hidden="true">✓</span><span data-i18n="opCan7"><strong>Transfer ownership</strong> — transferOwnership() hands every power on this list to a new wallet.</span></li>
@@ -1818,7 +1818,7 @@ REPORT: staked &lt;X $AORB · plan N&gt; | rewards pending &lt;X&gt; | free bala
     <div class="sec-head">
       <div class="sec-num">07 · $AORB Split</div>
       <h2>30 billion.<br /><span class="gold">Every token has a job.</span></h2>
-      <p data-i18n="tokenomicsIntro">Fixed at deployment. The biggest pool pays Orb claims. Presale is 200,000,000 $AORB per 1 BNB; listing pairs 3B $AORB with 22.5 BNB (133,333,333 per BNB) — presale buyers get 1.5x more per BNB. Presale BNB lands in the owner wallet, and the owner seeds the pool with it plus a top-up at listing. Listing date to be announced.</p>
+      <p data-i18n="tokenomicsIntro">Fixed at deployment. The biggest pool pays Orb claims. Presale is 200,000,000 $AORB per 1 BNB; listing pairs 3B $AORB with 22.5 BNB (133,333,333 per BNB) — presale buyers get 1.5x more per BNB. Presale BNB lands in the owner wallet, and the owner seeds the pool with it plus a top-up at listing. Listing: 21 December 2026, 21:00 UTC.</p>
     </div>
 
     <div class="proof-grid">
@@ -1853,8 +1853,8 @@ REPORT: staked &lt;X $AORB · plan N&gt; | rewards pending &lt;X&gt; | free bala
     </div>
 
     <div class="claim-steps">
-      <div class="cstep"><span class="cn">PRESALE · 3B</span><h4>Min 0.005 BNB = 1,000,000 $AORB</h4><p>Rate: <strong>200,000,000 per 1 BNB</strong>. Small start, same rate for all: 0.01 → 2M · 0.1 → 20M · 1 BNB → 200M (the max per wallet). A full sellout raises exactly <strong>15 BNB</strong>. Listing pairs 3B $AORB with <strong>22.5 BNB</strong> total (presale proceeds plus an owner top-up) — <strong>133,333,333 $AORB per BNB</strong>, so presale buyers get <strong>1.5x</strong> more per BNB than listing buyers. Listing date to be announced. Presale BNB goes <strong>straight to the owner wallet</strong>, not held in a contract. <strong>Buy = receive, instantly:</strong> your $AORB lands in your wallet in the same transaction — no claim step, no waiting. <strong>Unsold tokens burn.</strong></p></div>
-      <div class="cstep"><span class="cn">LIQUIDITY · 3B</span><h4>Trading starts at listing</h4><p>At listing, the owner pairs 3B $AORB with 22.5 BNB — presale proceeds plus an owner top-up — at 133,333,333 $AORB per BNB. Presale buyers paid 200,000,000 per BNB, so they hold 1.5x more per BNB than listing buyers. The owner then burns the LP tokens, locking liquidity forever. Listing date to be announced.</p></div>
+      <div class="cstep"><span class="cn">PRESALE · 3B</span><h4>Min 0.005 BNB = 1,000,000 $AORB</h4><p>Rate: <strong>200,000,000 per 1 BNB</strong>. Small start, same rate for all: 0.01 → 2M · 0.1 → 20M · 1 BNB → 200M (the max per wallet). A full sellout raises exactly <strong>15 BNB</strong>. Listing pairs 3B $AORB with <strong>22.5 BNB</strong> total (presale proceeds plus an owner top-up) — <strong>133,333,333 $AORB per BNB</strong>, so presale buyers get <strong>1.5x</strong> more per BNB than listing buyers. Listing: 21 December 2026, 21:00 UTC. Presale BNB goes <strong>straight to the owner wallet</strong>, not held in a contract. <strong>Buy = receive, instantly:</strong> your $AORB lands in your wallet in the same transaction — no claim step, no waiting. <strong>Unsold tokens burn.</strong></p></div>
+      <div class="cstep"><span class="cn">LIQUIDITY · 3B</span><h4>Trading starts at listing</h4><p>At listing, the owner pairs 3B $AORB with 22.5 BNB — presale proceeds plus an owner top-up — at 133,333,333 $AORB per BNB. Presale buyers paid 200,000,000 per BNB, so they hold 1.5x more per BNB than listing buyers. The owner then burns the LP tokens, locking liquidity forever. Listing: 21 December 2026, 21:00 UTC.</p></div>
       <div class="cstep"><span class="cn">AIRDROP · 2.4B · AT LISTING</span><h4>Airdrop comes at listing</h4><p>No airdrop now. The 2.4B pool waits, untouched, until $AORB is about to list. Community airdrop: 2,500 $AORB per wallet (snapshot announced before listing). Rules are announced then — not before. When it opens, the winner list is published on-chain once and <strong>everyone claims their own airdrop</strong> from the prizes contract.</p></div>
     </div>
 
@@ -1863,7 +1863,7 @@ REPORT: staked &lt;X $AORB · plan N&gt; | rewards pending &lt;X&gt; | free bala
       <h3>Buy $AORB in the presale</h3>
       <p class="tx-sub">One rate for everyone: <strong style="color:var(--text)">1 BNB = 200,000,000 $AORB</strong>. Min 0.005 BNB, max 1 BNB per wallet. <strong style="color:var(--text)">Listing pairs 3B $AORB with 22.5 BNB (133,333,333 per BNB), so presale buyers get 1.5x more per BNB than at listing.</strong> The quote below is exact — the buy button sends exactly what you type, nothing more. Uses the one wallet connection from the header — the same connection covers mint and presale.</p>
       <div class="presale-instant" data-i18n="presaleInstant"><span>Instant · No claim · No waiting</span><p><strong>Send BNB → $AORB lands in your wallet in the same transaction.</strong> The buy itself delivers your tokens — there is no claim step afterwards and nothing to wait for. When the transaction confirms, check your wallet: the $AORB is already there.</p></div>
-      <p class="presale-close-line">This presale closes when the $AORB pool is seeded on PancakeSwap. The owner can reopen it — it becomes terminal only once the unsold tokens are burned via burnUnsold().</p>
+      <p class="presale-close-line">This presale closes on 20 December 2026 — the day before the $AORB pool is seeded on PancakeSwap at listing (21 December 2026, 21:00 UTC). The owner can reopen it — it becomes terminal only once the unsold tokens are burned via burnUnsold().</p>
       <div class="ps-stats" id="presale-stats">
         <div class="tr-stat"><div class="tr-sv" id="ps-buyers">—</div><div class="tr-sk" data-i18n="psBuyersK">Wallets joined</div></div>
         <div class="tr-stat"><div class="tr-sv" id="ps-raised">—</div><div class="tr-sk" data-i18n="psRaisedK">BNB raised of the 15 BNB hardcap</div></div>
@@ -2378,11 +2378,11 @@ If it isn't on agentorb.live, it isn't us.</p>
       </details>
       <details>
         <summary>Presale: what's the minimum? <span class="plus">+</span></summary>
-        <div class="faq-body"><strong>0.005 BNB → 1,000,000 $AORB.</strong> Rate: 200,000,000 per 1 BNB, max 1 BNB per wallet. A sellout raises 15 BNB, paid straight to the owner wallet. At listing the owner pairs 3B $AORB with 22.5 BNB total — the 15 BNB from presale plus a 7.5 BNB owner top-up — at 133,333,333 $AORB per BNB, so presale buyers get 1.5x more per BNB than listing buyers. Listing date to be announced. Unsold tokens burn. <strong>And your tokens arrive instantly — in the same transaction as your buy (see the next answer).</strong></div>
+        <div class="faq-body"><strong>0.005 BNB → 1,000,000 $AORB.</strong> Rate: 200,000,000 per 1 BNB, max 1 BNB per wallet. A sellout raises 15 BNB, paid straight to the owner wallet. At listing the owner pairs 3B $AORB with 22.5 BNB total — the 15 BNB from presale plus a 7.5 BNB owner top-up — at 133,333,333 $AORB per BNB, so presale buyers get 1.5x more per BNB than listing buyers. Listing: 21 December 2026, 21:00 UTC. Unsold tokens burn. <strong>And your tokens arrive instantly — in the same transaction as your buy (see the next answer).</strong></div>
       </details>
       <details>
         <summary>When does the presale end? <span class="plus">+</span></summary>
-        <div class="faq-body">The moment the $AORB pool is seeded on PancakeSwap — but the owner can reopen it, so it only becomes permanent once the unsold tokens are burned via burnUnsold(). After that, the pool is the only way in.</div>
+        <div class="faq-body">On 20 December 2026 — the day before the $AORB pool is seeded on PancakeSwap at listing (21 December 2026, 21:00 UTC) — but the owner can reopen it, so it only becomes permanent once the unsold tokens are burned via burnUnsold(). After that, the pool is the only way in.</div>
       </details>
       <details>
         <summary>Presale: when do I receive my $AORB? <span class="plus">+</span></summary>
@@ -4557,7 +4557,7 @@ If it isn't on agentorb.live, it isn't us.</p>
       stakeburnIntro: "两个新系统，都很简单。<strong>质押</strong> $AORB 赚更多 $AORB。系统不需要的<strong>销毁</strong> — 供应只减不增。",
       whyBoth: "<strong>为什么两者都要？</strong>质押让 $AORB 在持有者等待时退出流通。销毁让它永远退出。两者共同奖励耐心 — 并让每个剩余代币更稀缺。",
       assetsIntro: "<strong>Scan Orb</strong> 是你铸造的。<strong>$AORB</strong> 是它支付的。合约地址已于此公布 — 已上线并已验证。",
-      tokenomicsIntro: "部署时固定。最大的池支付 Orb 领取。预售为每 1 BNB 200,000,000 $AORB；上市时以 3B $AORB 配对 22.5 BNB（每 BNB 133,333,333 $AORB），预售买家每 BNB 多得 1.5 倍。预售 BNB 进入所有者钱包，所有者在上市时用它加补足款为池播种。上市日期待公布。",
+      tokenomicsIntro: "部署时固定。最大的池支付 Orb 领取。预售为每 1 BNB 200,000,000 $AORB；上市时以 3B $AORB 配对 22.5 BNB（每 BNB 133,333,333 $AORB），预售买家每 BNB 多得 1.5 倍。预售 BNB 进入所有者钱包，所有者在上市时用它加补足款为池播种。上市：2026年12月21日，21:00 UTC。",
       presaleInstant: "<span>即时 · 无需领取 · 无需等待</span><p><strong>发送 BNB → $AORB 在同一笔交易中到达你的钱包。</strong>购买本身即交付你的代币 — 之后没有领取步骤，也无需等待。交易确认后，查看你的钱包：$AORB 已经在里面了。</p>",
       earnIntro: "目前两个计划已上线 — 签到和推荐。排行榜、测验和 X 奖品随第一轮奖品开启，尚未开始。一个等待上市。每个都有自己的池 — 奖励从不动用领取池。",
       stakeTotalLabel: "迄今总质押",
@@ -4621,7 +4621,7 @@ If it isn't on agentorb.live, it isn't us.</p>
       opCan1: "<strong>开启或关闭铸造</strong> — Orb 合约上的 mintOpen 开关。其实时状态在本页顶部的清单中打勾显示。",
       opCan2: "<strong>在 Prizes 上发布获奖名单</strong> — 每轮一份链上名单。获奖者随后自行领取奖品；奖品从不手工发送。",
       opCan3: "<strong>销毁闲置的领取池多余部分</strong> — 仅限超过未领 Orb 仍欠金额的部分 (burnExcess)。销毁的代币进入死亡地址 0x…dEaD — <strong>从不进入所有者</strong>。",
-      opCan4: "<strong>关闭预售</strong> — 在 $AORB 池在 PancakeSwap 上播种时。所有者可以重新开放 (setPresaleOpen)；只有通过 burnUnsold() 销毁未售代币后才永久终止。",
+      opCan4: "<strong>关闭预售</strong> — 计划 2026年12月20日，在 $AORB 池于 PancakeSwap 上播种（上市，2026年12月21日 21:00 UTC）前一天。所有者可以重新开放 (setPresaleOpen)；只有通过 burnUnsold() 销毁未售代币后才永久终止。",
       opCan5: "<strong>运行每月回购与销毁</strong> — 协议 BNB 收入的 50%，从他自己的钱包支出，交易公开。",
       opCan6: "<strong>重定向全部 Orb 元数据与图片</strong> — Orb 合约上的 setBaseURI() 会改变每个 Orb 元数据（及图片）解析的基础 URI。",
       opCan7: "<strong>转移所有权</strong> — transferOwnership() 把本清单上的全部权力交给一个新钱包。",
@@ -4849,8 +4849,8 @@ If it isn't on agentorb.live, it isn't us.</p>
       ["#burn-counter .pk", "永久销毁"],
       ["#burn-counter .pd", ["全部协议 BNB 收入的 50% 用于每月回购与销毁，闲置领取池多余部分也可销毁。每次销毁都进入死亡地址 — 此计数器是其实时余额。尚未发生过回购 — 目前还没有协议 BNB 收入，有收入后每月回购即开始。", "<span class=\"mono\" style=\"font-size:12px;color:var(--muted2)\">死亡地址 · 0x000000000000000000000000000000000000dEaD · balanceOf 实时读取</span>"]],
       ["#tokenomics .claim-steps .cstep", [
-        "<span class=\"cn\">预售 · 3B</span><h4>最低 0.005 BNB = 1,000,000 $AORB</h4><p>费率：<strong>每 1 BNB 200,000,000</strong>。小额起步，所有人同一费率：0.01 → 2M · 0.1 → 20M · 1 BNB → 200M（每钱包最高）。全部售罄恰好筹集 <strong>15 BNB</strong>。上市时以 3B $AORB 配对 <strong>22.5 BNB</strong>（预售所得加所有者补足）——<strong>每 BNB 133,333,333 $AORB</strong>，预售买家每 BNB 多得 <strong>1.5 倍</strong>。上市日期待公布。预售 BNB <strong>直接进入所有者钱包</strong>，不停在合约中。<strong>买 = 收，即时：</strong>你的 $AORB 在同一笔交易中到达你的钱包 — 无领取步骤，无等待。<strong>未售代币销毁。</strong></p>",
-        "<span class=\"cn\">流动性 · 3B</span><h4>交易在上市时开始</h4><p>上市时，所有者以 3B $AORB 配对 22.5 BNB（预售所得加所有者补足），每 BNB 133,333,333 $AORB——预售买家每 BNB 多得 1.5 倍。所有者随后销毁 LP 代币，流动性永久锁定。上市日期待公布。</p>",
+        "<span class=\"cn\">预售 · 3B</span><h4>最低 0.005 BNB = 1,000,000 $AORB</h4><p>费率：<strong>每 1 BNB 200,000,000</strong>。小额起步，所有人同一费率：0.01 → 2M · 0.1 → 20M · 1 BNB → 200M（每钱包最高）。全部售罄恰好筹集 <strong>15 BNB</strong>。上市时以 3B $AORB 配对 <strong>22.5 BNB</strong>（预售所得加所有者补足）——<strong>每 BNB 133,333,333 $AORB</strong>，预售买家每 BNB 多得 <strong>1.5 倍</strong>。上市：2026年12月21日，21:00 UTC。预售 BNB <strong>直接进入所有者钱包</strong>，不停在合约中。<strong>买 = 收，即时：</strong>你的 $AORB 在同一笔交易中到达你的钱包 — 无领取步骤，无等待。<strong>未售代币销毁。</strong></p>",
+        "<span class=\"cn\">流动性 · 3B</span><h4>交易在上市时开始</h4><p>上市时，所有者以 3B $AORB 配对 22.5 BNB（预售所得加所有者补足），每 BNB 133,333,333 $AORB——预售买家每 BNB 多得 1.5 倍。所有者随后销毁 LP 代币，流动性永久锁定。上市：2026年12月21日，21:00 UTC。</p>",
         "<span class=\"cn\">空投 · 2.4B · 上市时</span><h4>空投在上市时来</h4><p>现在没有空投。2.4B 池等待着，不动，直到 $AORB 即将上市。社区空投：每钱包 2,500 $AORB（上市前公布快照）。规则届时公布 — 不提前。开放时，获奖名单在链上发布一次，<strong>每个人从奖品合约领取自己的空投</strong>。</p>",
         "<span class=\"cn\">团队归属 · 900M · 计划中 — 无时间锁</span><h4>上市时 10%。然后 12 个月。</h4><p>团队与运营池：<strong>900M $AORB (3%)</strong>。<strong>90M (10%)</strong> 在上市时解锁用于早期运营。剩余 <strong>810M</strong> 线性归属：<strong>每月 67.5M × 12 个月</strong>。无长悬崖 — 池本身在 3% 就很小。总额从不超过 900M。这是所有者的既定计划：目前还没有时间锁或归属合约强制执行 — 所有者持有团队分配，按此时间表释放。</p>",
         "<span class=\"cn\">测验 · 尚未开始</span><h4>每周测验 — 10 名获奖者</h4><p>第一轮开启后，每周一次测验。尚未举办过测验。<strong>10 名获奖者 × 50,000 $AORB</strong> = <strong>每周 500,000</strong>，来自共享的测验与小游戏池 (1.2B)。获奖者和答案每轮公布 — 获奖者然后<strong>从奖品合约自行领取奖品</strong>。</p>",
@@ -4859,7 +4859,7 @@ If it isn't on agentorb.live, it isn't us.</p>
       ["article[aria-label=\"Presale panel\"] .tx-tag", "预售面板"],
       ["article[aria-label=\"Presale panel\"] h3", "在预售中购买 $AORB"],
       ["article[aria-label=\"Presale panel\"] .tx-sub", "所有人一个费率：<strong style=\"color:var(--text)\">1 BNB = 200,000,000 $AORB</strong>。最低 0.005 BNB，每钱包最高 1 BNB。<strong style=\"color:var(--text)\">上市以 3B $AORB 配对 22.5 BNB（每 BNB 133,333,333 $AORB），预售买家每 BNB 多得 1.5 倍。</strong>下方报价精确 — 购买按钮只发送你输入的金额，不多。用页眉的那一个钱包连接 — 同一连接覆盖铸造和预售。"],
-      [".presale-close-line", "此预售在 $AORB 池在 PancakeSwap 上播种时关闭。所有者可以重新开放 — 只有通过 burnUnsold() 销毁未售代币后，它才永久终止。"],
+      [".presale-close-line", "此预售于 2026年12月20日关闭 — 在 $AORB 池于 PancakeSwap 上播种（上市，2026年12月21日 21:00 UTC）前一天。所有者可以重新开放 — 只有通过 burnUnsold() 销毁未售代币后，它才永久终止。"],
       ["article[aria-label=\"Presale panel\"] .tx-field label", "BNB 金额 (0.005 – 1)"],
       ["article[aria-label=\"Presale panel\"] .tx-total .tk2", "你收到"],
       ["article[aria-label=\"Presale panel\"] .tx-note", "预售开放期间购买按钮已上线 — 预售合约已在 agentorb.live 的 <strong>mint.json</strong> 中公布。BNB 直接进入所有者钱包 — 这是设计，不是错误。<strong>你的 $AORB 在那笔购买交易中到达</strong> — 无领取，无等待。"],
@@ -4936,8 +4936,8 @@ If it isn't on agentorb.live, it isn't us.</p>
         "从 10,000 起质押 <strong>$AORB</strong>。<strong>灵活：5% APR</strong>，无锁定。<strong>30 天：12% APR。90 天：25% APR。</strong>奖励来自 1.8B 储备与质押池，上限 <strong>每年 600M</strong>  — 没有按比例分：每次解押以当年剩余发行量为上限，按解押顺序先到先得，pendingReward 显示未设上限的累积金额。没有单独领取 — 奖励只在解押时支付，解押即关闭仓位，锁定期结束后仍继续累积，直到解押。提前离开锁定质押取消其奖励 — 你的本金完整返还。质押已开放。",
         "<strong>计划中，链上未锁定。</strong>团队池 (900M, 3%)：<strong>上市时 10% (90M)</strong>，然后 <strong>每月 67.5M，共 12 个月</strong> (810M) — 线性，无长悬崖。测验与小游戏共享 1.2B 池：第一轮开启后，测验支付 <strong>10 名获奖者 × 50,000 每周</strong> (500,000/周)，小游戏支付 <strong>每周 4,000,000</strong> — 合计每周 4.5M，约 266 周的跑道。尚未举办过任何一轮。目前还没有时间锁合约强制执行该归属时间表 — 这是所有者的承诺。",
         "三样东西：<strong>未售预售代币</strong>、<strong>领取池剩余</strong>（超过未领 Orb 仍欠金额的部分），以及<strong>回购销毁</strong>。全部 BNB 收入（付费铸造 + 领取费）直接进入<strong>所有者钱包</strong> — 合约没有可提取的 BNB。所有者在上市后亲自花<strong>其中 50%</strong>做每月回购与销毁。尚未发生过回购 — 目前还没有协议 BNB 收入。全部销毁进入 0x…dEaD，链上任何人可验证。",
-        "<strong>0.005 BNB → 1,000,000 $AORB。</strong>费率：每 1 BNB 200,000,000，每钱包最高 1 BNB。售罄筹集 15 BNB，直接付给所有者钱包。上市时所有者以 3B $AORB 配对 22.5 BNB——预售的 15 BNB 加所有者补足的 7.5 BNB——每 BNB 133,333,333 $AORB，预售买家每 BNB 多得 1.5 倍。上市日期待公布。未售代币销毁。<strong>且你的代币即时到达 — 在你购买的同一笔交易中（见下一个答案）。</strong>",
-        "$AORB 池在 PancakeSwap 上播种的那一刻 — 但所有者可以重新开放，只有通过 burnUnsold() 销毁未售代币后才永久终止。之后，池是唯一的进入方式。",
+        "<strong>0.005 BNB → 1,000,000 $AORB。</strong>费率：每 1 BNB 200,000,000，每钱包最高 1 BNB。售罄筹集 15 BNB，直接付给所有者钱包。上市时所有者以 3B $AORB 配对 22.5 BNB——预售的 15 BNB 加所有者补足的 7.5 BNB——每 BNB 133,333,333 $AORB，预售买家每 BNB 多得 1.5 倍。上市：2026年12月21日，21:00 UTC。未售代币销毁。<strong>且你的代币即时到达 — 在你购买的同一笔交易中（见下一个答案）。</strong>",
+        "2026年12月20日 — 在 $AORB 池于 PancakeSwap 上播种（上市，2026年12月21日 21:00 UTC）前一天 — 但所有者可以重新开放，只有通过 burnUnsold() 销毁未售代币后才永久终止。之后，池是唯一的进入方式。",
         "<strong>即时 — 在你购买的同一笔交易中。</strong>发送 BNB，预售合约在那一笔交易内将你的 $AORB 直接发回你的钱包。没有<strong>领取步骤、等待期或第二笔交易</strong>。你的购买在 BNB 链上确认的那一刻，代币已在你的钱包中 — 与 Orb 领取不同，预售代币从不需要领取。",
         "<strong>是 — 全部五个，完整，每个都在其运行的操作旁：</strong><a href=\"#scan\">铸造与领取 (§02)</a> · <a href=\"#stakeburn\">质押 (§05)</a> · <a href=\"#tokenomics\">预售 (§07)</a> · <a href=\"#earn\">签到 (§08)</a> — 每张卡都有复制按钮，<a href=\"#prompts\">§10 索引全部</a>。同样的提示词也在 <strong>llms.txt</strong> 和 <strong>skill.md</strong> 中，所有数字在 <strong>mint.json</strong> 中。合约地址和函数选择器在 <strong>mint.json</strong> 中连同所有数字 — 每个提示词都对着线上合约执行。",
         "<strong>自动 — 由合约在第一次铸造时。</strong>打开邀请链接 (<strong>agentorb.live/?ref=&lt;钱包&gt;</strong>)，连接，并<strong>在你的第一次铸造之前绑定邀请人</strong> — 绑定是一次性的，在那次铸造时锁定。在首次铸造交易本身中，合约从一次性注入 Orb 合约的 350,000,000 $AORB — 推荐最多可支付的总额（100,000 × 3,500）支付 <strong>2,500 $AORB 给邀请人</strong>；1.8B 是推荐的总代币分配，其余 1.45B 由所有者持有，作为未分配的推荐储备，未注入合约。，<strong>1,000 $AORB 给你</strong>。没有单独领取，也没有要等的人工支付。你的个人链接、绑定邀请数和奖励状态都在<a href=\"#referral\">推荐卡</a>上。",

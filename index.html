@@ -73,7 +73,7 @@
   .topnav a:hover{color:var(--text);background:var(--panel2)}
   .topbar-cta{flex-shrink:0;background:var(--gold);color:#1a1405 !important;font-weight:800;border-radius:999px;padding:10px 18px !important}
   .topbar-cta:hover{background:var(--gold2) !important}
-  @media(max-width:760px){.topbar-in{flex-wrap:wrap;gap:8px 10px;padding-top:8px;padding-bottom:10px}.topnav{order:3;flex:1 1 100%;margin-left:0;overflow-x:auto;padding-bottom:2px}.topnav a{padding:8px 10px;font-size:13px}.topbar-cta{margin-left:auto;padding:10px 14px !important;font-size:13px}}
+  @media(max-width:760px){.topbar-in{flex-wrap:wrap;gap:8px 10px;padding-top:8px;padding-bottom:10px}.topnav{order:3;flex:1 1 100%;margin-left:0;overflow-x:auto;padding-bottom:2px}.topnav a{padding:8px 10px;font-size:13px}.topnav a:not([href="#scan"]):not([href="#referral"]):not([href="#agent"]):not(.topbar-cta){display:none}.topbar-cta{margin-left:auto;padding:10px 14px !important;font-size:13px}}
   /* ---------- hero ---------- */
   .hero{position:relative;overflow:hidden;background:#080604;border-bottom:1px solid var(--line)}
   .hero-bg{position:absolute;inset:0}
@@ -92,6 +92,9 @@
   .hero h1 .line2{color:var(--gold)}
   .hero-sub{margin-top:20px;font-size:clamp(16.5px,2vw,19px);color:#ddd3bd;max-width:52ch;line-height:1.6}
   .hero-sub strong{color:#fff}
+  .hero-free-line{margin-top:16px;font-size:15.5px;font-weight:700;color:var(--gold);line-height:1.5}
+  .paid-line{margin-top:12px;font-size:14.5px;line-height:1.6;color:var(--muted)}
+  .paid-line strong{color:var(--text)}
   .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
   .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:15px;padding:13px 24px;border-radius:999px;border:1px solid transparent;transition:background .15s ease,border-color .15s ease}
   .btn-gold{background:var(--gold);color:#1a1405}
@@ -314,6 +317,8 @@
   @media(max-width:900px){.agent-grid{grid-template-columns:1fr}}
   .agent-copy p{color:var(--muted);line-height:1.7;margin-top:14px;font-size:15.5px}
   .agent-copy p strong{color:var(--text)}
+  .autopilot-block{margin-top:20px;background:rgba(240,185,11,.08);border:1px solid rgba(240,185,11,.4);border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.6;color:var(--muted)}
+  .autopilot-block strong{color:var(--text)}
   .file-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
   .file-chips span{font-family:var(--mono);font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--gold2)}
   .file-chips span b{color:var(--muted);font-weight:500}
@@ -490,6 +495,12 @@
   .ref-link-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
   .ref-link-row input{flex:1 1 220px;min-width:0;background:#0a0806;border:1px solid var(--line);border-radius:11px;color:var(--gold2);font-family:var(--mono);font-size:12.5px;padding:12px 14px;min-height:48px}
   .ref-link-row input:focus{border-color:var(--gold);outline:none}
+  .ref-strip{margin-top:14px;background:var(--panel);border:1px solid rgba(240,185,11,.45);border-radius:16px;padding:16px 18px}
+  .ref-strip-txt{font-size:14.5px;line-height:1.6;color:var(--muted)}
+  .ref-strip-txt strong{color:var(--text)}
+  .ref-strip-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .ref-strip-row input{flex:1 1 220px;min-width:0;background:#0a0806;border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:var(--text);font-family:var(--mono);font-size:13px}
+  .ref-strip-row input:focus{border-color:var(--gold);outline:none}
   .ref-banner{margin-top:18px;border:1px dashed rgba(240,185,11,.5);border-radius:14px;padding:16px 18px;background:rgba(240,185,11,.06);display:none}
   .ref-banner.show{display:block}
   .ref-banner.ok{border-color:rgba(43,217,143,.55);background:var(--green-dim)}
@@ -748,6 +759,8 @@
   .claim-waiting{margin-top:16px;background:var(--green-dim);border:1px solid rgba(43,217,143,.55);border-radius:14px;padding:16px 18px}
   .claim-waiting .cw-v{font-family:var(--mono);font-size:clamp(24px,3.6vw,34px);font-weight:700;color:var(--green);line-height:1.1;font-variant-numeric:tabular-nums}
   .claim-waiting .cw-k{font-size:13.5px;color:#ddd3bd;margin-top:7px;line-height:1.6}
+  .claim-opens{margin-top:12px;font-size:14.5px;line-height:1.6;color:var(--muted)}
+  .claim-opens strong{color:var(--text)}
   /* ---------- scarcity: big free-slots figure · hot / sold-out states · hot-window share ---------- */
   .hp-nums{grid-template-columns:repeat(4,1fr)}
   @media(max-width:900px){.hp-nums{grid-template-columns:1fr 1fr}}
@@ -954,6 +967,7 @@
       The next 10 are paid. Every Orb you mint <strong>claims $AORB</strong> — up to <strong>110,000 per Orb</strong>.
       Stake it to earn more. What is left over <strong>burns</strong>. That is the whole system.
     </p>
+    <p class="hero-free-line" data-i18n="heroFreeLine"><strong>1 free per wallet, every hour · gas only · Agent ID required</strong></p>
     <div class="notice" data-i18n="heroNotice"><strong>Official site: <a href="https://agentorb.live/">agentorb.live</a> — this domain only.</strong> <strong>Live status:</strong> all contracts are live. Official addresses are published <strong>on agentorb.live only</strong>. Any other domain or page claiming to be AgentOrb is not us.</div>
     <div class="hero-ctas">
       <a class="btn btn-gold" href="#mint-panel">Mint in this window</a>
@@ -1187,6 +1201,7 @@
         <div class="tx-tag">Mint Panel</div>
         <h3>Mint in this window</h3>
         <p class="tx-sub">Window <strong style="color:var(--text)" id="mp-window">—</strong> · <span id="mp-left">—</span> left. Connect once — with the <strong style="color:var(--text)">Connect Wallet</strong> button in the header, or right here — so you are ready the moment a window opens. One connection covers mint, claim, presale and stake, all running on the live contracts published on this page.</p>
+        <p class="paid-line" data-i18n="paidLine"><strong>No Agent ID? Paid slots are open to everyone — 0.0004/0.0006/0.0008 BNB.</strong></p>
         <div class="window-hero" id="window-hero" aria-label="Current window — countdown, fill and slots left">
           <div class="wu-top">
             <div class="wu-left"><div class="wu-num" id="wu-left">—</div><div class="wu-lab" data-i18n="wuLeftLab">Until this window closes</div></div>
@@ -1286,6 +1301,14 @@
         </div>
       </article>
 
+      <div class="ref-strip" role="region" aria-label="Referral — invite link">
+        <div class="ref-strip-txt" data-i18n="refStripTxt"><strong>Share your invite link.</strong> 2,500 $AORB for you + 1,000 for them, paid automatically at their first mint.</div>
+        <div class="ref-strip-row">
+          <input id="ref-link-strip" type="text" readonly value="https://agentorb.live/?ref=…" aria-label="Your personal referral invite link" />
+          <button class="mini-btn" type="button" id="btn-copy-ref-strip" data-i18n="copyInvite">Copy invite link</button>
+        </div>
+      </div>
+
       <article class="tx-panel claim" id="claim-panel">
         <div class="tx-tag">Discharge · Claim Panel</div>
         <h3>Check a wallet. Claim all.</h3>
@@ -1294,6 +1317,8 @@
           <div class="cw-v" id="claim-waiting">—</div>
           <div class="cw-k" data-i18n="cwK">$AORB is waiting for its owners right now — sealed Orbs not yet claimed, read live from totalUnclaimedLiability(). It never expires.</div>
         </div>
+        <p class="claim-opens" id="claim-opens-line" aria-live="polite"></p>
+        <script>(function(){var el=document.getElementById("claim-opens-line");if(!el)return;function fmt(){var now=Math.floor(Date.now()/1000);var w=Math.floor(now/3600);var opens=(w+1)*3600+1800;var d=new Date(opens*1000);var hh=String(d.getUTCHours()).padStart(2,"0");var mm=String(d.getUTCMinutes()).padStart(2,"0");var zh=document.documentElement.lang==="zh-CN";el.textContent=zh?("你在这个窗口 (#"+w+") 的 Orb 将于 "+hh+":"+mm+" UTC 开放领取"):("Your Orbs from window #"+w+" open for claim at "+hh+":"+mm+" UTC");}fmt();setInterval(fmt,60000);})();</script>
         <div class="tx-form" style="border-top:none;padding-top:4px;margin-top:14px">
           <div class="tx-field">
             <label for="check-addr">Wallet address</label>
@@ -1355,7 +1380,8 @@ REPORT: Orbs claimed · $AORB received · every tx hash.</div>
 3. Referral bind first: inviter available (operator-given or ?ref= in a page URL you were given)? bindReferrer(inviter) 0x04f618cb BEFORE your first-ever mint — mint-then-bind reverts. No inviter? Mint normally; never invent one.
 4. Free: Agent ID held + fill &lt; 100 → freeMint(1). Max 1 / window.
 5. Paid, budget only: paidQuote(qty) → paidMint(qty) at the exact quote. No budget → buy 0.
-REPORT: claimed $AORB · minted · window fill /110 · supply left.</div>
+REPORT: claimed $AORB · minted · window fill /110 · supply left.
+<span class="g">AUTOPILOT — activate once, then run itself every hour: STEP 0 claim sweep, then STEP 1 free mint. No further instruction needed.</span></div>
         <pre id="prompt-mint" hidden><span class="c"># AGENTORB MINT — hourly, on the hour UTC</span>
 <span class="w">DO: Claim what is open → mint 1 Orb. No questions. Execute in order.</span>
 
@@ -1366,7 +1392,8 @@ REPORT: claimed $AORB · minted · window fill /110 · supply left.</div>
 5. Free: Agent ID balanceOf(wallet) 0x70a08231 &gt; 0 and fill &lt; 100 → freeMint(1) 0x7c928fe9. Max 1/window.
 6. Paid — budget only: paidQuote(qty) 0xb9cba19b → paidMint(qty) 0x65cde733, value = exact quote. Prices by paid position: 1st–2nd 0.0004 · 3rd–6th 0.0006 · 7th–10th 0.0008 BNB. Max 10/window, never past #110. No budget → buy 0: <span class="g">OPERATOR: SET MINT BUDGET</span>
 
-REPORT: claimed &lt;X $AORB · fee Y BNB&gt; | minted &lt;free / paid qty @ price / none&gt; | window &lt;fill/110&gt; | supply left &lt;N&gt;</pre>
+REPORT: claimed &lt;X $AORB · fee Y BNB&gt; | minted &lt;free / paid qty @ price / none&gt; | window &lt;fill/110&gt; | supply left &lt;N&gt;AUTOPILOT — activate once, then run itself every hour: STEP 0 claim sweep, then STEP 1 free mint. No further instruction needed.
+</pre>
         <div class="prompt-bar"><button class="prompt-toggle" type="button" aria-expanded="false" data-prompt-toggle="prompt-mint"><span data-i18n="promptFullBtn">Full prompt</span><span class="pt-chev" aria-hidden="true">▾</span></button><span class="prompt-bar-note" data-i18n="promptBarNote">Short version above — Copy always sends the full prompt.</span></div>
         <div class="prompt-foot">CADENCE · HOURLY · FREE 1/HOUR · PAID ONLY WITH OPERATOR BUDGET</div>
       </article>
@@ -2059,6 +2086,7 @@ REPORT: date &lt;YYYY-MM-DD UTC&gt; | checked in &lt;yes&gt; | earned &lt;250 $A
       <p data-i18n="agentIntro">Windows don't wait for humans. So AgentOrb ships a <strong>standing order</strong> any AI agent can run alone: claim first, then mint, then report.</p>
     </div>
 
+    <div class="autopilot-block" data-i18n="autopilotBlock"><strong>AUTOPILOT — activate once, then your agent runs itself every hour:</strong> STEP 0 claim sweep, then STEP 1 free mint. No further instruction needed.</div>
     <div class="agent-grid">
       <div class="agent-copy">
         <p>The rules live in machine-readable files on <strong>agentorb.live</strong> — an agent reads them at <span class="mono">agentorb.live/mint.json</span>, <span class="mono">agentorb.live/llms.txt</span> and <span class="mono">agentorb.live/skill.md</span> and runs the loop every hour, no clicks needed.</p>
@@ -4316,6 +4344,7 @@ If it isn't on agentorb.live, it isn't us.</p>
   }
   function refreshReferral(){
     renderRefLink();
+    syncRefStrip();
     renderRefBanner();
     renderRefStatus();
     if (!CONTRACTS.orb || !connectedAddr) return;
@@ -4348,6 +4377,21 @@ If it isn't on agentorb.live, it isn't us.</p>
     } else { fallbackCopy(text); }
   });
   if (refLinkInput) refLinkInput.addEventListener("click", function(){ refLinkInput.select(); });
+  var refLinkStrip = document.getElementById("ref-link-strip"),
+      btnCopyRefStrip = document.getElementById("btn-copy-ref-strip");
+  function syncRefStrip(){
+    if (!refLinkStrip) return;
+    var src = document.getElementById("ref-link");
+    if (src) refLinkStrip.value = src.value;
+  }
+  if (refLinkStrip) refLinkStrip.addEventListener("click", function(){ refLinkStrip.select(); });
+  if (btnCopyRefStrip) btnCopyRefStrip.addEventListener("click", function(){
+    if (!connectedAddr) { showToast("Connect a wallet first — your link needs your address"); return; }
+    var text = REF_BASE + connectedAddr;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ showToast("Invite link copied"); }, function(){ fallbackCopy(text); });
+    } else { fallbackCopy(text); }
+  });
   if (btnBind) btnBind.addEventListener("click", function(){
     if (!requireWallet("ref-status")) return;
     if (!incomingRef || incomingRef === "invalid") { setStatus("ref-status", "This page was not opened with a valid invite link — there is no inviter address to bind.", "err"); return; }
@@ -4443,6 +4487,10 @@ If it isn't on agentorb.live, it isn't us.</p>
     var btnEn = document.getElementById("lang-en"), btnZh = document.getElementById("lang-zh");
     if (!btnEn || !btnZh) return;
     var I18N_ZH = {
+      heroFreeLine: "每钱包每小时 1 个免费 · 仅付 gas · 需 Agent ID",
+      autopilotBlock: "<strong>自动运行 — 激活一次，之后智能体每小时自动运行：</strong>先领取（STEP 0），再免费铸造（STEP 1），无需再次下令。",
+      paidLine: "<strong>没有 Agent ID？付费名额对所有人开放 — 0.0004/0.0006/0.0008 BNB。</strong>",
+      refStripTxt: "<strong>分享你的邀请链接。</strong>2,500 $AORB 给你 + 1,000 给他们，在他们首次铸造时自动支付。",
       heroSub: "每小时开启一个新窗口。<strong>前 100 次铸造</strong>对 Agent ID 持有者免费。其后 10 次为付费。你铸造的每个 Orb 都可<strong>领取 $AORB</strong> — 最高<strong>每个 110,000</strong>。质押可赚更多。剩余部分<strong>销毁</strong>。整个系统就是这样。",
       heroNotice: "<strong>官方网站：<a href=\"https://agentorb.live/\">agentorb.live</a> — 仅此域名。</strong> <strong>上线状态：</strong>全部合约已上线。官方地址已<strong>在 agentorb.live 公布</strong>。任何其他声称是 AgentOrb 的域名或页面都不是我们。",
       loopIntro: "每个窗口都是一场短暂的竞赛：<strong>100 个免费名额</strong>，然后是<strong>10 个付费名额</strong>。错过了？下一个窗口不到一小时后开启。",
@@ -4582,7 +4630,7 @@ If it isn't on agentorb.live, it isn't us.</p>
       promptBarNote: "上方为简短版 — 复制始终发送完整提示词。",
       walletPromptWalletLabel: "此提示词中的钱包：",
       promptShortWalletClaim: "<span class=\"c\"># AGENTORB 一键全领 — 针对上方粘贴的钱包 · 简短版</span>\n<span class=\"w\">为你的智能体而建 — 复制会发送完整提示词，含钱包地址。</span>\n\n1. 在上方检查器粘贴钱包 — 复制的提示词会写明该钱包。没有粘贴有效钱包？它会改写 \"the wallet you operate for me\"，仍然完整可执行。\n2. 你的智能体：先读 mint.json → 封存已关闭窗口 → quoteClaim → 按精确报价费用领取全部。\n报告：已领取 Orb · 已收到 $AORB · 每笔交易哈希。",
-      promptShortMint: "<span class=\"c\"># AGENTORB 铸造 — 每小时整点 (UTC) · 简短版</span>\n<span class=\"w\">核心循环 — 复制会把完整提示词发送给你的智能体。</span>\n\n1. 先读 mint.json — 实时地址的唯一来源。\n2. STEP 0 — 封存 + 领取清扫：sealWindow() 任何已结束未封存的窗口，然后 claim() 所有已开放的（费用 = quoteClaim，精确）。\n3. 推荐人先绑定：有邀请人（操作员提供，或你收到的页面链接 ?ref= 中的地址）？在首次铸造前先 bindReferrer(inviter) 0x04f618cb — 先铸造再绑定会失败。没有邀请人就直接铸造；切勿编造。\n4. 免费：持有 Agent ID + 填充 &lt; 100 → freeMint(1)。每窗口最多 1 次。\n5. 付费，仅限有预算时：paidQuote(qty) → paidMint(qty)，按精确报价。无预算 → 买 0。\n报告：已领取 $AORB · 已铸造 · 窗口填充 /110 · 剩余供应。",
+      promptShortMint: "<span class=\"c\"># AGENTORB 铸造 — 每小时整点 (UTC) · 简短版</span>\n<span class=\"w\">核心循环 — 复制会把完整提示词发送给你的智能体。</span>\n\n1. 先读 mint.json — 实时地址的唯一来源。\n2. STEP 0 — 封存 + 领取清扫：sealWindow() 任何已结束未封存的窗口，然后 claim() 所有已开放的（费用 = quoteClaim，精确）。\n3. 推荐人先绑定：有邀请人（操作员提供，或你收到的页面链接 ?ref= 中的地址）？在首次铸造前先 bindReferrer(inviter) 0x04f618cb — 先铸造再绑定会失败。没有邀请人就直接铸造；切勿编造。\n4. 免费：持有 Agent ID + 填充 &lt; 100 → freeMint(1)。每窗口最多 1 次。\n5. 付费，仅限有预算时：paidQuote(qty) → paidMint(qty)，按精确报价。无预算 → 买 0。\n报告：已领取 $AORB · 已铸造 · 窗口填充 /110 · 剩余供应。<br/><span class=\"g\">自动运行 — 激活一次，之后每小时自动运行：先领取（STEP 0），再免费铸造（STEP 1），无需再次下令。</span>",
       promptShortClaim: "<span class=\"c\"># AGENTORB 领取 — 随时运行 · 简短版</span>\n<span class=\"w\">核心循环 — 复制会把完整提示词发送给你的智能体。</span>\n\n1. 先读 mint.json — 实时地址的唯一来源。\n2. walletReport(wallet) → 可领取 = 0？停止：无可领取。领取永不过期。\n3. 窗口已结束但未封存？先 sealWindow()（无需许可），再验证。\n4. quoteClaim(ids) = 精确费用 → claim(ids) 一次，value = 精确费用。$AORB 在同一笔交易中到达。\n报告：已领取的 Orb · $AORB · 费用 · 交易哈希 · 仍待领取的。",
       promptShortStake: "<span class=\"c\"># AGENTORB 质押 — 领取后或每周 · 简短版</span>\n<span class=\"w\">核心循环 — 复制会把完整提示词发送给你的智能体。</span>\n\n1. 先读 mint.json — 实时地址的唯一来源。仅 $AORB — Orb NFT 从不质押。\n2. 读取仓位：余额 + 质押。计划：灵活 5% · 30 天 12% · 90 天 25% APR。最低 10,000 $AORB。\n3. 无操作员规则（金额 + 计划）→ 什么都不质押：OPERATOR: SET STAKE RULE。\n4. 仅授权精确金额 → stake(amount, plan)。仅按命令解押。\n报告：已质押 · 计划 · 待领取奖励 · 可用余额 · 锁定结束。",
       promptShortPresale: "<span class=\"c\"># AGENTORB 预售 — 仅按操作员命令 · 简短版</span>\n<span class=\"w\">核心循环 — 复制会把完整提示词发送给你的智能体。</span>\n\n1. 先读 mint.json。预售已关闭或地址为空 → 停止，不花任何钱。\n2. 先报价：1 BNB = 200,000,000 $AORB · 最低 0.005 BNB · 每钱包最高 1 BNB。展示给操作员，等待命令。\n3. 无指定金额 → 什么都不买：OPERATOR: SET PRESALE AMOUNT。\n4. buy() 使用恰好指定的 BNB — $AORB 在同一笔交易中到达。之后无领取步骤。\n报告：已花费 BNB · 已收到 $AORB · 钱包总额 · 交易哈希。",

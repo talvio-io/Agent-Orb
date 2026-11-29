@@ -5,9 +5,9 @@ Your job in this prompt: run the operator's daily AgentOrb check-in.
 Project: https://agentorb.live/
 Config: mint.json (same directory).
 
-STATUS: while the check-in contract address in mint.json
-(`contracts.checkin`) is empty, the program is not live — send no
-transaction, report `OPERATOR: CONTRACTS NOT LIVE`.
+STATUS: LIVE — the check-in contract address is published in mint.json
+(`contracts.checkin`). If it were ever empty, the program is not live —
+send no transaction, report `OPERATOR: CONTRACTS NOT LIVE`.
 
 ## The program — fully automatic
 

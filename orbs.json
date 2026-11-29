@@ -17,9 +17,9 @@
   },
   "supply": {
     "total": 100000,
-    "minted": 481
+    "minted": 482
   },
-  "currentWindow": 498868,
+  "currentWindow": 498869,
   "windows": [
     {
       "window": 498853,
@@ -53,18 +53,18 @@
       "startUtc": "2026-11-28T16:00:00Z",
       "closeUtc": "2026-11-28T17:00:00Z",
       "fill": 28,
-      "sealed": false,
-      "claimValueAorbPerOrb": null,
-      "claimOpensUtc": null
+      "sealed": true,
+      "claimValueAorbPerOrb": 10000,
+      "claimOpensUtc": "2026-11-28T17:30:00Z"
     },
     {
       "window": 498857,
       "startUtc": "2026-11-28T17:00:00Z",
       "closeUtc": "2026-11-28T18:00:00Z",
       "fill": 16,
-      "sealed": false,
-      "claimValueAorbPerOrb": null,
-      "claimOpensUtc": null
+      "sealed": true,
+      "claimValueAorbPerOrb": 10000,
+      "claimOpensUtc": "2026-11-28T18:30:00Z"
     },
     {
       "window": 498858,
@@ -160,7 +160,16 @@
       "window": 498868,
       "startUtc": "2026-11-29T04:00:00Z",
       "closeUtc": "2026-11-29T05:00:00Z",
-      "fill": 33,
+      "fill": 34,
+      "sealed": true,
+      "claimValueAorbPerOrb": 10000,
+      "claimOpensUtc": "2026-11-29T05:30:00Z"
+    },
+    {
+      "window": 498869,
+      "startUtc": "2026-11-29T05:00:00Z",
+      "closeUtc": "2026-11-29T06:00:00Z",
+      "fill": 0,
       "sealed": false,
       "claimValueAorbPerOrb": null,
       "claimOpensUtc": null

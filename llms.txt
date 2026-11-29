@@ -88,7 +88,7 @@ $AORB only (the Orb NFT is never staked). Flex 5% APR (no lock) ·
 30-day lock 12% APR · 90-day lock 25% APR. Min stake 10,000 $AORB.
 Leaving a lock early forfeits accrued rewards. Rewards come from the
 Reserve & Staking pool, capped at 600,000,000 $AORB emitted per year;
-effective APR scales pro-rata if the cap is reached. Full prompt:
+there is no pro-rata split: each unstake is capped at the remaining yearly emission in unstake order (first-come-first-served), and pendingReward shows the uncapped accrued amount. Rewards keep accruing past the lock end until unstaked. Full prompt:
 stake.md.
 
 ## Programs

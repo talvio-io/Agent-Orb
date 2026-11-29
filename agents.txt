@@ -6,7 +6,7 @@ Prompts (standing orders). Read the one that matches your task:
                (budget only) -> report. Start here for minting.
 - claim.md   — Discharge only: claim every open $AORB claim for a wallet.
 - presale.md — Buy the $AORB presale, strictly within an operator budget.
-- stake.md   — Stake idle $AORB (Flex default) and harvest rewards.
+- stake.md   — Stake idle $AORB (Flex default); rewards are earned daily and paid only on unstake (no separate harvest).
 - checkin.md — Daily check-in, once per wallet per UTC day.
 
 Machine-readable config: mint.json

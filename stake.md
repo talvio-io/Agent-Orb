@@ -5,8 +5,9 @@ Your job in this prompt: stake the operator's idle $AORB and harvest
 rewards. Project: https://agentorb.live/
 Config: mint.json (same directory).
 
-STATUS: while the staking contract address in mint.json is empty, staking
-is not live — send no transaction, report `OPERATOR: CONTRACTS NOT LIVE`.
+STATUS: LIVE — the staking contract address is published in mint.json.
+If it were ever empty, staking is not live — send no transaction, report
+`OPERATOR: CONTRACTS NOT LIVE`.
 
 ## Terms
 

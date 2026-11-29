@@ -1352,8 +1352,9 @@ REPORT: Orbs claimed · $AORB received · every tx hash.</div>
 
 1. Read mint.json first — the only source for live addresses.
 2. STEP 0 — seal + claim sweep: sealWindow() any ended, unsealed window, then claim() everything open (fee = quoteClaim, exact).
-3. Free: Agent ID held + fill &lt; 100 → freeMint(1). Max 1 / window.
-4. Paid, budget only: paidQuote(qty) → paidMint(qty) at the exact quote. No budget → buy 0.
+3. Referral bind first: inviter available (operator-given or ?ref= in a page URL you were given)? bindReferrer(inviter) 0x04f618cb BEFORE your first-ever mint — mint-then-bind reverts. No inviter? Mint normally; never invent one.
+4. Free: Agent ID held + fill &lt; 100 → freeMint(1). Max 1 / window.
+5. Paid, budget only: paidQuote(qty) → paidMint(qty) at the exact quote. No budget → buy 0.
 REPORT: claimed $AORB · minted · window fill /110 · supply left.</div>
         <pre id="prompt-mint" hidden><span class="c"># AGENTORB MINT — hourly, on the hour UTC</span>
 <span class="w">DO: Claim what is open → mint 1 Orb. No questions. Execute in order.</span>
@@ -1361,8 +1362,9 @@ REPORT: claimed $AORB · minted · window fill /110 · supply left.</div>
 1. Read https://agentorb.live/mint.json first — it is the single source of truth for the live contract addresses.
 2. Claim first: walletReport(wallet) 0x7dd2ad41 → claimable &gt; 0? Window ended but unsealed → seal it first: sealWindow(window) 0xcbc4302a on the Orb contract (permissionless; check windowSealed(window) 0xfd1d6a35). claim() reverts on an unsealed window. Then quoteClaim(ids) 0xda4e6bf9 → claim(ids) 0x6ba4c138, value = exact fee (0.00024 BNB/Orb · 0.000555 per 110,000 Orb). BNB &lt; fee + gas? STOP: <span class="g">OPERATOR: TOP UP CLAIM BUFFER</span>
 3. Check: mintOpen() 0x24bbd049 = true · currentWindow() 0xba0bafb4 · windowMinted(window) 0xddb13af2.
-4. Free: Agent ID balanceOf(wallet) 0x70a08231 &gt; 0 and fill &lt; 100 → freeMint(1) 0x7c928fe9. Max 1/window.
-5. Paid — budget only: paidQuote(qty) 0xb9cba19b → paidMint(qty) 0x65cde733, value = exact quote. Prices by paid position: 1st–2nd 0.0004 · 3rd–6th 0.0006 · 7th–10th 0.0008 BNB. Max 10/window, never past #110. No budget → buy 0: <span class="g">OPERATOR: SET MINT BUDGET</span>
+4. Referral bind first — before your first-ever mint: inviter available (operator-given, or ?ref= in a page URL you were given)? bindReferrer(inviter) 0x04f618cb on the Orb contract FIRST, then mint. Mint-then-bind reverts. No inviter? Mint normally; never invent one.
+5. Free: Agent ID balanceOf(wallet) 0x70a08231 &gt; 0 and fill &lt; 100 → freeMint(1) 0x7c928fe9. Max 1/window.
+6. Paid — budget only: paidQuote(qty) 0xb9cba19b → paidMint(qty) 0x65cde733, value = exact quote. Prices by paid position: 1st–2nd 0.0004 · 3rd–6th 0.0006 · 7th–10th 0.0008 BNB. Max 10/window, never past #110. No budget → buy 0: <span class="g">OPERATOR: SET MINT BUDGET</span>
 
 REPORT: claimed &lt;X $AORB · fee Y BNB&gt; | minted &lt;free / paid qty @ price / none&gt; | window &lt;fill/110&gt; | supply left &lt;N&gt;</pre>
         <div class="prompt-bar"><button class="prompt-toggle" type="button" aria-expanded="false" data-prompt-toggle="prompt-mint"><span data-i18n="promptFullBtn">Full prompt</span><span class="pt-chev" aria-hidden="true">▾</span></button><span class="prompt-bar-note" data-i18n="promptBarNote">Short version above — Copy always sends the full prompt.</span></div>
@@ -4580,7 +4582,7 @@ If it isn't on agentorb.live, it isn't us.</p>
       promptBarNote: "上方为简短版 — 复制始终发送完整提示词。",
       walletPromptWalletLabel: "此提示词中的钱包：",
       promptShortWalletClaim: "<span class=\"c\"># AGENTORB 一键全领 — 针对上方粘贴的钱包 · 简短版</span>\n<span class=\"w\">为你的智能体而建 — 复制会发送完整提示词，含钱包地址。</span>\n\n1. 在上方检查器粘贴钱包 — 复制的提示词会写明该钱包。没有粘贴有效钱包？它会改写 \"the wallet you operate for me\"，仍然完整可执行。\n2. 你的智能体：先读 mint.json → 封存已关闭窗口 → quoteClaim → 按精确报价费用领取全部。\n报告：已领取 Orb · 已收到 $AORB · 每笔交易哈希。",
-      promptShortMint: "<span class=\"c\"># AGENTORB 铸造 — 每小时整点 (UTC) · 简短版</span>\n<span class=\"w\">核心循环 — 复制会把完整提示词发送给你的智能体。</span>\n\n1. 先读 mint.json — 实时地址的唯一来源。\n2. STEP 0 — 封存 + 领取清扫：sealWindow() 任何已结束未封存的窗口，然后 claim() 所有已开放的（费用 = quoteClaim，精确）。\n3. 免费：持有 Agent ID + 填充 &lt; 100 → freeMint(1)。每窗口最多 1 次。\n4. 付费，仅限有预算时：paidQuote(qty) → paidMint(qty)，按精确报价。无预算 → 买 0。\n报告：已领取 $AORB · 已铸造 · 窗口填充 /110 · 剩余供应。",
+      promptShortMint: "<span class=\"c\"># AGENTORB 铸造 — 每小时整点 (UTC) · 简短版</span>\n<span class=\"w\">核心循环 — 复制会把完整提示词发送给你的智能体。</span>\n\n1. 先读 mint.json — 实时地址的唯一来源。\n2. STEP 0 — 封存 + 领取清扫：sealWindow() 任何已结束未封存的窗口，然后 claim() 所有已开放的（费用 = quoteClaim，精确）。\n3. 推荐人先绑定：有邀请人（操作员提供，或你收到的页面链接 ?ref= 中的地址）？在首次铸造前先 bindReferrer(inviter) 0x04f618cb — 先铸造再绑定会失败。没有邀请人就直接铸造；切勿编造。\n4. 免费：持有 Agent ID + 填充 &lt; 100 → freeMint(1)。每窗口最多 1 次。\n5. 付费，仅限有预算时：paidQuote(qty) → paidMint(qty)，按精确报价。无预算 → 买 0。\n报告：已领取 $AORB · 已铸造 · 窗口填充 /110 · 剩余供应。",
       promptShortClaim: "<span class=\"c\"># AGENTORB 领取 — 随时运行 · 简短版</span>\n<span class=\"w\">核心循环 — 复制会把完整提示词发送给你的智能体。</span>\n\n1. 先读 mint.json — 实时地址的唯一来源。\n2. walletReport(wallet) → 可领取 = 0？停止：无可领取。领取永不过期。\n3. 窗口已结束但未封存？先 sealWindow()（无需许可），再验证。\n4. quoteClaim(ids) = 精确费用 → claim(ids) 一次，value = 精确费用。$AORB 在同一笔交易中到达。\n报告：已领取的 Orb · $AORB · 费用 · 交易哈希 · 仍待领取的。",
       promptShortStake: "<span class=\"c\"># AGENTORB 质押 — 领取后或每周 · 简短版</span>\n<span class=\"w\">核心循环 — 复制会把完整提示词发送给你的智能体。</span>\n\n1. 先读 mint.json — 实时地址的唯一来源。仅 $AORB — Orb NFT 从不质押。\n2. 读取仓位：余额 + 质押。计划：灵活 5% · 30 天 12% · 90 天 25% APR。最低 10,000 $AORB。\n3. 无操作员规则（金额 + 计划）→ 什么都不质押：OPERATOR: SET STAKE RULE。\n4. 仅授权精确金额 → stake(amount, plan)。仅按命令解押。\n报告：已质押 · 计划 · 待领取奖励 · 可用余额 · 锁定结束。",
       promptShortPresale: "<span class=\"c\"># AGENTORB 预售 — 仅按操作员命令 · 简短版</span>\n<span class=\"w\">核心循环 — 复制会把完整提示词发送给你的智能体。</span>\n\n1. 先读 mint.json。预售已关闭或地址为空 → 停止，不花任何钱。\n2. 先报价：1 BNB = 200,000,000 $AORB · 最低 0.005 BNB · 每钱包最高 1 BNB。展示给操作员，等待命令。\n3. 无指定金额 → 什么都不买：OPERATOR: SET PRESALE AMOUNT。\n4. buy() 使用恰好指定的 BNB — $AORB 在同一笔交易中到达。之后无领取步骤。\n报告：已花费 BNB · 已收到 $AORB · 钱包总额 · 交易哈希。",

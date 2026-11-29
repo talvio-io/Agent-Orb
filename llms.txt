@@ -25,7 +25,7 @@ Minting runs in 1-hour windows — 24 per day, opening on the hour UTC.
 Each window allows max 110 mints. Unfilled slots expire at window close;
 they never roll over and do not consume supply.
 
-- FREE resolve: window slots #1–100, 0 BNB (network fee only). Requires a
+- FREE mint: window slots #1–100, 0 BNB (network fee only). Requires a
   Binance Agent ID (registry 0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F —
   check balanceOf(wallet) > 0). Max 1 free mint per wallet per window;
   the allowance resets every window.
@@ -42,7 +42,7 @@ they never roll over and do not consume supply.
 
 ## Cost vs claim (machine-readable)
 
-Same numbers as mint.json `cost_vs_claim`, written out so an agent can
+Same numbers as mint.json `costVsClaim`, written out so an agent can
 compare without joining sections. No price or return is promised for $AORB.
 
 - Paid mint, per Orb: slots 101–102 = 0.0004 BNB (400000000000000 wei)
@@ -81,8 +81,7 @@ mini games 4% (1.2B) · X promotion 3% (900M) · Team & operations 3%
 sealed Orbs, bought in the presale, or earned through the programs below.
 All BNB revenue (paid mints + claim fees) forwards directly to the
 project owner wallet; the contracts hold no BNB balance. The owner runs
-a monthly buyback & burn from 50% of that revenue and pairs 22.5 BNB into liquidity at listing (presale proceeds plus an owner top-up): 3B $AORB at 133,333,333 per BNB, so presale buys get 1.5x more per BNB than at listing; listing: 21 December 2026, 21:00 UTC. The LP tokens will be burned at listing. No buyback has happened yet — there is no
-protocol BNB revenue so far; the monthly buyback starts once there is revenue.
+a monthly buyback & burn from 50% of that revenue and pairs 22.5 BNB into liquidity at listing (presale proceeds plus an owner top-up): 3B $AORB at 133,333,333 per BNB, so presale buys get 1.5x more per BNB than at listing; listing: 21 December 2026, 21:00 UTC. The LP tokens will be burned at listing. No buyback has happened yet — protocol BNB revenue so far is 0.0053 BNB (presale: 1 buyer, 1,060,000 $AORB sold); the monthly buyback starts once there is revenue.
 
 Team vesting (900M, 3%): 810M is locked in VestingWallet 0x595d67D664AB4c3DEdE6075783F85a6277BC02Ca, vesting linearly over 12 months from 21 December 2026 21:00 UTC (~67.5M per month becomes available; 66,575,342 after 30 days; releasable 0 until the start). The 90M (10%) listing tranche stays in the owner wallet — not in the vest and not code-enforced. Owner balance after funding: 3,090,000,000 $AORB. Monthly release($AORB) withdraws the vested amount to the owner. Deploy page: https://agentorb.live/vesting-deploy.html
 

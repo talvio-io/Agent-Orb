@@ -412,28 +412,73 @@ def main():
         except Exception as e:
             print(f"tokenWindow(1) read failed, backfill start unknown: {e}")
     start = first_window if first_window is not None else (min(prev) if prev else max(0, cur - 1))
-    for w in range(start, cur + 1):
-        if w in prev and prev[w].get("sealed") and w < cur:
-            windows.append(prev[w])
-            continue
+    # NOTE (2026-11-29 fix): `total` / `cur` above were read BEFORE the
+    # slow event scans, so the fills read here already described a LATER
+    # chain state than they did (fills summing above minted; a window
+    # still sealed:false after its hour had ended). The loop below reads
+    # fills against the scan-time `cur`; afterwards total/cur are
+    # RE-READ and the ledger is repaired (rollover extension + sealing
+    # of ended windows), so orbs.json and status.json share ONE
+    # consistent read. `total_scan` keeps the scan-time total for the
+    # Transfer-log self-check below (those logs end at toBlock).
+    def _read_window(w):
         fill = rpc_call(nft, SEL["windowMinted"] + format(w, "064x"))
-        if w == cur:
-            snapshot["cur_fill"] = fill
-            try:
-                snapshot["cur_paid"] = rpc_call(nft, SEL["windowPaid"] + format(w, "064x"))
-            except Exception:
-                snapshot["cur_paid"] = 0
-        sealed = rpc_call(nft, SEL["windowSealed"] + format(w, "064x")) == 1
-        windows.append({
+        sealed_onchain = rpc_call(nft, SEL["windowSealed"] + format(w, "064x")) == 1
+        return {
             "window": w,
             "startUtc": iso(w * 3600),
             "closeUtc": iso((w + 1) * 3600),
             "fill": fill,
-            "sealed": sealed,
-            "claimValueAorbPerOrb": tier_value(fill) if sealed else None,
-            "claimOpensUtc": iso((w + 1) * 3600 + 1800) if sealed else None,
-        })
+            "sealed": sealed_onchain,
+            "claimValueAorbPerOrb": tier_value(fill) if sealed_onchain else None,
+            "claimOpensUtc": iso((w + 1) * 3600 + 1800) if sealed_onchain else None,
+        }
+    for w in range(start, cur + 1):
+        if w in prev and prev[w].get("sealed") and w < cur:
+            windows.append(prev[w])
+            continue
+        windows.append(_read_window(w))
+    # --- Consistency repair: one fresh read AFTER the fills. ---
+    try:
+        total_final = rpc_call(nft, SEL["totalMinted"])
+        cur_final = rpc_call(nft, SEL["currentWindow"])
+    except Exception as e:
+        print(f"final total/currentWindow re-read failed, keeping scan-time values: {e}")
+        total_final, cur_final = total, cur
+    if cur_final > cur:
+        print(f"window rolled over during run: {cur} -> {cur_final}; repairing ledger")
+        by_id = {w["window"]: w for w in windows}
+        for w in range(cur + 1, cur_final + 1):
+            if w not in by_id:
+                windows.append(_read_window(w))
+        windows.sort(key=lambda e: e["window"])
+    elif cur_final < cur:
+        print(f"WARNING: currentWindow moved backwards {cur} -> {cur_final}; keeping scan-time ledger")
+        cur_final = cur
+    # Any window whose hour has ended has a final fill, so it is sealed
+    # with its claim value even if sealWindow() has not been called
+    # on-chain yet; only the still-open window keeps its on-chain flag.
+    for entry in windows:
+        if entry["window"] < cur_final:
+            entry["sealed"] = True
+            entry["claimValueAorbPerOrb"] = tier_value(entry["fill"])
+            entry["claimOpensUtc"] = iso((entry["window"] + 1) * 3600 + 1800)
     windows = windows[-500:]
+    # Current-window fill/paid for status.json, from the FINAL window.
+    try:
+        snapshot["cur_fill"] = rpc_call(nft, SEL["windowMinted"] + format(cur_final, "064x"))
+        snapshot["cur_paid"] = rpc_call(nft, SEL["windowPaid"] + format(cur_final, "064x"))
+    except Exception as e:
+        print(f"final current-window fill read failed: {e}")
+        snapshot.setdefault("cur_fill", 0)
+        snapshot.setdefault("cur_paid", 0)
+    total_scan = total
+    fill_sum = sum(e["fill"] for e in windows)
+    if fill_sum != total_final:
+        print(f"WARNING: sum of listed window fills ({fill_sum}) != totalMinted ({total_final})")
+    else:
+        print(f"fill check OK: sum of window fills ({fill_sum}) == totalMinted ({total_final})")
+    total, cur = total_final, cur_final
 
     # --- Owner enumeration (shared by referral standings + agents board) ---
     # Event-based: replay every ERC721 Transfer log from LOG_START_BLOCK
@@ -451,9 +496,9 @@ def main():
                                        LOG_START_BLOCK, to_block)
             owner_tokens, owners, mint_count, minted_ids = \
                 owners_from_transfer_logs(transfer_logs)
-            if mint_count != total or minted_ids != set(range(1, total + 1)):
+            if mint_count != total_scan or minted_ids != set(range(1, total_scan + 1)):
                 print(f"WARNING: Transfer-log self-check failed: "
-                      f"mint logs={mint_count} totalMinted={total} "
+                      f"mint logs={mint_count} totalMinted={total_scan} "
                       f"distinct minted ids={len(minted_ids)}; "
                       f"owners below may be incomplete")
             else:

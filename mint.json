@@ -72,6 +72,9 @@
    "stake": "0x10087fb1",
    "unstake": "0x2e17de78",
    "walletReport": "0x7dd2ad41",
+  "windowSealed": "0xfd1d6a35",
+  "isClaimable": "0x89610a09",
+  "syncWindow": "0x0bf233fd",
    "bindReferrer": "0x04f618cb",
    "referrerOf": "0xd21cacdf",
    "referralCount": "0xdb74559b",
@@ -150,7 +153,7 @@
  "project": "AgentOrb",
  "revenue": {
   "bnbDestination": "project owner wallet (forwarded directly; contracts hold no BNB balance)",
-  "buybackAndBurn": "owner-run monthly, 50% of protocol BNB revenue, transactions published. No buyback has happened yet: protocol BNB revenue is 0 so far (presale raised 0 BNB); the monthly buyback runs on 50% of revenue once there is revenue."
+  "buybackAndBurn": "owner-run monthly, 50% of protocol BNB revenue, transactions published. No buyback has happened yet: protocol BNB revenue so far is 0.0053 BNB (presale: 1 buyer, 1,060,000 $AORB sold as of 2026-11-29T16:11:31Z); the monthly buyback runs on 50% of revenue once there is revenue."
  },
  "site": "https://agentorb.live/",
  "staking": {
@@ -185,7 +188,7 @@
   "funded": 810000000,
   "listingTranche": 90000000,
   "listingTrancheNote": "90M (10%) stays in the owner wallet as the listing tranche — NOT in the vest and NOT code-enforced.",
-  "monthlyVested": "~67,500,000 per month becomes available; exactly 66,575,342 after 30 days (linear, 810M x 30/365)",
+  "monthlyVested": "~67,500,000 per average month; exactly 66,575,342 after 30 days (linear, 810M x 30/365)",
   "ownerBalanceAfterFunding": 3090000000,
   "releasableAtDeploy": 0,
   "sourcify": "https://sourcify.dev/server/v2/contract/56/0x595d67D664AB4c3DEdE6075783F85a6277BC02Ca",
@@ -211,6 +214,10 @@
    "teamAndOperations": 900000000,
    "xPromotion": 900000000
   },
+  "referralFunded": 350000000,
+  "reserveAndStakingFunded": 2525000000,
+  "burnedReferralExcess": 725000000,
+  "allocations_note": "Referral shows the 1.8B tokenomics allocation; only 350M is actually funded (the maximum referral can ever pay). The other 1.45B of the referral allocation was split 2026-11-29: 725M burned, 725M added to Reserve & Staking (now 2.525B funded).",
   "name": "AgentOrb",
   "symbol": "AORB",
   "totalSupply": 30000000000

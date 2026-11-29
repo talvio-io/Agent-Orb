@@ -7,8 +7,24 @@ public BSC RPC for totalMinted / currentWindow / per-window fill + seal
 state and rewrites orbs.json with the window ledger, referral standings,
 an agents leaderboard (top holders + windows played, from tokenWindow), and
 a machine-readable status.json snapshot.
+
+Event-based derivations (no per-token ownerOf cap, no balance-derived
+claimed counter):
+- "claimed" is the sum of the Claim contract's own Claimed events
+  (OrbClaim.claim() emits Claimed(holder, tokenId, value, feeWei) per Orb
+  and then pays value via one ERC20 transfer). The old derivation
+  (12B pool - claim-pool $AORB balance) would miscount a future
+  burnExcess() as claims, because burnExcess() also moves $AORB out of
+  the Claim contract (token.transfer(DEAD, burned)). The balance-derived
+  figure is still read once per run and printed as a cross-check: while
+  burnExcess() has never run the two must agree exactly.
+- Current owners come from replaying the NFT contract's ERC721 Transfer
+  logs (topic0 0xddf252ad...) from the first mint onward, so owners of
+  tokens above any cap stay visible and secondary transfers are honoured.
+  The old code looped ownerOf(1..N) capped at 5,000 tokens.
 """
-import json, os, sys, time, urllib.request
+import json, os, shutil, subprocess, sys, time, urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -42,6 +58,37 @@ TOKEN_DECIMALS = 10 ** 18
 CLAIM_POOL_AORB = 12_000_000_000
 REFERRAL_STOCK_AORB = 350_000_000
 
+# --- eth_getLogs event scan -----------------------------------------------
+# topic0 of ERC721/ERC20 Transfer(address,address,uint256):
+#   keccak256("Transfer(address,address,uint256)")
+TRANSFER_TOPIC0 = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+# topic0 of OrbClaim.Claimed(address,uint256,uint256,uint256):
+#   keccak256("Claimed(address,uint256,uint256,uint256)") — verified against
+#   the Claim contract's Sourcify exact_match ABI (claim() emits one
+#   Claimed event per Orb with its $AORB payout as `value`, data field =
+#   abi-encoded (value, feeWei)).
+CLAIMED_TOPIC0 = "0x9cdcf2f7714cca3508c7f0110b04a90a80a3a8dd0e35de99689db74d28c5383e"
+ZERO_ADDR = "0x0000000000000000000000000000000000000000"
+# First Transfer in the NFT contract's history (mint of token #1) is at
+# block 136231327 (2026-11-28 12:34:21 UTC); no Transfer log exists before
+# it (verified: 0 logs in 136210000-136225000). The scan starts 1,327
+# blocks earlier, so no log can be missed even if deployment predates the
+# first mint by a few minutes.
+LOG_START_BLOCK = 136_230_000
+# https://rpc-bsc.48.club enforces "exceed maximum block range 5000"
+# (-32602); other public nodes are stricter still. Chunks are halved
+# automatically on a range-limit error, down to 100 blocks.
+# Default chunk is 1,000, not the 5,000 maximum: a single 5,000-block
+# topic-filtered request times out from slow egress (60s+, once even on
+# 48.club), while 1,000-block requests answer in ~1s — cast's
+# --query-size 1000 covered 5,000 blocks in ~4s total. Override with
+# ORBS_LOG_CHUNK if a runner proves a bigger chunk is faster there.
+LOG_CHUNK_BLOCKS = int(os.environ.get("ORBS_LOG_CHUNK", "1000"))
+LOG_WORKERS = int(os.environ.get("ORBS_LOG_WORKERS", "8"))
+# Log RPCs: 48.club first — it is the one proven to serve topic-filtered
+# 5,000-block ranges from this network — then the generic list.
+LOG_RPCS = ["https://rpc-bsc.48.club"] + RPCS
+
 def rpc_raw(method, params):
     payload = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method,
                           "params": params}).encode()
@@ -71,6 +118,139 @@ def rpc_call(to, data):
         raise RuntimeError("eth_call: empty result")
     return int(res, 16)
 
+class LogRpcError(RuntimeError):
+    def __init__(self, msg, range_limited=False):
+        super().__init__(msg)
+        self.range_limited = range_limited
+
+def _logs_request(url, filt, use_curl):
+    """One eth_getLogs POST. curl first: python urllib fails on large
+    getLogs responses from some networks (IncompleteRead); curl is
+    present on ubuntu-latest runners. urllib is the fallback."""
+    payload = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "eth_getLogs",
+                          "params": [filt]}).encode()
+    if use_curl and shutil.which("curl"):
+        p = subprocess.run(["curl", "-s", "--max-time", "60", "-X", "POST",
+                            "-H", "Content-Type: application/json",
+                            "--data-binary", "@-", url],
+                           input=payload, capture_output=True, timeout=75)
+        out = json.loads(p.stdout.decode())
+    else:
+        req = urllib.request.Request(url, data=payload,
+                                     headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            out = json.loads(r.read())
+    if "error" in out and out["error"] is not None:
+        err = out["error"]
+        msg = str(err.get("message", err))
+        limited = (err.get("code") == -32602 or "block range" in msg.lower()
+                   or "limit" in msg.lower() or "too many" in msg.lower())
+        raise LogRpcError(f"{url}: {msg}", range_limited=limited)
+    if "result" not in out or out["result"] is None:
+        raise LogRpcError(f"{url}: no result: {str(out)[:200]}")
+    return out["result"]
+
+def _fetch_chunk(address, topics, frm, to):
+    """Fetch one [frm, to] chunk, rotating RPCs with backoff. On a
+    range-limit error the chunk is halved (recursively) instead of
+    failing the whole scan."""
+    filt = {"address": address, "fromBlock": hex(frm), "toBlock": hex(to),
+            "topics": topics}
+    last = None
+    for attempt in range(3):
+        for url in LOG_RPCS:
+            for use_curl in (True, False):
+                try:
+                    return _logs_request(url, filt, use_curl)
+                except LogRpcError as e:
+                    last = e
+                    if e.range_limited and (to - frm) > 100:
+                        mid = (frm + to) // 2
+                        return (_fetch_chunk(address, topics, frm, mid)
+                                + _fetch_chunk(address, topics, mid + 1, to))
+                    break  # try next RPC for non-range errors
+                except Exception as e:
+                    last = e
+                    break  # try next RPC
+        time.sleep(2 ** attempt)
+    raise RuntimeError(f"eth_getLogs {frm}-{to} failed: {last}")
+
+def fetch_logs(address, topics, from_block, to_block):
+    """All logs for one (address, topics) filter over [from_block,
+    to_block], fetched in LOG_CHUNK_BLOCKS chunks in parallel and
+    returned sorted by (blockNumber, logIndex)."""
+    chunks = []
+    frm = from_block
+    while frm <= to_block:
+        to = min(to_block, frm + LOG_CHUNK_BLOCKS - 1)
+        chunks.append((frm, to))
+        frm = to + 1
+    logs = []
+    with ThreadPoolExecutor(max_workers=LOG_WORKERS) as ex:
+        futs = {ex.submit(_fetch_chunk, address, topics, a, b): (a, b)
+                for a, b in chunks}
+        for fut in as_completed(futs):
+            logs.extend(fut.result())
+    logs.sort(key=lambda l: (int(l["blockNumber"], 16), int(l["logIndex"], 16)))
+    return logs
+
+def latest_block():
+    return int(rpc_raw("eth_blockNumber", []), 16)
+
+def owners_from_transfer_logs(logs):
+    """Replay ERC721 Transfer logs into {wallet: [tokenIds]} + mint count.
+    from == 0x0 is a mint; anything else moves the token. Returns
+    (owner_tokens, owners, mint_count, minted_token_ids)."""
+    token_owner = {}
+    mint_count = 0
+    for log in logs:
+        topics = log.get("topics") or []
+        if len(topics) < 4:
+            continue
+        frm = "0x" + topics[1][-40:]
+        to = "0x" + topics[2][-40:]
+        tid = int(topics[3], 16)
+        if int(frm, 16) == 0:
+            mint_count += 1
+        token_owner[tid] = to
+    owner_tokens = {}
+    for tid, wallet in token_owner.items():
+        owner_tokens.setdefault(wallet, []).append(tid)
+    for tids in owner_tokens.values():
+        tids.sort()
+    owners = {w: len(t) for w, t in owner_tokens.items()}
+    return owner_tokens, owners, mint_count, set(token_owner)
+
+def enumerate_owners_ownerof(nft, total):
+    """Fallback if the log scan fails outright: ownerOf(1..total), no cap.
+    Slow (one eth_call per token) but complete; only used when logs are
+    unavailable, never as the primary path."""
+    owners = {}
+    owner_tokens = {}
+    for tid in range(1, total + 1):
+        try:
+            o = rpc_call_addr(nft, SEL["ownerOf"] + format(tid, "064x"))
+        except Exception:
+            continue
+        owners[o] = owners.get(o, 0) + 1
+        owner_tokens.setdefault(o, []).append(tid)
+    return owner_tokens, owners
+
+def claimed_from_events(logs):
+    """Sum of Claimed.value over Claim-contract logs. Each Claimed event's
+    data is abi-encoded (value, feeWei); value is the $AORB paid for that
+    Orb, in wei. Returns (claimed_aorb, event_count)."""
+    total_wei = 0
+    n = 0
+    for log in logs:
+        data = log.get("data") or "0x"
+        raw = bytes.fromhex(data[2:])
+        if len(raw) < 64:
+            continue
+        total_wei += int.from_bytes(raw[0:32], "big")
+        n += 1
+    return total_wei // TOKEN_DECIMALS, n
+
 def tier_value(fill):
     if fill <= 103: return 10_000
     if fill <= 107: return 30_000
@@ -83,9 +263,6 @@ def iso(ts):
 def windows_played_by_wallet(nft, owner_tokens):
     """Per wallet, the set of distinct windows its held Orbs were minted
     in, read from the NFT's on-chain tokenWindow(tokenId) mapping.
-    (Public BSC RPCs reject eth_getLogs, so mint-log scanning is not an
-    option; tokenWindow is the contract's own record. There is no
-    marketplace for this NFT, so holders are the minters in practice.)
     Raises on RPC failure so the caller can omit the field instead."""
     played = {}
     for wallet, tids in owner_tokens.items():
@@ -106,12 +283,16 @@ def main():
     cur = rpc_call(nft, SEL["currentWindow"])
     # Single snapshot for the status.json derivations below: claim-pool
     # balance, NFT balance, unclaimed liability and presale raised are each
-    # read ONCE per run, right here. claimed / referralPaid /
-    # unclaimedLiability are derived from THIS snapshot only, so orbs.json
-    # and status.json can never disagree by 1-2 from sequential re-reads.
-    # Derivation: claimed = 12,000,000,000 (claim pool) - claim contract's
-    # $AORB balance; referralPaid = 350,000,000 (referral stock funded once
-    # into the NFT contract) - NFT contract's $AORB balance.
+    # read ONCE per run, right here. referralPaid / unclaimedLiability are
+    # derived from THIS snapshot only, so orbs.json and status.json can
+    # never disagree by 1-2 from sequential re-reads.
+    # Derivation: referralPaid = 350,000,000 (referral stock funded once
+    # into the NFT contract) - NFT contract's $AORB balance. (The NFT
+    # contract has no burn; only referral payouts move that stock.)
+    # "claimed" is NOT derived from the claim-pool balance any more — see
+    # the event scan below. The balance is still read once, as a
+    # cross-check: claimed_events must equal 12B - claim_bal while
+    # burnExcess() has never run.
     snapshot = {}
     try:
         _token = (mint.get("contracts") or {}).get("token", "")
@@ -125,6 +306,36 @@ def main():
     except Exception as e:
         print(f"status snapshot read failed: {e}")
         snapshot = {}
+    # --- Event scans: claimed (Claimed events) + current owners (Transfer
+    # logs). One toBlock for both so they describe the same chain state. ---
+    claim_addr = (mint.get("contracts") or {}).get("claim", "")
+    snapshot["claimed_events"] = None
+    to_block = None
+    try:
+        to_block = latest_block()
+    except Exception as e:
+        print(f"latest block read failed, event scans skipped: {e}")
+    if to_block is not None and claim_addr:
+        try:
+            claimed_logs = fetch_logs(claim_addr, [CLAIMED_TOPIC0],
+                                      LOG_START_BLOCK, to_block)
+            claimed_ev, n_claimed = claimed_from_events(claimed_logs)
+            snapshot["claimed_events"] = claimed_ev
+            snapshot["claimed_event_count"] = n_claimed
+            if "claim_bal" in snapshot:
+                claimed_bal = CLAIM_POOL_AORB - snapshot["claim_bal"]
+                if claimed_ev != claimed_bal:
+                    print(f"WARNING: claimed via Claimed events ({claimed_ev}) != "
+                          f"12B - claim-pool balance ({claimed_bal}); difference "
+                          f"{claimed_bal - claimed_ev} is consistent with a "
+                          f"burnExcess() having moved pool tokens to DEAD — "
+                          f"using the event figure.")
+                else:
+                    print(f"claimed cross-check OK: events={claimed_ev} "
+                          f"== 12B - pool balance ({n_claimed} Claimed events)")
+        except Exception as e:
+            print(f"Claimed-event scan failed, falling back to balance-derived "
+                  f"claimed (a burnExcess would miscount that figure): {e}")
     prev = {}
     if os.path.exists(ORBS_JSON):
         try:
@@ -167,20 +378,35 @@ def main():
     windows = windows[-500:]
 
     # --- Owner enumeration (shared by referral standings + agents board) ---
+    # Event-based: replay every ERC721 Transfer log from LOG_START_BLOCK
+    # (before the first mint) to the same toBlock as the Claimed scan.
+    # No token cap, and secondary transfers move the token to its new
+    # owner. Self-check: mint logs (from == 0x0) must number exactly
+    # totalMinted and cover tokenIds 1..totalMinted; a mismatch is
+    # printed loudly — it would mean a chunk was missed, not that the
+    # chain disagrees. Fallback on total scan failure: ownerOf(1..total).
     owners = {}
     owner_tokens = {}
-    # KNOWN LIMITATION: owner enumeration is capped at the first 5,000
-    # tokens (public RPCs cannot scan mint logs, and per-token ownerOf calls
-    # do not scale). Once totalMinted passes 5,000, owners of tokens >5000
-    # vanish from the referral standings and agents board until this is
-    # replaced with an indexer/log-based enumeration.
-    for tid in range(1, min(total, 5000) + 1):
+    if to_block is not None:
         try:
-            o = rpc_call_addr(nft, SEL["ownerOf"] + format(tid, "064x"))
-        except Exception:
-            continue
-        owners[o] = owners.get(o, 0) + 1
-        owner_tokens.setdefault(o, []).append(tid)
+            transfer_logs = fetch_logs(nft, [TRANSFER_TOPIC0],
+                                       LOG_START_BLOCK, to_block)
+            owner_tokens, owners, mint_count, minted_ids = \
+                owners_from_transfer_logs(transfer_logs)
+            if mint_count != total or minted_ids != set(range(1, total + 1)):
+                print(f"WARNING: Transfer-log self-check failed: "
+                      f"mint logs={mint_count} totalMinted={total} "
+                      f"distinct minted ids={len(minted_ids)}; "
+                      f"owners below may be incomplete")
+            else:
+                print(f"owners from Transfer logs: {len(owners)} wallets, "
+                      f"{mint_count} mints, {len(transfer_logs)} logs")
+        except Exception as e:
+            print(f"Transfer-log scan failed, falling back to ownerOf "
+                  f"enumeration: {e}")
+            owner_tokens, owners = enumerate_owners_ownerof(nft, total)
+    else:
+        owner_tokens, owners = enumerate_owners_ownerof(nft, total)
 
     # --- Referral standings (contest + leaderboard data) ---
     # Read referralCount(owner) per unique owner. Weekly delta uses a
@@ -272,10 +498,18 @@ def main():
         cur_paid = snapshot.get("cur_paid", 0)
         raised_wei = snapshot["raised_wei"]
         raised_bnb = raised_wei / TOKEN_DECIMALS
+        # "claimed" is the sum of Claimed-event payouts (see the event scan
+        # above). It is burnExcess-proof: burnExcess() moves pool $AORB to
+        # DEAD without emitting Claimed. Only if the event scan failed do
+        # we fall back to the balance-derived figure, which then carries
+        # that miscount risk (already warned about above).
+        claimed = snapshot.get("claimed_events")
+        if claimed is None:
+            claimed = CLAIM_POOL_AORB - claim_bal
         status = {
             "updatedAt": iso(int(time.time())),
             "minted": total,
-            "claimed": CLAIM_POOL_AORB - claim_bal,
+            "claimed": claimed,
             "referralPaid": REFERRAL_STOCK_AORB - nft_bal,
             "unclaimedLiability": liability,
             "currentWindow": cur,

@@ -30,11 +30,11 @@
     }
   },
   "signature": {
-    "status": "pending-owner-signature",
+    "status": "signed",
     "method": "personal_sign (EIP-191)",
     "signer": "0xa34ca67143ee852525843243d684d7b3936191a5",
     "message": "AgentOrb official manifest\nDomain: agentorb.live\nChain: BNB Chain (56)\nOwner: 0xa34ca67143ee852525843243d684d7b3936191a5\nNFT (Scan Orb): 0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09\nToken ($AORB): 0x44fEa5F7E302a9bf973E7DB3bD859CCDE9d1D229\nClaim: 0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA\nPresale: 0x55Db520c61A81257df61F443b533B4d5fb618465\nStaking: 0xcbfa65FD3cF8260Fe6DB1718617e62C1aEd8cf1E\nCheckIn: 0x40a00C7E20D72543148B9e2E2FC4BE5eE98B20b2\nPrizes: 0x4AD15Cac575Ad5EF9aF02B55e0c2a80278BD560B\nAgent ID registry: 0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
-    "signature": null,
-    "howToVerify": "Recover the signer of `message` from `signature` with any EIP-191 personal_sign recovery tool; it must equal `signer`/`owner`. Until status is 'signed', treat this manifest as unsigned."
+    "signature": "0x8d1647f079330991b1b72660df446b3270c8f0f8957dfd0aebac250929a1b2661538ab4ce40db3d3c1f267f9469c3519c8688c60667ad02292511855a98b3dff1c",
+    "howToVerify": "Recover the signer of `message` from `signature` with any EIP-191 personal_sign recovery tool; it must equal `signer`/`owner`."
   }
 }

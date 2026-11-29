@@ -116,7 +116,7 @@ $("btnVerify").onclick = async () => {
     const v = new ethers.Contract(vestAddr, ART.VestingWallet.abi, provider);
     const t = new ethers.Contract(TOKEN, ART.AORB_MIN.abi, provider);
     const o = await v.owner(), s = await v.start(), d = await v.duration(), e = await v.end();
-    const bal = await t.balanceOf(vestAddr), rel = await v.releasable(TOKEN);
+    const bal = await t.balanceOf(vestAddr), rel = await v["releasable(address)"](TOKEN);
     log("verifyLog", "owner() = " + o + (o.toLowerCase() === BENEFICIARY.toLowerCase() ? "  (matches beneficiary)" : "  MISMATCH"), o.toLowerCase() === BENEFICIARY.toLowerCase() ? "ok" : "err");
     log("verifyLog", "start() = " + s + "  (21 Dec 2026 21:00 UTC)");
     log("verifyLog", "duration() = " + d + "  (12 months)");
@@ -136,7 +136,7 @@ $("btnRelease").onclick = async () => {
   try {
     await requireBsc();
     const v = new ethers.Contract(vestAddr, ART.VestingWallet.abi, signer);
-    const rel = await v.releasable(TOKEN);
+    const rel = await v["releasable(address)"](TOKEN);
     log("releaseLog", "Releasable now: " + ethers.formatUnits(rel, 18) + " $AORB");
     if (rel === 0n) { log("releaseLog", "Nothing vested yet — nothing to release."); return; }
     await (await v["release(address)"](TOKEN)).wait();

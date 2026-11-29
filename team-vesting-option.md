@@ -1,22 +1,33 @@
-# AgentOrb — team vesting option: OpenZeppelin TimelockController (proposal only)
+# AgentOrb — team vesting: OpenZeppelin VestingWallet (EXECUTED 29 Nov 2026)
 
-**Nothing here is deployed. Deploying needs the owner's decision and the
-owner's wallet (plus BNB for gas). This doc is a proposal, not an action.**
+**EXECUTED 29 Nov 2026 — the VestingWallet option was deployed and funded (see 'Executed: VestingWallet' below). The TimelockController proposal further down was NOT used.**
 
-## Current state (checked 29 Nov 2026)
+## Current state (executed 29 Nov 2026)
 
-- Team & operations: **900,000,000 $AORB (3%)**. Schedule as published on
-  the site: **90M (10%) at listing**, then **67.5M per month × 12 months**
-  (810M), linear, no long cliff.
-- There is **no timelock or vesting contract** enforcing this. The owner
-  wallet (`0xa34CA67143ee852525843243D684d7B3936191a5`) holds the team
-  allocation — verified: the owner holds 5,350,000,000 $AORB in total
-  (LP 3B + Team 0.9B + referral excess 1.45B).
-- The site already says this honestly: "TEAM VESTING · 900M · PLANNED —
-  NO TIMELOCK". That wording stays true until a contract like the one
-  below is actually deployed and funded.
+- Team & operations: **900,000,000 $AORB (3%)**. **810M is locked in VestingWallet `0x595d67D664AB4c3DEdE6075783F85a6277BC02Ca`** (OpenZeppelin VestingWallet v5), vesting linearly over 12 months from **21 Dec 2026 21:00 UTC** (start `1797886800`, duration `31536000`, end `1829422800`). About 67.5M per month becomes available — exactly 66,575,342 after 30 days. `releasable($AORB)` = 0 until the start. Owner (beneficiary) is `0xa34CA67143ee852525843243D684d7B3936191a5`.
+- The other **90M (10%)** stays in the owner wallet as the listing tranche — NOT in the vest, NOT code-enforced.
+- Owner balance after funding the vest: **3,090,000,000 $AORB** (LP 3B + team 90M).
+- The site now says: "TEAM VESTING · 900M · LOCKED IN VESTINGWALLET".
 
-## The option: TimelockController holds the 900M
+## Executed: VestingWallet (29 Nov 2026)
+
+Deployed and funded by the owner from `agentorb.live/vesting-deploy.html` (OpenZeppelin VestingWallet v5.4.0; creation bytecode + ABI embedded on that page).
+
+| Read | Verified value |
+|---|---|
+| Contract | `0x595d67D664AB4c3DEdE6075783F85a6277BC02Ca` (code size 3812) |
+| `owner()` (beneficiary — VestingWallet has no `beneficiary()`) | `0xa34CA67143ee852525843243D684d7B3936191a5` |
+| `start()` | `1797886800` = 21 Dec 2026 21:00 UTC |
+| `duration()` | `31536000` = 12 months |
+| `end()` | `1829422800` |
+| `$AORB` balance in vest | `810,000,000` |
+| `releasable($AORB)` | `0` (before start) |
+| `vestedAmount($AORB, start+30d)` | `66,575,342` (810M × 30/365, linear) |
+| Owner `$AORB` balance after funding | `3,090,000,000` |
+
+Monthly `release($AORB)` withdraws whatever has vested to the owner wallet. Only the owner (beneficiary) can call it. Vesting is linear and continuous, not a monthly lump sum.
+
+## The option NOT used: TimelockController (proposal, superseded)
 
 Deploy an **OpenZeppelin TimelockController** (Contracts v5.x,
 `contracts/governance/TimelockController.sol`) and move the 900M team
@@ -94,7 +105,13 @@ Each release is two owner-signed transactions:
   canceller can cancel a malicious schedule — but only while they still
   control the key).
 - **Anything about the other owner holdings.** This covers the 900M team
-  allocation only — not the LP 3B or the 1.45B referral reserve.
+  allocation only — not the LP 3B. (The 1.45B referral excess no longer exists — it was split on 29 Nov 2026: 725M burned, 725M to the staking reserve.)
+
+## Stronger alternative — EXECUTED (this is the one that was deployed)
+
+**EXECUTED 29 Nov 2026 — the VestingWallet described here was deployed and funded; see 'Executed: VestingWallet' above.**
+
+Original text (kept for reference):
 
 ## Stronger alternative (if the schedule itself must be enforced)
 

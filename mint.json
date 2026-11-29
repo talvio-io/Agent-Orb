@@ -196,9 +196,9 @@
   "referral": {
     "inviterRewardAORB": 2500,
     "inviteeRewardAORB": 1000,
-    "pool": "Referral 6% = 1,800,000,000 $AORB (allocation in the 30B split). Only 350,000,000 is funded in the NFT contract — the maximum referral can ever pay (100,000 first mints x 3,500). The other 1,450,000,000 is held by the owner as an unallocated referral reserve, not stocked in the contract.",
+    "pool": "Referral 6% = 1,800,000,000 $AORB (allocation in the 30B split). Only 350,000,000 is funded in the NFT contract — the maximum referral can ever pay (100,000 first mints x 3,500). The other 1,450,000,000 was split on 2026-11-29: 725,000,000 burned to the dead address and 725,000,000 added to the staking reserve. No referral reserve remains with the owner.",
     "mechanism": "AUTOMATIC on-chain payout. Invitee calls bindReferrer(inviter) ONCE before their first mint (link: https://agentorb.live/?ref=<inviter wallet>). First bind wins, cannot change; self-referral and post-mint binding revert. At the invitee's first mint (free or paid) the NFT contract itself pays 2,500 $AORB to the inviter and 1,000 $AORB to the invitee in the same transaction, exactly once per invitee (referralPaid flag). If the referral stock is empty the mint still succeeds and the referral stays unpaid for manual settlement.",
-    "funding": "ONE TIME at deploy: 350,000,000 $AORB transferred to the NFT contract = the full lifetime liability (100,000 possible invitees x 3,500). No top-ups ever needed. The remaining 1,450,000,000 of the 1.8B referral allocation is held by the owner as an unallocated referral reserve; it is not stocked in the contract and can never be paid via referral.",
+    "funding": "ONE TIME at deploy: 350,000,000 $AORB transferred to the NFT contract = the full lifetime liability (100,000 possible invitees x 3,500). No top-ups ever needed. The remaining 1,450,000,000 of the 1.8B referral allocation was split on 2026-11-29: 725,000,000 burned to the dead address (tx 0x571d5d2107c990a811dae0d924a6564df9585bb39e6690a2d405f9f794b8dbfd) and 725,000,000 added to the staking reserve. It is not stocked in the contract and can never be paid via referral; no referral reserve remains with the owner.",
     "bindSelector": "0x04f618cb",
     "setAorbTokenSelector": "0x65d11058",
     "referralPaidSelector": "0xb851d7ea"

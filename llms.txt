@@ -77,7 +77,7 @@ Fixed supply 30,000,000,000. Allocations: Claim pool 40% (12B) · Presale
 10% (3B) · Liquidity 10% (3B) · Community & airdrop 8% (2.4B) · Referral
 6% (1.8B) · Leaderboard 5% (1.5B) · Daily check-in 5% (1.5B) · Quiz &
 mini games 4% (1.2B) · X promotion 3% (900M) · Team & operations 3%
-(900M) · Reserve & staking 6% (1.8B). Referral: the 1.8B is the tokenomics allocation, but only 350,000,000 $AORB is funded in the Orb contract — the maximum referral can ever pay (100,000 first mints x 3,500); the other 1,450,000,000 is held by the owner as an unallocated referral reserve, not stocked in the contract. $AORB is earned by discharging
+(900M) · Reserve & staking 6% (1.8B). Referral: the 1.8B is the tokenomics allocation, but only 350,000,000 $AORB is funded in the Orb contract — the maximum referral can ever pay (100,000 first mints x 3,500); the other 1,450,000,000 was split on 29 November 2026 — 725,000,000 burned to the dead address and 725,000,000 added to the staking reserve — so no referral reserve remains with the owner. $AORB is earned by discharging
 sealed Orbs, bought in the presale, or earned through the programs below.
 All BNB revenue (paid mints + claim fees) forwards directly to the
 project owner wallet; the contracts hold no BNB balance. The owner runs

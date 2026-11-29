@@ -140,8 +140,10 @@ After every run, report to your operator:
 - windowSealed(uint256) — 0xfd1d6a35 (view on the NFT contract)
 - claim(uint256[]) — 0x6ba4c138 (pay the exact quoteClaim fee in wei)
 - quoteClaim(uint256[]) — 0xda4e6bf9 (view: total $AORB + total fee for a set of Orbs)
+- NOTE: quoteClaim() sums the $AORB value and fee for the Orbs you pass WITHOUT checking whether each Orb is sealed/claimable — always check isClaimable(uint256) for each Orb first (the site's Claim All flow already does).
 - walletReport(address) — 0x7dd2ad41 (view: pending vs claimable totals)
 - isClaimable(uint256) — 0x89610a09
+- syncWindow(uint256) — 0x0bf233fd (on the claim contract; permissionless catch-up sync for a window)
 - Contracts are wired into mint.json at deploy; while the addresses there
   are empty, transact nothing.
 

@@ -122,7 +122,15 @@
     "minBuyBNB": "0.005",
     "rateAorbPerBnb": 200000000,
     "unsoldTokens": "burned",
-    "delivery": "INSTANT: buy() transfers the $AORB to the buyer's wallet inside the same transaction that sends the BNB. There is no claim step and no waiting period."
+    "delivery": "INSTANT: buy() transfers the $AORB to the buyer's wallet inside the same transaction that sends the BNB. There is no claim step and no waiting period.",
+    "listing": {
+      "aorbPerBnb": 133333333,
+      "totalBnb": 22.5,
+      "presaleAdvantageX": 1.5,
+      "bnbSources": "presale proceeds (0-15 BNB) plus an owner top-up to reach 22.5 BNB total (7.5 BNB if the presale sells out)",
+      "lpTokens": "burned at listing (owner commitment, locks liquidity forever)",
+      "date": "to be announced"
+    }
   },
   "programs": {
     "atListing": [

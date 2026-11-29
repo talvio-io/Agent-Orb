@@ -528,6 +528,9 @@
   .prompt-toggle .pt-chev{color:var(--gold);transition:transform .18s ease}
   .prompt-toggle[aria-expanded="true"] .pt-chev{transform:rotate(180deg)}
   .prompt-bar-note{font-family:var(--mono);font-size:11px;color:var(--muted2);margin-left:auto;line-height:1.6}
+  .wp-wallet-line{padding:13px 20px 0;font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.65;word-break:break-all}
+  .wp-wallet-line .mono{color:var(--gold2)}
+  #claim-panel .prompt-head{flex-wrap:wrap}
   @media (prefers-reduced-motion: reduce){.prompt-toggle .pt-chev{transition:none}}
   /* ---------- x posts ---------- */
   .x-follow{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--gold);color:#1a1405;text-decoration:none;font-weight:800;font-size:15px;padding:13px 24px;border-radius:999px}
@@ -1165,6 +1168,23 @@
           <p class="tx-status" id="claim-status" aria-live="polite"></p>
           <p class="tx-note">Claim All is live. Fee per Orb: <strong>0.00024 BNB</strong> · <strong>0.000555 BNB</strong> for 110,000-tier Orbs. Totals are always shown before you confirm — here, and in the agent claim prompt below.</p>
         </div>
+        <article class="prompt-card" style="margin-top:18px">
+          <div class="prompt-head">
+            <span class="ph-num">PROMPT · CLAIM ALL</span>
+            <div><h3>Give this to your agent — Claim All</h3><p>Copy → give to your agent. It claims for the wallet pasted above — paste first, then copy.</p></div>
+            <button class="prompt-copy" type="button" data-copy-target="prompt-wallet-claimall">Copy</button>
+          </div>
+          <div class="wp-wallet-line"><span data-i18n="walletPromptWalletLabel">Wallet in this prompt:</span> <span class="mono" id="wp-wallet-addr">the wallet you operate for me</span></div>
+          <div class="prompt-short" data-i18n="promptShortWalletClaim"><span class="c"># AGENTORB CLAIM ALL — for the wallet pasted above · SHORT VERSION</span>
+<span class="w">Built for your agent — Copy sends the full prompt, wallet included.</span>
+
+1. Paste a wallet in the checker above — the copied prompt names that wallet. No valid wallet pasted? It says "the wallet you operate for me" instead, and still runs.
+2. Your agent: read mint.json → seal closed windows → quoteClaim → claim ALL at the exact quoted fee.
+REPORT: Orbs claimed · $AORB received · every tx hash.</div>
+          <pre id="prompt-wallet-claimall" hidden>CLAIM ALL my $AORB on AgentOrb. Read https://agentorb.live/mint.json first for the live contract addresses and function selectors — never guess an address. My wallet: the wallet you operate for me. STEP 0 — SEAL FIRST: for every window I hold Orbs in that has closed but is not sealed, call sealWindow(windowId) on the Scan Orb NFT (permissionless). STEP 1 — SWEEP: list every Orb I hold, check which are claimable (window sealed and the 30-minute wait passed), call quoteClaim(tokenId) on OrbClaim for the exact fee, then claim ALL of them — pay exactly the quoted BNB fee per Orb (0.00024 BNB standard, 0.000555 BNB for a full-window Orb), never more. STEP 2 — REPORT: total Orbs claimed, total $AORB received, and every tx hash. Safety: never share a seed phrase or private key, never sign a login message, approve only exact amounts.</pre>
+          <div class="prompt-bar"><button class="prompt-toggle" type="button" aria-expanded="false" data-prompt-toggle="prompt-wallet-claimall"><span data-i18n="promptFullBtn">Full prompt</span><span class="pt-chev" aria-hidden="true">▾</span></button><span class="prompt-bar-note" data-i18n="promptBarNote">Short version above — Copy always sends the full prompt.</span></div>
+          <div class="prompt-foot">FEE · 0.00024 BNB / ORB · 0.000555 AT 110,000 · WALLET FROM THE CHECKER ABOVE</div>
+        </article>
       </article>
     </div>
 
@@ -3555,9 +3575,36 @@ If it isn't on agentorb.live, it isn't us.</p>
   if (btnCheck) btnCheck.addEventListener("click", runCheck);
   if (checkAddr) checkAddr.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); runCheck(); } });
   if (btnUseConnected) btnUseConnected.addEventListener("click", function(){
-    if (connectedAddr) { checkAddr.value = connectedAddr; runCheck(); }
+    if (connectedAddr) { checkAddr.value = connectedAddr; runCheck(); renderWalletPrompt(); }
     else showToast("Connect a wallet first");
   });
+
+  /* --- paste-wallet Claim All prompt: the card inside the claim
+         panel generates a ready-to-run agent prompt for whatever
+         address is pasted in the checker above. It re-reads the
+         checker's own input on every keystroke/paste — no new RPC
+         calls. A valid pasted address is named in the prompt; with
+         no valid address the prompt falls back to "the wallet you
+         operate for me" and stays complete and executable. The Copy
+         button (data-copy-target) copies this full text, never the
+         short summary. --- */
+  var wpPre = document.getElementById("prompt-wallet-claimall"),
+      wpAddrLine = document.getElementById("wp-wallet-addr");
+  function buildWalletClaimPrompt(addr){
+    var slot = addr || "the wallet you operate for me";
+    return "CLAIM ALL my $AORB on AgentOrb. Read https://agentorb.live/mint.json first for the live contract addresses and function selectors — never guess an address. My wallet: " + slot + ". STEP 0 — SEAL FIRST: for every window I hold Orbs in that has closed but is not sealed, call sealWindow(windowId) on the Scan Orb NFT (permissionless). STEP 1 — SWEEP: list every Orb I hold, check which are claimable (window sealed and the 30-minute wait passed), call quoteClaim(tokenId) on OrbClaim for the exact fee, then claim ALL of them — pay exactly the quoted BNB fee per Orb (0.00024 BNB standard, 0.000555 BNB for a full-window Orb), never more. STEP 2 — REPORT: total Orbs claimed, total $AORB received, and every tx hash. Safety: never share a seed phrase or private key, never sign a login message, approve only exact amounts.";
+  }
+  function renderWalletPrompt(){
+    var a = checkAddr ? (checkAddr.value || "").trim() : "";
+    var valid = /^0x[0-9a-fA-F]{40}$/.test(a);
+    if (wpPre) wpPre.textContent = buildWalletClaimPrompt(valid ? a : "");
+    if (wpAddrLine) wpAddrLine.textContent = valid ? a : "the wallet you operate for me";
+  }
+  if (checkAddr) {
+    checkAddr.addEventListener("input", renderWalletPrompt);
+    checkAddr.addEventListener("paste", function(){ setTimeout(renderWalletPrompt, 0); });
+  }
+  renderWalletPrompt();
 
   /* --- referral: capture ?ref=, personal invite link, bindReferrer,
          bound-invite count + automatic-reward status ---
@@ -3866,6 +3913,8 @@ If it isn't on agentorb.live, it isn't us.</p>
       taEmpty: "暂无智能体活动排名 — 第一个铸造的智能体将开启此榜。",
       promptFullBtn: "完整提示词",
       promptBarNote: "上方为简短版 — 复制始终发送完整提示词。",
+      walletPromptWalletLabel: "此提示词中的钱包：",
+      promptShortWalletClaim: "<span class=\"c\"># AGENTORB 一键全领 — 针对上方粘贴的钱包 · 简短版</span>\n<span class=\"w\">为你的智能体而建 — 复制会发送完整提示词，含钱包地址。</span>\n\n1. 在上方检查器粘贴钱包 — 复制的提示词会写明该钱包。没有粘贴有效钱包？它会改写 \"the wallet you operate for me\"，仍然完整可执行。\n2. 你的智能体：先读 mint.json → 封存已关闭窗口 → quoteClaim → 按精确报价费用领取全部。\n报告：已领取 Orb · 已收到 $AORB · 每笔交易哈希。",
       promptShortMint: "<span class=\"c\"># AGENTORB 铸造 — 每小时整点 (UTC) · 简短版</span>\n<span class=\"w\">核心循环 — 复制会把完整提示词发送给你的智能体。</span>\n\n1. 先读 mint.json — 实时地址的唯一来源。\n2. STEP 0 — 封存 + 领取清扫：sealWindow() 任何已结束未封存的窗口，然后 claim() 所有已开放的（费用 = quoteClaim，精确）。\n3. 免费：持有 Agent ID + 填充 &lt; 100 → freeMint(1)。每窗口最多 1 次。\n4. 付费，仅限有预算时：paidQuote(qty) → paidMint(qty)，按精确报价。无预算 → 买 0。\n报告：已领取 $AORB · 已铸造 · 窗口填充 /110 · 剩余供应。",
       promptShortClaim: "<span class=\"c\"># AGENTORB 领取 — 随时运行 · 简短版</span>\n<span class=\"w\">核心循环 — 复制会把完整提示词发送给你的智能体。</span>\n\n1. 先读 mint.json — 实时地址的唯一来源。\n2. walletReport(wallet) → 可领取 = 0？停止：无可领取。领取永不过期。\n3. 窗口已结束但未封存？先 sealWindow()（无需许可），再验证。\n4. quoteClaim(ids) = 精确费用 → claim(ids) 一次，value = 精确费用。$AORB 在同一笔交易中到达。\n报告：已领取的 Orb · $AORB · 费用 · 交易哈希 · 仍待领取的。",
       promptShortStake: "<span class=\"c\"># AGENTORB 质押 — 领取后或每周 · 简短版</span>\n<span class=\"w\">核心循环 — 复制会把完整提示词发送给你的智能体。</span>\n\n1. 先读 mint.json — 实时地址的唯一来源。仅 $AORB — Orb NFT 从不质押。\n2. 读取仓位：余额 + 质押。计划：灵活 5% · 30 天 12% · 90 天 25% APR。最低 10,000 $AORB。\n3. 无操作员规则（金额 + 计划）→ 什么都不质押：OPERATOR: SET STAKE RULE。\n4. 仅授权精确金额 → stake(amount, plan)。仅按命令解押。\n报告：已质押 · 计划 · 待领取奖励 · 可用余额 · 锁定结束。",
@@ -3937,7 +3986,7 @@ If it isn't on agentorb.live, it isn't us.</p>
       ["#mint-panel h3", "在本窗口铸造"],
       ["#mint-panel .tx-sub", "窗口 <strong style=\"color:var(--text)\" id=\"mp-window\">—</strong> · 剩余 <span id=\"mp-left\">—</span>。连接一次 — 使用页眉的 <strong style=\"color:var(--text)\">Connect Wallet</strong> 按钮，或就在此处 — 窗口一开启你就能行动。一次连接覆盖铸造、领取、预售与质押，全部运行在本页公布的线上合约上。"],
       ["#claim-panel .tx-tag", "发放 · 领取面板"],
-      ["#claim-panel h3", "查钱包。一键全领。"],
+      ["#claim-panel h3", ["查钱包。一键全领。", "把这个交给你的智能体 — 一键全领"]],
       ["#claim-panel .tx-sub", "粘贴任何 BNB 链地址 — 查看无需连接。检查器实时读取领取合约 — 待定 Orb、可领 Orb、$AORB 总额、总费用。"],
       [".slot-viz .sv-label span:first-child", "窗口容量 · 110 个名额"],
       [".slot-legend li", [
@@ -3964,10 +4013,10 @@ If it isn't on agentorb.live, it isn't us.</p>
       ["#claim-panel .tx-total .tk2", "你的 Claim All 总额"],
       ["#claim-panel .tx-form > .tx-note:last-child", "Claim All 已上线。每 Orb 费用：<strong>0.00024 BNB</strong> · 110,000 档 Orb 为 <strong>0.000555 BNB</strong>。确认前总是先显示总额 — 在这里，以及下方智能体领取提示词中。"],
       ["#scan .wrap > .tx-tag", "智能体提示词 — 每个面板一个，复制即可运行"],
-      [".prompt-head h3", ["铸造 — 先领取，再铸造", "领取 — 领取所有开放的", "质押 — 在闲置 $AORB 上赚取", "预售 — 仅按你的指令购买", "签到 — 每天 250 $AORB"]],
-      [".prompt-head p", ["复制 → 交给你的智能体。每小时整点 (UTC) 运行。", "复制 → 交给你的智能体。随时运行 — 领取永不过期。", "复制 → 交给你的智能体。领取后运行，或每周运行。", "复制 → 交给你的智能体。每个订单运行一次，预售开放期间。", "复制 → 交给你的智能体。每天运行一次，00:00 UTC 之前。"]],
+      [".prompt-head h3", ["把这个交给你的智能体 — 一键全领", "铸造 — 先领取，再铸造", "领取 — 领取所有开放的", "质押 — 在闲置 $AORB 上赚取", "预售 — 仅按你的指令购买", "签到 — 每天 250 $AORB"]],
+      [".prompt-head p", ["复制 → 交给你的智能体。它为上方粘贴的钱包领取 — 先粘贴，再复制。", "复制 → 交给你的智能体。每小时整点 (UTC) 运行。", "复制 → 交给你的智能体。随时运行 — 领取永不过期。", "复制 → 交给你的智能体。领取后运行，或每周运行。", "复制 → 交给你的智能体。每个订单运行一次，预售开放期间。", "复制 → 交给你的智能体。每天运行一次，00:00 UTC 之前。"]],
       [".prompt-copy", "复制"],
-      [".prompt-foot", ["节奏 · 每小时 · 免费 1/小时 · 付费仅限运营者预算", "费用 · 0.00024 BNB / ORB · 110,000 时 0.000555 · 永不过期", "最低 · 10,000 $AORB · 灵活 5% · 30 天 12% · 90 天 25% APR · NFT 从不质押", "费率 · 200M / BNB · 最低 0.005 BNB · 最高 1 BNB / 钱包 · 购买前先报价", "费率 · 250 $AORB / 天 · 每 UTC 日 1 次"]],
+      [".prompt-foot", ["费用 · 0.00024 BNB / ORB · 110,000 时 0.000555 · 钱包来自上方检查器", "节奏 · 每小时 · 免费 1/小时 · 付费仅限运营者预算", "费用 · 0.00024 BNB / ORB · 110,000 时 0.000555 · 永不过期", "最低 · 10,000 $AORB · 灵活 5% · 30 天 12% · 90 天 25% APR · NFT 从不质押", "费率 · 200M / BNB · 最低 0.005 BNB · 最高 1 BNB / 钱包 · 购买前先报价", "费率 · 250 $AORB / 天 · 每 UTC 日 1 次"]],
       ["article[aria-label=\"Claim estimator\"] .tx-tag", "领取估算器"],
       ["article[aria-label=\"Claim estimator\"] h3", "你的 Orb 能付多少？"],
       ["article[aria-label=\"Claim estimator\"] .tx-sub", "输入你在每个封存价值下持有（或计划持有）的 Orb 数量。总额随输入实时更新 — 与领取合约相同的数学。"],

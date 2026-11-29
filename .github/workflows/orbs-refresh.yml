@@ -29,7 +29,8 @@ jobs:
             git config user.email "orbs-bot@users.noreply.github.com"
             git add orbs.json status.json
             git commit -m "orbs.json + status.json: hourly window refresh"
-            git push
+              git pull --rebase origin main
+              git push || (git pull --rebase origin main && git push)
           else
             echo "orbs.json unchanged"
           fi

@@ -4,7 +4,9 @@
 Reads the NFT address from mint.json (same repo). If no address is wired
 (pre-launch), leaves orbs.json untouched and exits 0. Otherwise queries a
 public BSC RPC for totalMinted / currentWindow / per-window fill + seal
-state and rewrites orbs.json with the window ledger.
+state and rewrites orbs.json with the window ledger, referral standings,
+an agents leaderboard (top holders + windows played, from tokenWindow), and
+a machine-readable status.json snapshot.
 """
 import json, os, sys, time, urllib.request
 from datetime import datetime, timezone
@@ -18,49 +20,56 @@ else:
     SITE = SCRIPT_DIR
 MINT_JSON = os.path.join(SITE, "mint.json")
 ORBS_JSON = os.path.join(SITE, "orbs.json")
-RPCS = ["https://bsc-dataseed.binance.org", "https://bsc-dataseed1.defibit.io", "https://bsc.publicnode.com"]
+STATUS_JSON = os.path.join(SITE, "status.json")
+RPCS = ["https://bsc-dataseed.binance.org", "https://bsc-dataseed1.defibit.io",
+        "https://bsc-dataseed1.bnbchain.org", "https://bsc-dataseed2.binance.org"]
 
 SEL = {
     "totalMinted": "a2309ff8",
     "currentWindow": "ba0bafb4",
     "windowMinted": "ddb13af2",
+    "windowPaid": "2caa0787",
     "windowSealed": "fd1d6a35",
     "ownerOf": "6352211e",
+    "tokenWindow": "599b7624",
     "referralCount": "db74559b",
+    "balanceOf": "70a08231",
+    "totalUnclaimedLiability": "cb27cd3d",
+    "totalRaised": "c5c4744c",
 }
+
+TOKEN_DECIMALS = 10 ** 18
+CLAIM_POOL_AORB = 12_000_000_000
+REFERRAL_STOCK_AORB = 350_000_000
+
+def rpc_raw(method, params):
+    payload = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method,
+                          "params": params}).encode()
+    last = None
+    for url in RPCS:
+        try:
+            req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                out = json.loads(r.read())
+            if "result" in out and out["result"] is not None:
+                return out["result"]
+            last = out
+        except Exception as e:
+            last = e
+    raise RuntimeError(f"{method} failed: {last}")
 
 def rpc_call_addr(to, data):
     """eth_call returning an address (last 20 bytes of the result)."""
-    payload = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "eth_call",
-                          "params": [{"to": to, "data": "0x" + data}, "latest"]}).encode()
-    last = None
-    for url in RPCS:
-        try:
-            req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=20) as r:
-                out = json.loads(r.read())
-            if "result" in out and out["result"] not in (None, "0x"):
-                return "0x" + out["result"][-40:]
-            last = out
-        except Exception as e:
-            last = e
-    raise RuntimeError(f"eth_call addr failed: {last}")
+    res = rpc_raw("eth_call", [{"to": to, "data": "0x" + data}, "latest"])
+    if res in (None, "0x"):
+        raise RuntimeError("eth_call addr: empty result")
+    return "0x" + res[-40:]
 
 def rpc_call(to, data):
-    payload = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "eth_call",
-                          "params": [{"to": to, "data": "0x" + data}, "latest"]}).encode()
-    last = None
-    for url in RPCS:
-        try:
-            req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=20) as r:
-                out = json.loads(r.read())
-            if "result" in out and out["result"] not in (None, "0x"):
-                return int(out["result"], 16)
-            last = out
-        except Exception as e:
-            last = e
-    raise RuntimeError(f"eth_call failed: {last}")
+    res = rpc_raw("eth_call", [{"to": to, "data": "0x" + data}, "latest"])
+    if res in (None, "0x"):
+        raise RuntimeError("eth_call: empty result")
+    return int(res, 16)
 
 def tier_value(fill):
     if fill <= 103: return 10_000
@@ -71,9 +80,25 @@ def tier_value(fill):
 def iso(ts):
     return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
+def windows_played_by_wallet(nft, owner_tokens):
+    """Per wallet, the set of distinct windows its held Orbs were minted
+    in, read from the NFT's on-chain tokenWindow(tokenId) mapping.
+    (Public BSC RPCs reject eth_getLogs, so mint-log scanning is not an
+    option; tokenWindow is the contract's own record. There is no
+    marketplace for this NFT, so holders are the minters in practice.)
+    Raises on RPC failure so the caller can omit the field instead."""
+    played = {}
+    for wallet, tids in owner_tokens.items():
+        ws = set()
+        for tid in tids:
+            ws.add(rpc_call(nft, SEL["tokenWindow"] + format(tid, "064x")))
+        played[wallet] = ws
+    return played
+
 def main():
     mint = json.load(open(MINT_JSON))
-    nft = (mint.get("contracts") or {}).get("nft", "")
+    contracts = mint.get("contracts") or {}
+    nft = contracts.get("nft", "")
     if not nft:
         print("pre-launch: no NFT address in mint.json — orbs.json left as stub")
         return 0
@@ -104,22 +129,25 @@ def main():
         })
     windows = windows[-500:]
 
+    # --- Owner enumeration (shared by referral standings + agents board) ---
+    owners = {}
+    owner_tokens = {}
+    for tid in range(1, min(total, 5000) + 1):
+        try:
+            o = rpc_call_addr(nft, SEL["ownerOf"] + format(tid, "064x"))
+        except Exception:
+            continue
+        owners[o] = owners.get(o, 0) + 1
+        owner_tokens.setdefault(o, []).append(tid)
+
     # --- Referral standings (contest + leaderboard data) ---
-    # Enumerate owners via ownerOf(1..totalMinted), count Orbs per owner,
-    # read referralCount(owner) per unique owner. Weekly delta uses a
+    # Read referralCount(owner) per unique owner. Weekly delta uses a
     # baseline persisted in orbs.json itself, reset each ISO week.
     referrals = {"week": None, "standings": []}
     try:
         prev_doc = {}
         if os.path.exists(ORBS_JSON):
             prev_doc = json.load(open(ORBS_JSON))
-        owners = {}
-        for tid in range(1, min(total, 5000) + 1):
-            try:
-                o = rpc_call_addr(nft, SEL["ownerOf"] + format(tid, "064x"))
-            except Exception:
-                continue
-            owners[o] = owners.get(o, 0) + 1
         counts = {}
         for o in owners:
             try:
@@ -146,6 +174,25 @@ def main():
     except Exception as e:
         print(f"referral standings skipped: {e}")
 
+    # --- Agents board: top holders + windows played (tokenWindow) ---
+    agents = {"standings": []}
+    try:
+        played = {}
+        try:
+            played = windows_played_by_wallet(nft, owner_tokens)
+        except Exception as e:
+            print(f"tokenWindow read failed, windowsPlayed omitted: {e}")
+        rows = []
+        for o, n in owners.items():
+            row = {"wallet": o, "orbs": n}
+            if played:
+                row["windowsPlayed"] = len(played.get(o, set()))
+            rows.append(row)
+        rows.sort(key=lambda r: (-r["orbs"], -r.get("windowsPlayed", 0), r["wallet"]))
+        agents = {"standings": rows[:25]}
+    except Exception as e:
+        print(f"agents board skipped: {e}")
+
     data = {
         "project": "AgentOrb",
         "token": "AORB",
@@ -158,11 +205,54 @@ def main():
         "currentWindow": cur,
         "windows": windows,
         "referrals": referrals,
+        "agents": agents,
         "updatedAt": iso(int(time.time())),
     }
     with open(ORBS_JSON, "w") as f:
         json.dump(data, f, indent=2)
     print(f"orbs.json refreshed: minted={total} window={cur} windows listed={len(windows)}")
+
+    # --- status.json: compact machine-readable snapshot, all live reads ---
+    try:
+        token = contracts.get("token", "")
+        claim = contracts.get("claim", "")
+        presale = contracts.get("presale", "")
+        if not (token and claim and presale):
+            raise RuntimeError("token/claim/presale missing from mint.json contracts")
+        claim_bal = rpc_call(token, SEL["balanceOf"] + "0" * 24 + claim[2:]) // TOKEN_DECIMALS
+        nft_bal = rpc_call(token, SEL["balanceOf"] + "0" * 24 + nft[2:]) // TOKEN_DECIMALS
+        liability = rpc_call(claim, SEL["totalUnclaimedLiability"]) // TOKEN_DECIMALS
+        cur_fill = rpc_call(nft, SEL["windowMinted"] + format(cur, "064x"))
+        cur_paid = rpc_call(nft, SEL["windowPaid"] + format(cur, "064x"))
+        raised_wei = rpc_call(presale, SEL["totalRaised"])
+        raised_bnb = raised_wei / TOKEN_DECIMALS
+        status = {
+            "updatedAt": iso(int(time.time())),
+            "minted": total,
+            "claimed": CLAIM_POOL_AORB - claim_bal,
+            "referralPaid": REFERRAL_STOCK_AORB - nft_bal,
+            "unclaimedLiability": liability,
+            "currentWindow": cur,
+            "currentWindowMinted": cur_fill,
+            "currentWindowPaid": cur_paid,
+            "presaleRaisedBNB": int(raised_bnb) if raised_bnb == int(raised_bnb) else raised_bnb,
+            "totalSupply": 100000,
+            "contracts": {
+                "token": token,
+                "nft": nft,
+                "claim": claim,
+                "presale": presale,
+                "staking": contracts.get("staking", ""),
+                "checkin": contracts.get("checkin", ""),
+                "prizes": contracts.get("prizes", ""),
+            },
+        }
+        with open(STATUS_JSON, "w") as f:
+            json.dump(status, f, indent=2)
+        print(f"status.json written: claimed={status['claimed']} referralPaid={status['referralPaid']} "
+              f"liability={liability} presaleRaisedBNB={status['presaleRaisedBNB']}")
+    except Exception as e:
+        print(f"status.json skipped: {e}")
     return 0
 
 if __name__ == "__main__":

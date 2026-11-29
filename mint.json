@@ -130,15 +130,18 @@
     ],
     "liveFromDayOne": [
       "daily check-in (250 AORB/day)",
-      "referral (2,500 inviter + 1,000 invitee; invitee must mint)",
-      "X promotion (25,000 per winner, 20 per campaign)",
-      "weekly leaderboard (16,000,000 AORB/week)"
+      "referral (2,500 inviter + 1,000 invitee; invitee must mint)"
+    ],
+    "notStartedYet": [
+      "X promotion (25,000 per winner, 20 per campaign) — no campaign has run yet",
+      "weekly leaderboard (16,000,000 AORB/week) — no round has started yet",
+      "quiz (10 winners x 50,000/week) and mini games (4,000,000/week) — no round has run yet"
     ]
   },
   "project": "AgentOrb",
   "revenue": {
     "bnbDestination": "project owner wallet (forwarded directly; contracts hold no BNB balance)",
-    "buybackAndBurn": "owner-run monthly, 50% of protocol BNB revenue, transactions published"
+    "buybackAndBurn": "owner-run monthly, 50% of protocol BNB revenue, transactions published. No buyback has happened yet: protocol BNB revenue is 0 so far (presale raised 0 BNB); the monthly buyback runs on 50% of revenue once there is revenue."
   },
   "site": "https://agentorb.live/",
   "staking": {
@@ -184,9 +187,9 @@
   "referral": {
     "inviterRewardAORB": 2500,
     "inviteeRewardAORB": 1000,
-    "pool": "Referral 6% = 1,800,000,000 $AORB",
+    "pool": "Referral 6% = 1,800,000,000 $AORB (allocation in the 30B split). Only 350,000,000 is funded in the NFT contract — the maximum referral can ever pay (100,000 first mints x 3,500). The other 1,450,000,000 is held by the owner as an unallocated referral reserve, not stocked in the contract.",
     "mechanism": "AUTOMATIC on-chain payout. Invitee calls bindReferrer(inviter) ONCE before their first mint (link: https://agentorb.live/?ref=<inviter wallet>). First bind wins, cannot change; self-referral and post-mint binding revert. At the invitee's first mint (free or paid) the NFT contract itself pays 2,500 $AORB to the inviter and 1,000 $AORB to the invitee in the same transaction, exactly once per invitee (referralPaid flag). If the referral stock is empty the mint still succeeds and the referral stays unpaid for manual settlement.",
-    "funding": "ONE TIME at deploy: 350,000,000 $AORB transferred to the NFT contract = the full lifetime liability (100,000 possible invitees x 3,500). No top-ups ever needed.",
+    "funding": "ONE TIME at deploy: 350,000,000 $AORB transferred to the NFT contract = the full lifetime liability (100,000 possible invitees x 3,500). No top-ups ever needed. The remaining 1,450,000,000 of the 1.8B referral allocation is held by the owner as an unallocated referral reserve; it is not stocked in the contract and can never be paid via referral.",
     "bindSelector": "0x04f618cb",
     "setAorbTokenSelector": "0x65d11058",
     "referralPaidSelector": "0xb851d7ea"

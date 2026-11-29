@@ -735,6 +735,34 @@
   .claim-waiting{margin-top:16px;background:var(--green-dim);border:1px solid rgba(43,217,143,.55);border-radius:14px;padding:16px 18px}
   .claim-waiting .cw-v{font-family:var(--mono);font-size:clamp(24px,3.6vw,34px);font-weight:700;color:var(--green);line-height:1.1;font-variant-numeric:tabular-nums}
   .claim-waiting .cw-k{font-size:13.5px;color:#ddd3bd;margin-top:7px;line-height:1.6}
+  /* ---------- scarcity: big free-slots figure · hot / sold-out states · hot-window share ---------- */
+  .hp-nums{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:900px){.hp-nums{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.hp-nums{grid-template-columns:1fr}}
+  .hp-num.scarcity .hp-v{color:var(--green)}
+  .hp-num.scarcity.is-hot .hp-v{color:var(--ember)}
+  .hp-num.scarcity.is-out .hp-v{color:var(--gold2)}
+  .hot-line{display:none;margin-top:10px;border-radius:10px;padding:10px 13px;font-size:13.5px;font-weight:700;line-height:1.55}
+  .hot-line.show{display:block}
+  .hot-line.hot{background:rgba(255,106,61,.14);border:1px solid var(--ember);color:#ffd9cc}
+  .hot-line.out{background:rgba(240,185,11,.12);border:1px solid var(--gold);color:var(--text)}
+  .hot-line a{color:var(--gold2);font-weight:800}
+  .mp-scarcity{display:flex;align-items:baseline;gap:12px;margin-top:16px;flex-wrap:wrap}
+  .mp-free-big{font-family:var(--mono);font-size:clamp(44px,7vw,64px);font-weight:700;line-height:1;color:var(--green);font-variant-numeric:tabular-nums}
+  .mp-free-lab{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--muted2);text-transform:uppercase}
+  .mp-scarcity.is-hot .mp-free-big{color:var(--ember)}
+  .mp-scarcity.is-out .mp-free-big{color:var(--gold2)}
+  .hot-line.mint{margin-top:12px;font-size:14px}
+  .window-hero.is-hot{border-color:var(--ember);box-shadow:0 0 0 1px rgba(255,106,61,.4),0 0 24px rgba(255,106,61,.18)}
+  .window-hero.is-out{border-color:var(--gold)}
+  .tx-panel.is-hot{border-color:rgba(255,106,61,.8);box-shadow:0 0 0 1px rgba(255,106,61,.35)}
+  .tx-panel.is-out{border-color:var(--gold)}
+  .action-bar.is-hot{background:rgba(46,14,6,.96);border-top-color:var(--ember)}
+  .action-bar.is-hot .ab-live{color:#e8c9bc}
+  .action-bar.is-hot .ab-live b{color:#ffb59d}
+  .action-bar.is-out{border-top-color:var(--gold)}
+  .live-feed li .lf-share{margin-left:auto;flex-shrink:0;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;color:#1a1405;background:var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;white-space:nowrap}
+  .live-feed li .lf-share:hover{background:var(--gold2)}
   @media (prefers-reduced-motion: reduce){.ticker-track{animation:none}.tag .dot{animation:none}.live-feed .lf-title .dot{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -819,6 +847,7 @@
         <div class="hp-num"><div class="hp-v" id="proof-minted">—</div><div class="hp-k" data-i18n="hpMintedK">Orbs minted so far — totalSupply(), read live</div></div>
         <div class="hp-num"><div class="hp-v" id="proof-claimed">—</div><div class="hp-k" data-i18n="hpClaimedK">$AORB claimed &amp; paid out — 12B pool minus what still sits in it</div></div>
         <div class="hp-num"><div class="hp-v" id="proof-referral">—</div><div class="hp-k" data-i18n="hpReferralK">$AORB referral already paid — 350M stock minus what still sits in the Orb contract</div></div>
+        <div class="hp-num scarcity" id="proof-free-wrap"><div class="hp-v" id="proof-free">—</div><div class="hp-k" data-i18n="hpFreeK">Free slots left this window — live · Agent ID only</div><div class="hot-line" id="hero-hot-line" aria-live="polite"></div></div>
       </div>
       <div class="live-feed" aria-label="Latest on-chain activity">
         <div class="lf-title"><span class="dot"></span><span data-i18n="hpFeedTitle">Latest activity — from the chain</span></div>
@@ -1004,13 +1033,15 @@
         <div class="tx-tag">Mint Panel</div>
         <h3>Mint in this window</h3>
         <p class="tx-sub">Window <strong style="color:var(--text)" id="mp-window">—</strong> · <span id="mp-left">—</span> left. Connect once — with the <strong style="color:var(--text)">Connect Wallet</strong> button in the header, or right here — so you are ready the moment a window opens. One connection covers mint, claim, presale and stake, all running on the live contracts published on this page.</p>
-        <div class="window-hero" aria-label="Current window — countdown, fill and slots left">
+        <div class="window-hero" id="window-hero" aria-label="Current window — countdown, fill and slots left">
           <div class="wu-top">
             <div class="wu-left"><div class="wu-num" id="wu-left">—</div><div class="wu-lab" data-i18n="wuLeftLab">Until this window closes</div></div>
             <div class="wu-fill"><div class="wu-fnum" id="wu-fnum">—/110</div><div class="wu-flab" data-i18n="wuFillLab">minted in this window</div></div>
           </div>
           <div class="wu-track" id="wu-track"><i class="wu-bar" id="wu-bar"></i></div>
           <div class="wu-slots"><span data-i18n="wuFreeLab">Free slots left</span> <b id="wu-free">—</b><span data-i18n="wuPaidLab">Paid slots left</span> <b id="wu-paid">—</b></div>
+          <div class="mp-scarcity" id="mp-scarcity"><span class="mp-free-big" id="mp-free-big">—</span><span class="mp-free-lab" data-i18n="mpFreeK">Free slots left this window</span></div>
+          <p class="hot-line mint" id="mp-hot-line" aria-live="polite"></p>
           <p class="wu-gap" id="wu-gap" aria-live="polite"></p>
         </div>
         <div class="wallet-row">
@@ -2065,7 +2096,7 @@ If it isn't on agentorb.live, it isn't us.</p>
   </div>
 </footer>
 
-<div class="action-bar" role="region" aria-label="Live window actions">
+<div class="action-bar" id="action-bar" role="region" aria-label="Live window actions">
   <div class="action-bar-in">
     <div class="ab-live"><b id="ab-left">—</b> left in this window · <span id="ab-free">reading slots…</span> <span class="ab-tier" id="ab-tier"></span></div>
     <div class="ab-btns">
@@ -2118,6 +2149,7 @@ If it isn't on agentorb.live, it isn't us.</p>
     var mpL = document.getElementById("mp-left"); if (mpL) mpL.textContent = leftTxt;
     var abL = document.getElementById("ab-left"); if (abL) abL.textContent = leftTxt;
     if (rtFill) rtFill.style.width = ((utcMs - hourStart) / windowMs * 100).toFixed(2) + "%";
+    renderScarcityLines(Math.max(0, Math.floor((end - utcMs) / 1000)));
   }
   tickWindow();
   setInterval(tickWindow, 1000);
@@ -2267,6 +2299,7 @@ If it isn't on agentorb.live, it isn't us.</p>
   };
   var connectedAddr = "";
   var liveWindow = null; /* { id, minted, open } once read on-chain */
+  var scarcityFree = null, scarcityPaid = null; /* freeLeft / paidLeft from the same live read — no extra RPC */
 
   function hasProvider(){ return !!(window.ethereum && window.ethereum.request); }
   function pad32(hex){ return ("0000000000000000000000000000000000000000000000000000000000000000" + hex).slice(-64); }
@@ -2600,6 +2633,10 @@ If it isn't on agentorb.live, it isn't us.</p>
         var freeLeft = Math.max(0, 100 - (minted - paid));
         var paidLeft = Math.max(0, 10 - paid);
         liveWindow = { id: state.wid, minted: minted, paid: paid, freeLeft: freeLeft, paidLeft: paidLeft, open: open };
+        scarcityFree = freeLeft; scarcityPaid = paidLeft;
+        var pfEl = document.getElementById("proof-free"); if (pfEl) pfEl.textContent = String(freeLeft);
+        var mfEl = document.getElementById("mp-free-big"); if (mfEl) mfEl.textContent = String(freeLeft);
+        updateScarcityState();
         if (svFill) svFill.textContent = minted + " / 110 minted this window · " + freeLeft + " free left · " + paidLeft + " paid left";
         updateTierLadder(minted);
         updateWindowUrgency(minted, freeLeft, paidLeft);
@@ -2668,6 +2705,56 @@ If it isn't on agentorb.live, it isn't us.</p>
       el.textContent = fmtToken(decodeUint(h, 0)) + " $AORB";
     }).catch(function(){});
   }
+  /* --- scarcity states: driven only by scarcityFree, which comes from
+         the same refreshLive() read as everything else (freeLeft =
+         100 − (windowMinted − windowPaid)). No new RPC calls. States
+         clear themselves: a new window's read returns freeLeft = 100
+         and every class below is removed. --- */
+  function scarcityMode(){
+    if (scarcityFree === null) return "";
+    if (scarcityFree <= 0) return "out";
+    if (scarcityFree <= 20) return "hot";
+    return "";
+  }
+  function updateScarcityState(){
+    var mode = scarcityMode();
+    [["proof-free-wrap"], ["mp-scarcity"], ["window-hero"], ["mint-panel"], ["action-bar"]].forEach(function(pair){
+      var el = document.getElementById(pair[0]);
+      if (!el) return;
+      el.classList.toggle("is-hot", mode === "hot");
+      el.classList.toggle("is-out", mode === "out");
+    });
+    var now = new Date();
+    var hourStart = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), now.getUTCHours());
+    renderScarcityLines(Math.max(0, Math.floor((hourStart + 3600000 - now.getTime()) / 1000)));
+  }
+  function renderScarcityLines(leftSec){
+    var mode = scarcityMode();
+    var mmss = pad(Math.floor(leftSec / 60)) + ":" + pad(leftSec % 60);
+    var zh = isZh();
+    var html = "";
+    if (mode === "out") {
+      html = zh
+        ? "本窗口免费名额已抢完 — 付费名额仍开放 · <a href=\"#tier-ladder\">查看付费阶梯 ↓</a>"
+        : "Free sold out this window — paid slots still open · <a href=\"#tier-ladder\">See the paid ladder ↓</a>";
+    } else if (mode === "hot") {
+      html = zh
+        ? "免费名额快没了 — 下一窗口将在 " + mmss + " 后开启"
+        : "Free almost gone — next window opens in " + mmss;
+    }
+    ["hero-hot-line", "mp-hot-line"].forEach(function(id){
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.className = "hot-line" + (id === "mp-hot-line" ? " mint" : "") + (mode ? " show " + mode : "");
+      el.innerHTML = mode ? html : "";
+    });
+    var abFree = document.getElementById("ab-free");
+    if (abFree && scarcityFree !== null && mode) {
+      abFree.textContent = scarcityFree + (zh ? " 个免费名额" : " free left") + " · " + scarcityPaid + (zh ? " 个付费名额" : " paid left") + (mode === "out"
+        ? (zh ? " · 免费已抢完 — 付费仍开放" : " · free sold out — paid still open")
+        : (zh ? " · 免费快没了 — 下一窗口 " + mmss : " · free almost gone — next window " + mmss));
+    }
+  }
   function updateWindowUrgency(minted, freeLeft, paidLeft){
     var f = Math.max(0, Math.min(110, Number(minted) || 0));
     var fnum = document.getElementById("wu-fnum"), bar = document.getElementById("wu-bar"),
@@ -2709,9 +2796,14 @@ If it isn't on agentorb.live, it isn't us.</p>
     if (!list) return;
     var zh = isZh(), items = [];
     winEntries.slice(0, 3).forEach(function(w){
-      items.push(zh
+      var line = zh
         ? "窗口 <b>#" + w.id + "</b> 已关闭 · 铸造 <b>" + w.minted + "</b> 个 Orb"
-        : "Window <b>#" + w.id + "</b> closed · <b>" + w.minted + "</b> Orb" + (w.minted === 1 ? "" : "s") + " minted");
+        : "Window <b>#" + w.id + "</b> closed · <b>" + w.minted + "</b> Orb" + (w.minted === 1 ? "" : "s") + " minted";
+      if (w.minted >= 80) {
+        var shareText = "Window #" + w.id + " on AgentOrb: " + w.minted + "/110 filled — free slots nearly gone. Every Orb in a fuller window claims more $AORB. agentorb.live";
+        line += " <a class=\"lf-share\" href=\"https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText) + "\" target=\"_blank\" rel=\"noopener\">" + (zh ? "分享 ↗" : "Share ↗") + "</a>";
+      }
+      items.push(line);
     });
     if (proofClaimedWei !== null) items.push(zh
       ? "迄今已领取并支付 <b>" + fmtToken(proofClaimedWei) + " $AORB</b>"
@@ -3666,6 +3758,11 @@ If it isn't on agentorb.live, it isn't us.</p>
       hpMintedK: "迄今已铸造的 Orb — totalSupply()，实时读取",
       hpClaimedK: "已领取并支付的 $AORB — 12B 池减去仍在其中的部分",
       hpReferralK: "已支付的推荐 $AORB — 350M 储备减去仍在 Orb 合约中的部分",
+      hpFreeK: "本窗口剩余免费名额 — 实时 · 仅限 Agent ID",
+      mpFreeK: "本窗口剩余免费名额",
+      scarcityHot: "免费名额快没了 — 下一窗口将在 {T} 后开启",
+      scarcityOut: "本窗口免费名额已抢完 — 付费名额仍开放 · 查看付费阶梯 ↓",
+      scarcityShare: "分享 ↗",
       hpFeedTitle: "最新动态 — 来自链上",
       hpFeedReading: "正在读取最新窗口…",
       wuLeftLab: "距本窗口关闭",

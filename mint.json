@@ -158,7 +158,7 @@
     "earlyExitLockedTier": "accrued rewards forfeited",
     "emissionCapPerYear": 600000000,
     "minStake": 10000,
-    "rewardsPool": "Reserve & Staking (1,800,000,000 AORB)",
+    "rewardsPool": "Reserve & Staking (2,525,000,000 AORB, incl. 725,000,000 owner top-up on 2026-11-29)",
     "tiers": [
       {
         "aprPercent": 5,

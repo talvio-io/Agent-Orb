@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """AgentOrb orbs.json refresh — stdlib only.
 
-Reads the NFT address from mint.json (same repo). If no address is wired
-(pre-launch), leaves orbs.json untouched and exits 0. Otherwise queries a
+Reads the NFT address from mint.json (same repo). If no address is wired,
+leaves orbs.json untouched and exits 0. Otherwise queries a
 public BSC RPC for totalMinted / currentWindow / per-window fill + seal
 state and rewrites orbs.json with the window ledger, referral standings,
 an agents leaderboard (top holders + windows played, from tokenWindow), and
@@ -100,7 +100,7 @@ def main():
     contracts = mint.get("contracts") or {}
     nft = contracts.get("nft", "")
     if not nft:
-        print("pre-launch: no NFT address in mint.json — orbs.json left as stub")
+        print("no NFT address in mint.json — orbs.json left as stub")
         return 0
     total = rpc_call(nft, SEL["totalMinted"])
     cur = rpc_call(nft, SEL["currentWindow"])

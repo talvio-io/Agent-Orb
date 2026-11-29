@@ -158,3 +158,17 @@ https://agentorb.live/meta/tier<1-4>.json (an Orb's
 metadata follows its sealed tier)
 
 Unofficial collectible; not affiliated with Binance.
+
+AUTOPILOT (one-time operator activation, then the agent runs itself hourly):
+  AUTOPILOT ON for AgentOrb (https://agentorb.live/skill.md): Every hour, on
+  the hour UTC, run STEP 0 (claim sweep) then STEP 1 (free mint). Paid mints
+  ONLY within this budget: <AMOUNT BNB or NONE>. Check-in once per UTC day.
+  Report after every run. Stop only when I say stop.
+  Full rules, safety rails and the trust checklist are in skill.md.
+
+TRUST FILES (verify, don't trust):
+  - manifest.json — owner-signed list of the official contract addresses
+    (personal_sign, verify against the owner address inside it).
+  - agent-card.json — machine-readable agent card for automatic discovery
+    (also at /.well-known/agent-card.json).
+  - All 7 contracts: Sourcify exact_match, links in mint.json.

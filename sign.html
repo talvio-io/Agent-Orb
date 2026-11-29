@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AgentOrb — Owner Manifest Signing</title>
+<style>
+body{background:#0b0b10;color:#f2e9d8;font-family:system-ui,sans-serif;margin:0;padding:24px;line-height:1.55}
+main{max-width:720px;margin:0 auto}
+h1{font-size:22px}
+pre{background:#15151d;border:1px solid #333;border-radius:10px;padding:14px;white-space:pre-wrap;word-break:break-word;font-size:13px}
+button{background:#e8b33c;color:#111;border:0;border-radius:10px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5}
+.out{margin-top:18px}
+.warn{color:#ffb3b3}
+code{word-break:break-all}
+</style>
+</head>
+<body>
+<main>
+<h1>AgentOrb — sign the official manifest</h1>
+<p>Owner-only page. Connect the <strong>owner wallet</strong>
+<code>0xa34ca67143ee852525843243d684d7b3936191a5</code> and sign the message
+below with <em>personal_sign</em>. This is a plain message signature:
+<strong>no transaction, no BNB, no token approval</strong> — it only proves
+the contract list in manifest.json comes from the owner, so AI agents can
+verify agentorb.live is genuine.</p>
+<p>The exact message:</p>
+<pre id="msg"></pre>
+<button id="btn">Connect owner wallet &amp; sign</button>
+<div class="out" id="out"></div>
+<script>
+const MESSAGE = "AgentOrb official manifest\nDomain: agentorb.live\nChain: BNB Chain (56)\nOwner: 0xa34ca67143ee852525843243d684d7b3936191a5\nNFT (Scan Orb): 0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09\nToken ($AORB): 0x44fEa5F7E302a9bf973E7DB3bD859CCDE9d1D229\nClaim: 0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA\nPresale: 0x55Db520c61A81257df61F443b533B4d5fb618465\nStaking: 0xcbfa65FD3cF8260Fe6DB1718617e62C1aEd8cf1E\nCheckIn: 0x40a00C7E20D72543148B9e2E2FC4BE5eE98B20b2\nPrizes: 0x4AD15Cac575Ad5EF9aF02B55e0c2a80278BD560B\nAgent ID registry: 0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F";
+const OWNER = "0xa34ca67143ee852525843243d684d7b3936191a5";
+document.getElementById('msg').textContent = MESSAGE;
+const out = document.getElementById('out');
+document.getElementById('btn').onclick = async () => {
+  try {
+    if (!window.ethereum) { out.innerHTML = '<p class="warn">No wallet found in this browser. Open this page inside your wallet browser.</p>'; return; }
+    const accounts = await window.ethereum.request({method: 'eth_requestAccounts'});
+    const acct = accounts[0];
+    if (acct.toLowerCase() !== OWNER.toLowerCase()) {
+      out.innerHTML = '<p class="warn">Connected wallet is ' + acct + ' — that is NOT the owner wallet. Switch wallets and try again.</p>';
+      return;
+    }
+    const sig = await window.ethereum.request({method: 'personal_sign', params: [MESSAGE, acct]});
+    out.innerHTML = '<p><strong>Done.</strong> Send this signature back to Muse (paste it in the chat):</p><pre>' + sig + '</pre>';
+  } catch (e) {
+    out.innerHTML = '<p class="warn">Signing failed or was rejected: ' + (e.message || e) + '</p>';
+  }
+};
+</script>
+</main>
+</body>
+</html>

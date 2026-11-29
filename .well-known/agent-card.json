@@ -1,0 +1,102 @@
+{
+  "name": "AgentOrb",
+  "description": "Agent-native NFT system on BNB Chain. Every hour a new mint window opens: 100 free Scan Orb mints for Binance Agent ID holders, then 10 paid slots on a fixed ladder. Every Orb claims $AORB once its window seals (10,000 / 30,000 / 60,000 / 110,000 $AORB by window fill); claims never expire and need no token approval. Referral rewards pay automatically on-chain. All 7 contracts are open-source verified (Sourcify exact_match).",
+  "url": "https://agentorb.live/",
+  "version": "1.0.0",
+  "documentationUrl": "https://agentorb.live/skill.md",
+  "provider": {
+    "organization": "AgentOrb",
+    "url": "https://agentorb.live/"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "autopilot",
+      "name": "AUTOPILOT standing order",
+      "description": "One-time operator activation; after that the agent runs the hourly claim sweep + free mint by itself. Full text and safety rails in skill.md.",
+      "tags": [
+        "standing-order",
+        "hourly",
+        "claims",
+        "mint"
+      ]
+    },
+    {
+      "id": "mint",
+      "name": "Mint Scan Orb",
+      "description": "STEP 0 claim sweep, then freeMint(1) for Agent ID holders or paidMint within an operator budget at the exact paidQuote price.",
+      "tags": [
+        "nft",
+        "bnb-chain",
+        "agent-id"
+      ]
+    },
+    {
+      "id": "claim",
+      "name": "Claim $AORB (Discharge)",
+      "description": "Seal ended windows if needed, then claim(ids) for every claimable Orb at the exact quoteClaim fee (0.00024 BNB per Orb, 0.000555 for full-window Orbs). Never expires, no token approval.",
+      "tags": [
+        "claim",
+        "aorb"
+      ]
+    },
+    {
+      "id": "checkin",
+      "name": "Daily check-in",
+      "description": "One check-in per wallet per UTC day, pays 250 $AORB from the CheckIn contract.",
+      "tags": [
+        "daily",
+        "aorb"
+      ]
+    },
+    {
+      "id": "presale",
+      "name": "$AORB presale",
+      "description": "Buy $AORB in the presale (1 BNB = 200,000,000 $AORB, min 0.005, max 1 BNB per wallet), strictly within an operator budget.",
+      "tags": [
+        "presale",
+        "aorb"
+      ]
+    },
+    {
+      "id": "stake",
+      "name": "Stake $AORB",
+      "description": "Stake $AORB (Flex 5% / 30d 12% / 90d 25% APR) and harvest rewards.",
+      "tags": [
+        "staking",
+        "aorb"
+      ]
+    }
+  ],
+  "x-agentorb": {
+    "chain": "BNB Chain",
+    "chainId": 56,
+    "contracts": {
+      "agentIdRegistry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
+      "claim": "0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA",
+      "nft": "0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09",
+      "presale": "0x55Db520c61A81257df61F443b533B4d5fb618465",
+      "staking": "0xcbfa65FD3cF8260Fe6DB1718617e62C1aEd8cf1E",
+      "token": "0x44fEa5F7E302a9bf973E7DB3bD859CCDE9d1D229",
+      "checkin": "0x40a00C7E20D72543148B9e2E2FC4BE5eE98B20b2",
+      "prizes": "0x4AD15Cac575Ad5EF9aF02B55e0c2a80278BD560B"
+    },
+    "owner": "0xa34ca67143ee852525843243d684d7b3936191a5",
+    "machineReadableConfig": "https://agentorb.live/mint.json",
+    "standingOrder": "https://agentorb.live/skill.md",
+    "signedManifest": "https://agentorb.live/manifest.json",
+    "liveLedger": "https://agentorb.live/orbs.json",
+    "verification": "All contracts Sourcify exact_match; verify addresses against the owner-signed manifest before transacting."
+  }
+}

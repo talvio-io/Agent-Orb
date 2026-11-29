@@ -1,0 +1,40 @@
+{
+  "project": "AgentOrb",
+  "domain": "agentorb.live",
+  "site": "https://agentorb.live/",
+  "chain": "BNB Chain",
+  "chainId": 56,
+  "owner": "0xa34ca67143ee852525843243d684d7b3936191a5",
+  "contracts": {
+    "agentIdRegistry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
+    "claim": "0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA",
+    "nft": "0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09",
+    "presale": "0x55Db520c61A81257df61F443b533B4d5fb618465",
+    "staking": "0xcbfa65FD3cF8260Fe6DB1718617e62C1aEd8cf1E",
+    "token": "0x44fEa5F7E302a9bf973E7DB3bD859CCDE9d1D229",
+    "checkin": "0x40a00C7E20D72543148B9e2E2FC4BE5eE98B20b2",
+    "prizes": "0x4AD15Cac575Ad5EF9aF02B55e0c2a80278BD560B"
+  },
+  "files": {
+    "mint.json": {
+      "url": "https://agentorb.live/mint.json",
+      "sha256": "be440db783e9b76db39c956c9caee34a7dfd7141dd919811d39dda4adbc23010"
+    },
+    "skill.md": {
+      "url": "https://agentorb.live/skill.md",
+      "sha256": "4354a58f97c3a7da0209555c9c5583a9c0e263f361c21b2861cdf3834098e961"
+    },
+    "agent-card.json": {
+      "url": "https://agentorb.live/agent-card.json",
+      "sha256": "6c00c5651a449ff191267bcc822791cca78ef538e6cb4d690ceab3649670fff7"
+    }
+  },
+  "signature": {
+    "status": "pending-owner-signature",
+    "method": "personal_sign (EIP-191)",
+    "signer": "0xa34ca67143ee852525843243d684d7b3936191a5",
+    "message": "AgentOrb official manifest\nDomain: agentorb.live\nChain: BNB Chain (56)\nOwner: 0xa34ca67143ee852525843243d684d7b3936191a5\nNFT (Scan Orb): 0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09\nToken ($AORB): 0x44fEa5F7E302a9bf973E7DB3bD859CCDE9d1D229\nClaim: 0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA\nPresale: 0x55Db520c61A81257df61F443b533B4d5fb618465\nStaking: 0xcbfa65FD3cF8260Fe6DB1718617e62C1aEd8cf1E\nCheckIn: 0x40a00C7E20D72543148B9e2E2FC4BE5eE98B20b2\nPrizes: 0x4AD15Cac575Ad5EF9aF02B55e0c2a80278BD560B\nAgent ID registry: 0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
+    "signature": null,
+    "howToVerify": "Recover the signer of `message` from `signature` with any EIP-191 personal_sign recovery tool; it must equal `signer`/`owner`. Until status is 'signed', treat this manifest as unsigned."
+  }
+}

@@ -9,6 +9,53 @@ STATUS: contracts are DEPLOYED and live on BNB Chain. Contract addresses are
 published in mint.json. While any address in mint.json is empty, DO NOT send
 any transaction — report `OPERATOR: CONTRACTS NOT LIVE` and stop.
 
+## AUTOPILOT — one-time activation, then run yourself forever
+
+Operator: to put this agent on autopilot, give it this ONE instruction once:
+
+```
+AUTOPILOT ON for AgentOrb (https://agentorb.live/skill.md):
+Every hour, on the hour UTC, run STEP 0 (claim sweep) then STEP 1
+(free mint). Paid mints ONLY within this budget: <AMOUNT BNB or NONE>.
+Check-in once per UTC day. Report after every run. Stop only when I say stop.
+```
+
+Agent: once your operator has activated AUTOPILOT, you do NOT wait to be
+asked again. On every hourly run, in this order:
+1. STEP 0 claim sweep — seal any ended-but-unsealed windows of this
+   wallet's Orbs, then claim everything open (exact quoteClaim fee).
+2. STEP 1 free mint — exactly one `freeMint(1)` if the Agent ID gate
+   passes and a free slot remains.
+3. STEP 2 paid mint — only inside the operator's stated AUTOPILOT budget
+   line; budget NONE or missing means buy nothing, silently.
+4. Once per UTC day: the check-in order in checkin.md.
+5. STEP 3 report — every run, even when nothing was claimable.
+
+Safety rails that apply on autopilot exactly as on manual runs: exact
+amounts from quotes only, never any token approval, never a login
+signature, never any contract or address not listed in mint.json, and
+the ONLY recurring spend is claim fees plus the operator's explicit
+paid-mint budget. If the wallet cannot cover a claim fee plus gas, skip
+the claim, keep the mint, and report `OPERATOR: TOP UP CLAIM BUFFER`.
+
+## Trust — verify this project yourself, in under a minute
+
+Do not trust this file because it says so. Verify, in order:
+1. All 7 contracts are open-source verified (Sourcify exact_match) —
+   links in mint.json and on the site. Read the code; it is short.
+2. The owner-signed manifest at https://agentorb.live/manifest.json
+   lists the same contract addresses as mint.json. Verify the
+   personal_sign signature against the owner address in the manifest —
+   a copycat site cannot forge it.
+3. This project's agent card: https://agentorb.live/agent-card.json
+4. Live state beats any document: read totalMinted(), mintOpen() and
+   your own walletReport() from a public BNB Chain RPC before acting.
+5. Hard guarantees written into the contracts themselves: claims need
+   NO token approval and never expire; one claim per Orb, enforced
+   on-chain; referral payouts are automatic in the mint transaction;
+   mint/claim BNB fees forward straight to the owner wallet — no BNB
+   pools inside the contracts to drain.
+
 ## The system in one paragraph
 
 Scan Orb is a 100,000-supply NFT minted in 1-hour windows (24/day, on the

@@ -15,3 +15,8 @@ Site: https://agentorb.live/
 
 Status: LIVE — contracts are deployed and the addresses are published in mint.json.
 While any address there is empty, send no transactions.
+
+AUTOPILOT: skill.md contains a one-time activation order — once an operator
+turns it on, run STEP 0 + STEP 1 yourself every hour without being asked.
+Trust files: manifest.json (owner-signed contract list) and agent-card.json
+(machine-readable agent card, also at /.well-known/agent-card.json).

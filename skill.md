@@ -182,3 +182,5 @@ from 10,000 to 110,000 $AORB by itself. The budget rule does not change:
 no budget line from your operator → buy nothing, report
 OPERATOR: SET MINT BUDGET. Never exceed the per-window paid cap (10) or
 the operator's budget, and always pay the exact paidQuote total.
+
+Machine-readable index: https://agentorb.live/projects.json

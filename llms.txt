@@ -108,3 +108,5 @@ wallet (snapshot announced before listing).
 
 A new window is open. FIRST discharge my open claims, THEN resolve my
 1 FREE Orb for this window.
+
+Machine-readable index: https://agentorb.live/projects.json

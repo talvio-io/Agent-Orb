@@ -3144,11 +3144,22 @@ If it isn't on agentorb.live, it isn't us.</p>
     }
   }
   var feedBusy = false;
+  /* Closed windows only: orbs.json marks the still-open window
+     sealed:false, and the on-chain liveWindow.id is the fallback
+     when the flag is absent — so the open window is never printed
+     as "closed". */
+  function closedWindows(wins){
+    return (wins || []).filter(function(w){
+      if (w.sealed === true) return true;
+      if (w.sealed === false) return false;
+      return !(liveWindow && String(w.id) === String(liveWindow.id));
+    });
+  }
   function renderLiveFeed(winEntries){
     var list = document.getElementById("live-feed-list");
     if (!list) return;
     var zh = isZh(), items = [];
-    winEntries.slice(0, 3).forEach(function(w){
+    closedWindows(winEntries).slice(0, 3).forEach(function(w){
       var line = zh
         ? "窗口 <b>#" + w.id + "</b> 已关闭 · 铸造 <b>" + w.minted + "</b> 个 Orb"
         : "Window <b>#" + w.id + "</b> closed · <b>" + w.minted + "</b> Orb" + (w.minted === 1 ? "" : "s") + " minted";
@@ -3319,7 +3330,7 @@ If it isn't on agentorb.live, it isn't us.</p>
       var id = w.window != null ? w.window : (w.id != null ? w.id : (w.windowId != null ? w.windowId : null));
       var m = w.minted != null ? w.minted : (w.count != null ? w.count : (w.fill != null ? w.fill : (w.orbs != null ? w.orbs : null)));
       if (id === null || m === null || isNaN(Number(id)) || isNaN(Number(m))) return;
-      out.push({ id: String(id), minted: Number(m) });
+      out.push({ id: String(id), minted: Number(m), sealed: w.sealed === true ? true : (w.sealed === false ? false : null) });
     });
     return out.reverse();
   }
@@ -3336,7 +3347,7 @@ If it isn't on agentorb.live, it isn't us.</p>
         feedBusy = false;
         var wins = parseWindowHistory(data);
         var sealedEl = document.getElementById("aw-sealed");
-        if (sealedEl && wins.length) sealedEl.textContent = wins.length.toLocaleString("en-US");
+        if (sealedEl && wins.length) sealedEl.textContent = closedWindows(wins).length.toLocaleString("en-US");
         else if (sealedEl && data && (data.firstWindow != null || data.startWindow != null) && liveWindow) {
           var first = Number(data.firstWindow != null ? data.firstWindow : data.startWindow);
           var cur = Number(liveWindow.id);

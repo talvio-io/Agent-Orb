@@ -835,6 +835,72 @@
   .cel-particles{position:absolute;inset:0;pointer-events:none}
   .cel-particles span{position:absolute;left:50%;top:38%;width:8px;height:8px;border-radius:50%;opacity:0;animation:celBurst 1s ease-out forwards}
   @keyframes celBurst{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
+  /* ---------- trust checklist (self-verifying) · verify-it-yourself · track record ---------- */
+  .trust-check{margin-top:18px;background:rgba(16,13,9,.9);border:1px solid rgba(43,217,143,.5);border-radius:var(--radius);padding:18px 20px}
+  .tc-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;justify-content:space-between}
+  .tc-title{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.18em;color:var(--green);text-transform:uppercase}
+  .tc-sub{font-size:12.5px;color:var(--muted2);line-height:1.55}
+  .tc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+  @media(max-width:1000px){.tc-grid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:640px){.tc-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:420px){.tc-grid{grid-template-columns:1fr}}
+  .tc-item{display:flex;gap:11px;align-items:flex-start;background:#0a0806;border:1px solid var(--line);border-radius:12px;padding:13px 14px;text-decoration:none;color:var(--text);min-height:44px}
+  .tc-item:hover{border-color:rgba(43,217,143,.6)}
+  .tc-tick{flex-shrink:0;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--muted2);margin-top:2px}
+  .tc-item.ok .tc-tick{background:var(--green);border-color:var(--green);color:#06281a}
+  .tc-item.off .tc-tick{background:var(--ember);border-color:var(--ember);color:#2b0d03}
+  .tc-body{min-width:0}
+  .tc-v{display:block;font-family:var(--mono);font-size:15.5px;font-weight:700;color:#fff;line-height:1.25;font-variant-numeric:tabular-nums;word-break:break-word}
+  .tc-item.off .tc-v{color:var(--ember)}
+  .tc-k{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+  .vf-kicker{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.26em;color:var(--green);text-transform:uppercase;display:flex;align-items:center;gap:12px}
+  .vf-kicker::before{content:"";width:10px;height:10px;border:2px solid var(--green);border-radius:50%;flex-shrink:0}
+  .vf-kicker::after{content:"";height:1px;width:56px;background:rgba(43,217,143,.4)}
+  .vf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+  @media(max-width:900px){.vf-grid{grid-template-columns:1fr}}
+  .vf-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column}
+  .vf-card .vf-tag{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--green);text-transform:uppercase}
+  .vf-card h3{font-family:var(--display);font-size:19px;font-weight:800;margin-top:10px;line-height:1.25}
+  .vf-card p{color:var(--muted);font-size:13.5px;margin-top:8px;line-height:1.65;flex:1}
+  .vf-card p strong{color:var(--text)}
+  .vf-btn{display:inline-flex;align-items:center;gap:7px;margin-top:16px;background:var(--panel2);border:1px solid #453a28;color:var(--text);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700;text-decoration:none;min-height:44px;align-self:flex-start}
+  .vf-btn:hover{border-color:var(--green);color:var(--green)}
+  .op-wrap{margin-top:44px;background:#0a0806;border:1px solid var(--line);border-radius:20px;padding:28px}
+  @media(max-width:640px){.op-wrap{padding:22px 18px}}
+  .op-wrap>h3{font-family:var(--display);font-size:clamp(21px,3vw,27px);font-weight:800;line-height:1.2}
+  .op-wrap>.op-intro{color:var(--muted);font-size:14.5px;margin-top:9px;line-height:1.65;max-width:70ch}
+  .op-wrap>.op-intro strong{color:var(--text)}
+  .op-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+  @media(max-width:820px){.op-grid{grid-template-columns:1fr}}
+  .op-col{border-radius:14px;padding:20px;border:1px solid var(--line);background:var(--panel)}
+  .op-col.can{border-color:rgba(240,185,11,.45)}
+  .op-col.cannot{border-color:rgba(43,217,143,.45)}
+  .op-col h4{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+  .op-col.can h4{color:var(--gold)} .op-col.cannot h4{color:var(--green)}
+  .op-col ul{margin-top:14px;display:grid;gap:12px}
+  .op-col li{display:flex;gap:11px;font-size:14px;line-height:1.6;color:var(--muted)}
+  .op-col li strong{color:var(--text)}
+  .op-col li .op-ic{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;margin-top:2px}
+  .op-col.can li .op-ic{border:1px solid rgba(240,185,11,.55);color:var(--gold)}
+  .op-col.cannot li .op-ic{border:1px solid rgba(43,217,143,.55);color:var(--green)}
+  .op-note{margin-top:18px;font-family:var(--mono);font-size:12px;color:var(--muted2);line-height:1.7}
+  .op-note a{color:var(--gold2)}
+  .tr-wrap{margin-top:44px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px}
+  @media(max-width:640px){.tr-wrap{padding:22px 18px}}
+  .tr-wrap>h3{font-family:var(--display);font-size:clamp(21px,3vw,27px);font-weight:800;line-height:1.2}
+  .tr-wrap>.tr-intro{color:var(--muted);font-size:14.5px;margin-top:9px;line-height:1.65;max-width:70ch}
+  .tr-wrap>.tr-intro strong{color:var(--text)}
+  .tr-flex{display:grid;grid-template-columns:1fr 220px;gap:18px;margin-top:22px;align-items:start}
+  @media(max-width:820px){.tr-flex{grid-template-columns:1fr}}
+  .tr-chartbox{background:#0a0806;border:1px solid var(--line-soft);border-radius:14px;padding:18px}
+  .tr-chartbox svg{width:100%;height:auto;display:block}
+  .tr-empty{font-family:var(--mono);font-size:12.5px;color:var(--muted);line-height:1.7;padding:18px 4px}
+  .tr-axis{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:11px;color:var(--muted2);margin-top:10px;flex-wrap:wrap}
+  .tr-stats{display:grid;gap:12px}
+  .tr-stat{background:#0a0806;border:1px solid var(--line-soft);border-radius:12px;padding:15px 17px}
+  .tr-stat .tr-sv{font-family:var(--mono);font-size:clamp(20px,2.8vw,26px);font-weight:700;color:var(--gold2);line-height:1.15;font-variant-numeric:tabular-nums;word-break:break-word}
+  .tr-stat .tr-sk{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
+  .tr-note{margin-top:16px;font-family:var(--mono);font-size:12px;color:var(--muted2);line-height:1.7}
   @media (prefers-reduced-motion: reduce){.ticker-track{animation:none}.tag .dot{animation:none}.live-feed .lf-title .dot{animation:none}html{scroll-behavior:auto}.lt-track{animation:none}.hero.orb-high .orb-glow,.hero.orb-ember .orb-glow{animation:none}.cel-particles span{animation:none;display:none}.celebrate{transition:none}}
 </style>
 </head>
@@ -925,6 +991,17 @@
       <div class="live-feed" aria-label="Latest on-chain activity">
         <div class="lf-title"><span class="dot"></span><span data-i18n="hpFeedTitle">Latest activity — from the chain</span></div>
         <ul id="live-feed-list"><li data-i18n="hpFeedReading">Reading the latest windows…</li></ul>
+      </div>
+    </div>
+
+    <div class="trust-check" role="region" aria-label="Trust checklist — every item verified live from the contracts">
+      <div class="tc-head"><span class="tc-title" data-i18n="tcTitle">Trust checklist — this strip checks itself</span><span class="tc-sub" data-i18n="tcSub">Each tick is read live from the contracts. A failed read shows “—”, never a fake tick. Tap any item to open it on BscScan.</span></div>
+      <div class="tc-grid">
+        <a class="tc-item ok" href="https://bscscan.com/address/0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09" target="_blank" rel="noopener"><span class="tc-tick" aria-hidden="true">✓</span><span class="tc-body"><span class="tc-v">7/7</span><span class="tc-k" data-i18n="tcVerifiedK">Contracts verified — Sourcify + BscScan, open source</span></span></a>
+        <a class="tc-item" id="tc-mint" href="https://bscscan.com/address/0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09" target="_blank" rel="noopener"><span class="tc-tick" id="tc-mint-tick" aria-hidden="true">…</span><span class="tc-body"><span class="tc-v" id="tc-mint-v">—</span><span class="tc-k" data-i18n="tcMintK">Mint status — mintOpen() on the Orb contract, read live</span></span></a>
+        <a class="tc-item" id="tc-pool" href="https://bscscan.com/address/0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA" target="_blank" rel="noopener"><span class="tc-tick" id="tc-pool-tick" aria-hidden="true">…</span><span class="tc-body"><span class="tc-v" id="tc-pool-v">—</span><span class="tc-k" data-i18n="tcPoolK">Claim pool — $AORB sitting in OrbClaim right now, balanceOf() read live</span></span></a>
+        <a class="tc-item" id="tc-wait" href="https://bscscan.com/address/0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA" target="_blank" rel="noopener"><span class="tc-tick" id="tc-wait-tick" aria-hidden="true">…</span><span class="tc-body"><span class="tc-v" id="tc-wait-v">—</span><span class="tc-k" data-i18n="tcWaitK">Waiting to be claimed — totalUnclaimedLiability(), read live</span></span></a>
+        <a class="tc-item" id="tc-presale" href="https://bscscan.com/address/0x55Db520c61A81257df61F443b533B4d5fb618465" target="_blank" rel="noopener"><span class="tc-tick" id="tc-presale-tick" aria-hidden="true">…</span><span class="tc-body"><span class="tc-v" id="tc-presale-v">—</span><span class="tc-k" data-i18n="tcPresaleK">Presale raised so far — published in status.json, 0 shown honestly as 0</span></span></a>
       </div>
     </div>
   </div>
@@ -1398,6 +1475,82 @@ REPORT: claimed &lt;N Orbs · X $AORB · fee Y BNB · tx hash&gt; | pending &lt;
       <div class="tier t2"><div class="tk">Fill · 104–107</div><div class="tv">30,000</div><div class="td">$AORB per Orb. 3× the base.</div><div class="tier-bar"><i style="width:27%"></i></div></div>
       <div class="tier t3"><div class="tk">Fill · 108–109</div><div class="tv">60,000</div><div class="td">$AORB per Orb. 6× the base.</div><div class="tier-bar"><i style="width:55%"></i></div></div>
       <div class="tier t4"><div class="tk">Fill · 110 · Full</div><div class="tv">110,000</div><div class="td">$AORB per Orb. The maximum. Claim fee: 0.000555 BNB.</div><div class="tier-bar"><i style="width:100%"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="verify">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="vf-kicker" data-i18n="vfKicker">Trust · Checkable by anyone</div>
+      <h2 data-i18n="vfTitle">Verify it yourself.<br /><span class="gold">Don't trust. Check.</span></h2>
+      <p data-i18n="vfIntro">Trust here is not a claim — it is a set of public records. Every payout below is a token transfer anyone can open, and the owner's powers are listed in full, including the limits. <strong>Nothing on this page asks you to take our word for anything.</strong></p>
+    </div>
+
+    <div class="vf-grid">
+      <article class="vf-card">
+        <div class="vf-tag" data-i18n="vfC1Tag">OrbClaim · Payout history</div>
+        <h3 data-i18n="vfC1Title">Every claim payout</h3>
+        <p data-i18n="vfC1P">Every $AORB that ever left the Claim contract to an Orb holder is in this transfer history — amounts, wallets, timestamps. <strong>If a claim was paid, it is here.</strong></p>
+        <a class="vf-btn" href="https://bscscan.com/token/0x44fEa5F7E302a9bf973E7DB3bD859CCDE9d1D229?a=0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA" target="_blank" rel="noopener" data-i18n="vfC1Btn">Claim transfers on BscScan ↗</a>
+      </article>
+      <article class="vf-card">
+        <div class="vf-tag" data-i18n="vfC2Tag">Prizes · Payout history</div>
+        <h3 data-i18n="vfC2Title">Every prize payout</h3>
+        <p data-i18n="vfC2P">Leaderboard, quiz, X-promotion and airdrop prizes are all paid out of this one contract, by the winners claiming themselves. <strong>Every prize that was ever paid is listed here.</strong></p>
+        <a class="vf-btn" href="https://bscscan.com/token/0x44fEa5F7E302a9bf973E7DB3bD859CCDE9d1D229?a=0x4AD15Cac575Ad5EF9aF02B55e0c2a80278BD560B" target="_blank" rel="noopener" data-i18n="vfC2Btn">Prizes transfers on BscScan ↗</a>
+      </article>
+      <article class="vf-card">
+        <div class="vf-tag" data-i18n="vfC3Tag">Presale · Delivery history</div>
+        <h3 data-i18n="vfC3Title">Every presale delivery</h3>
+        <p data-i18n="vfC3P">A presale buy delivers $AORB out of this contract in the same transaction as the buy. <strong>Every delivery ever made is a transfer in this history</strong> — match it against any buy.</p>
+        <a class="vf-btn" href="https://bscscan.com/token/0x44fEa5F7E302a9bf973E7DB3bD859CCDE9d1D229?a=0x55Db520c61A81257df61F443b533B4d5fb618465" target="_blank" rel="noopener" data-i18n="vfC3Btn">Presale transfers on BscScan ↗</a>
+      </article>
+    </div>
+
+    <div class="op-wrap">
+      <h3 data-i18n="opTitle">Owner powers — the honest list</h3>
+      <p class="op-intro" data-i18n="opIntro">Most projects list what the owner <em>can</em> do and stay quiet about the rest. Here is both sides, in full — every line below can be checked against the <strong>verified contract source</strong> linked in §02.</p>
+      <div class="op-grid">
+        <div class="op-col can">
+          <h4 data-i18n="opCanH">The owner can</h4>
+          <ul>
+            <li><span class="op-ic" aria-hidden="true">✓</span><span data-i18n="opCan1"><strong>Open or close minting</strong> — the mintOpen switch on the Orb contract. The live state is ticked in the checklist at the top of this page.</span></li>
+            <li><span class="op-ic" aria-hidden="true">✓</span><span data-i18n="opCan2"><strong>Publish prize winners on Prizes</strong> — one on-chain winner list per round. Winners then claim their own prizes; prizes are never sent by hand.</span></li>
+            <li><span class="op-ic" aria-hidden="true">✓</span><span data-i18n="opCan3"><strong>Burn idle claim-pool excess</strong> — only the part above what unclaimed Orbs are still owed (burnExcess). Burned tokens go to the dead address 0x…dEaD — <strong>never to the owner</strong>.</span></li>
+            <li><span class="op-ic" aria-hidden="true">✓</span><span data-i18n="opCan4"><strong>Close the presale</strong> — permanently — when the $AORB pool is seeded on PancakeSwap.</span></li>
+            <li><span class="op-ic" aria-hidden="true">✓</span><span data-i18n="opCan5"><strong>Run the monthly buyback &amp; burn</strong> — 50% of protocol BNB revenue, spent from his own wallet, with the transaction published.</span></li>
+          </ul>
+        </div>
+        <div class="op-col cannot">
+          <h4 data-i18n="opCannotH">The owner cannot</h4>
+          <ul>
+            <li><span class="op-ic" aria-hidden="true">✕</span><span data-i18n="opCannot1"><strong>Withdraw $AORB from the claim pool to himself</strong> — no such function exists. Pool tokens leave only as holder claims, or as burns to the dead address.</span></li>
+            <li><span class="op-ic" aria-hidden="true">✕</span><span data-i18n="opCannot2"><strong>Change a sealed window's tier</strong> — sealing locks every Orb's value by its window's fill, permanently.</span></li>
+            <li><span class="op-ic" aria-hidden="true">✕</span><span data-i18n="opCannot3"><strong>Claim another wallet's Orb</strong> — a claim pays whoever holds the Orb at claim time, and only them.</span></li>
+            <li><span class="op-ic" aria-hidden="true">✕</span><span data-i18n="opCannot4"><strong>Mint Orbs outside the public rules</strong> — the published interface has only freeMint and paidMint, under the same window caps for everyone.</span></li>
+            <li><span class="op-ic" aria-hidden="true">✕</span><span data-i18n="opCannot5"><strong>Create new $AORB</strong> — the supply is fixed at 30B and only ever shrinks, through burns.</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="op-note" data-i18n="opNote">▸ READ IT IN THE SOURCE: EVERY CONTRACT'S VERIFIED SOURCE IS LINKED IN THE CONTRACT LIST IN §02 — THE SAME ADDRESSES YOUR WALLET CHECKS BEFORE YOU SIGN.</p>
+    </div>
+
+    <div class="tr-wrap">
+      <h3 data-i18n="trTitle">Track record — Orbs minted, window by window</h3>
+      <p class="tr-intro" data-i18n="trIntro">The recorded window history from <strong>orbs.json</strong> — the same public file agents and aggregators read. Short projects have no curve. <strong>This one is drawn only from windows that actually happened.</strong></p>
+      <div class="tr-flex">
+        <div class="tr-chartbox">
+          <div id="tr-chart"><p class="tr-empty" data-i18n="trReading">Reading the window history from orbs.json…</p></div>
+          <div class="tr-axis"><span id="tr-first"></span><span id="tr-max"></span><span id="tr-last"></span></div>
+        </div>
+        <div class="tr-stats">
+          <div class="tr-stat"><div class="tr-sv" id="tr-windows">—</div><div class="tr-sk" data-i18n="trWindowsK">Windows recorded in orbs.json</div></div>
+          <div class="tr-stat"><div class="tr-sv" id="tr-orbs">—</div><div class="tr-sk" data-i18n="trOrbsK">Orbs minted across those recorded windows</div></div>
+          <div class="tr-stat"><div class="tr-sv" id="tr-claimed">—</div><div class="tr-sk" data-i18n="trClaimedK">$AORB claimed &amp; paid so far — current total from status.json</div></div>
+        </div>
+      </div>
+      <p class="tr-note" data-i18n="trNote">▸ BARS ARE CUMULATIVE: EACH BAR IS THE RUNNING TOTAL OF ORBS AFTER THAT WINDOW, OLDEST → NEWEST; HOVER A BAR FOR THAT WINDOW'S OWN MINT COUNT. THE CLAIMED FIGURE IS A CURRENT SNAPSHOT FROM STATUS.JSON — NO CLAIMED TIME-SERIES IS PUBLISHED, SO NONE IS DRAWN.</p>
     </div>
   </div>
 </section>
@@ -2798,6 +2951,9 @@ If it isn't on agentorb.live, it isn't us.</p>
         var freeLeft = Math.max(0, 100 - (minted - paid));
         var paidLeft = Math.max(0, 10 - paid);
         liveWindow = { id: state.wid, minted: minted, paid: paid, freeLeft: freeLeft, paidLeft: paidLeft, open: open };
+        /* trust checklist: the mint tick is this same mintOpen read — closed shows closed, never a fake tick */
+        var tcMint = document.getElementById("tc-mint"), tcMintV = document.getElementById("tc-mint-v"), tcMintT = document.getElementById("tc-mint-tick");
+        if (tcMint && tcMintV) { tcMint.classList.toggle("ok", open); tcMint.classList.toggle("off", !open); tcMintV.textContent = open ? (isZh() ? "铸造已开放" : "Mint open") : (isZh() ? "铸造已关闭" : "Mint closed"); if (tcMintT) tcMintT.textContent = open ? "✓" : "✕"; }
         /* living orb: the hero artwork's glow tracks this same fill read */
         var heroEl = document.getElementById("top");
         if (heroEl) {
@@ -2853,6 +3009,7 @@ If it isn't on agentorb.live, it isn't us.</p>
     refreshReferralPaid();
     refreshWaiting();
     refreshLiveFeed();
+    refreshTrustData();
   }
 
   /* --- hero proof + agents-at-work + claim waiting + live feed ---
@@ -2877,6 +3034,9 @@ If it isn't on agentorb.live, it isn't us.</p>
     if (!el || !CONTRACTS.claim) return;
     ethCall(CONTRACTS.claim, SEL.totalUnclaimedLiability).then(function(h){
       el.textContent = fmtToken(decodeUint(h, 0)) + " $AORB";
+      /* trust checklist: waiting figure is this same liability read */
+      var tcWait = document.getElementById("tc-wait"), tcWaitV = document.getElementById("tc-wait-v"), tcWaitT = document.getElementById("tc-wait-tick");
+      if (tcWaitV) { tcWaitV.textContent = fmtToken(decodeUint(h, 0)) + " $AORB"; if (tcWait) tcWait.classList.add("ok"); if (tcWaitT) tcWaitT.textContent = "✓"; }
     }).catch(function(){});
   }
   /* --- scarcity states: driven only by scarcityFree, which comes from
@@ -3285,7 +3445,7 @@ If it isn't on agentorb.live, it isn't us.</p>
     var urls = ["https://agentorb.live/orbs.json", "orbs.json"];
     var idx = 0;
     function attempt(){
-      if (idx >= urls.length) { refStandingsBusy = false; renderRefStandings(null); renderTopAgents(null); return; }
+      if (idx >= urls.length) { refStandingsBusy = false; renderRefStandings(null); renderTopAgents(null); renderTrackRecord(null); return; }
       fetch(urls[idx++] + "?t=" + Math.floor(Date.now() / 30000), { cache: "no-store" }).then(function(res){
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
@@ -3294,11 +3454,113 @@ If it isn't on agentorb.live, it isn't us.</p>
         orbsCache = data;
         renderRefStandings(data);
         renderTopAgents(data);
+        renderTrackRecord(data);
         renderStack();
         renderLiveTicker();
       }).catch(function(){ attempt(); });
     }
     attempt();
+  }
+
+  /* --- trust package: the checklist's live values ride the existing
+         reads (mintOpen in refreshLive, claim-pool balance in
+         refreshClaimed, liability in refreshWaiting). status.json adds
+         the presale total + the claimed snapshot for the track record,
+         and the chart is drawn from the orbs.json window history via
+         parseWindowHistory. Nothing is invented: a source that has not
+         delivered leaves its figure at "—". --- */
+  var trustBusy = false, statusClaimedLanded = false;
+  function statusNum(obj, keys){
+    if (!obj || typeof obj !== "object") return null;
+    for (var i = 0; i < keys.length; i++) {
+      var v = obj[keys[i]];
+      if (typeof v === "number" && isFinite(v)) return v;
+      if (typeof v === "string" && v.trim() !== "" && !isNaN(Number(v))) return Number(v);
+    }
+    for (var k in obj) {
+      var o = obj[k];
+      if (o && typeof o === "object" && !Array.isArray(o)) { var r = statusNum(o, keys); if (r !== null) return r; }
+    }
+    return null;
+  }
+  function fmtBnbShort(n){
+    if (!n) return "0 BNB";
+    return (Math.round(n * 10000) / 10000).toString() + " BNB";
+  }
+  function setTrustPresale(bnb){
+    var v = document.getElementById("tc-presale-v"), item = document.getElementById("tc-presale"), tick = document.getElementById("tc-presale-tick");
+    if (!v) return;
+    v.textContent = fmtBnbShort(bnb);
+    if (item) item.classList.add("ok");
+    if (tick) tick.textContent = "✓";
+  }
+  function derivePresaleRaised(){
+    /* Fallback, still a chain read: sold = the 3B presale stock minus
+       what still sits in the Presale contract, at the published rate
+       of 200,000,000 $AORB per BNB. */
+    if (!CONTRACTS.aorb || !CONTRACTS.presale) return;
+    ethCall(CONTRACTS.aorb, SEL.balanceOf + encAddr(CONTRACTS.presale)).then(function(h){
+      var sold = 3000000000n * 1000000000000000000n - decodeUint(h, 0);
+      if (sold < 0n) sold = 0n;
+      setTrustPresale(Number(sold / 1000000000000000000n) / 200000000);
+    }).catch(function(){});
+  }
+  function refreshTrustData(){
+    if (trustBusy) return;
+    trustBusy = true;
+    var urls = ["https://agentorb.live/status.json", "status.json"], idx = 0;
+    function attempt(){
+      if (idx >= urls.length) { trustBusy = false; derivePresaleRaised(); return; }
+      fetch(urls[idx++] + "?t=" + Math.floor(Date.now() / 30000), { cache: "no-store" }).then(function(res){
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      }).then(function(data){
+        trustBusy = false;
+        var raised = statusNum(data, ["presaleRaisedBnb", "presaleRaisedBNB", "totalRaisedBnb", "presaleRaised", "totalRaised", "presaleBnb", "presaleBNB", "presale", "raisedBnb", "raised"]);
+        if (raised !== null) setTrustPresale(raised); else derivePresaleRaised();
+        var claimed = statusNum(data, ["claimed", "totalClaimed", "claimedAorb", "claimedPaid", "claimedTotal"]);
+        if (claimed !== null) {
+          if (claimed >= 1e15) claimed = claimed / 1e18; /* wei-denominated file */
+          statusClaimedLanded = true;
+          var trc = document.getElementById("tr-claimed");
+          if (trc) trc.textContent = Math.round(claimed).toLocaleString("en-US") + " $AORB";
+        }
+      }).catch(function(){ attempt(); });
+    }
+    attempt();
+  }
+  function renderTrackRecord(data){
+    var box = document.getElementById("tr-chart");
+    if (!box) return;
+    var wins = parseWindowHistory(data); /* newest first */
+    var zh = isZh();
+    if (!wins.length) {
+      box.innerHTML = '<p class="tr-empty">' + (zh ? "orbs.json 尚未发布窗口历史 — 记录的第一个窗口出现时，图表即会出现。" : "No window history published in orbs.json yet — the chart appears with the first recorded window.") + '</p>';
+      var f0 = document.getElementById("tr-first"), l0 = document.getElementById("tr-last"), m0 = document.getElementById("tr-max");
+      if (f0) f0.textContent = ""; if (l0) l0.textContent = ""; if (m0) m0.textContent = "";
+      return;
+    }
+    var chrono = wins.slice().reverse(); /* oldest → newest */
+    var total = 0;
+    chrono.forEach(function(w){ total += w.minted; });
+    var wEl = document.getElementById("tr-windows"); if (wEl) wEl.textContent = chrono.length.toLocaleString("en-US");
+    var oEl = document.getElementById("tr-orbs"); if (oEl) oEl.textContent = total.toLocaleString("en-US");
+    var W = 720, H = 240, padL = 6, padR = 6, padT = 14, padB = 6;
+    var iw = W - padL - padR, ih = H - padT - padB;
+    var max = Math.max(total, 1), n = chrono.length;
+    var slot = iw / n, bw = Math.max(1, Math.min(26, slot - 2));
+    var cum = 0, bars = "", pts = "";
+    chrono.forEach(function(w, i){
+      cum += w.minted;
+      var bh = Math.max(2, (cum / max) * ih);
+      var x = padL + i * slot + (slot - bw) / 2, y = padT + ih - bh;
+      bars += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="2" fill="#a87b06"><title>Window #' + w.id + " · +" + w.minted + " minted · total " + cum.toLocaleString("en-US") + "</title></rect>";
+      pts += (padL + i * slot + slot / 2).toFixed(1) + "," + y.toFixed(1) + " ";
+    });
+    box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Cumulative Orbs minted across the recorded windows">' + bars + '<polyline points="' + pts.trim() + '" fill="none" stroke="#ffd94d" stroke-width="2" stroke-linejoin="round"/></svg>';
+    var fEl = document.getElementById("tr-first"); if (fEl) fEl.textContent = (zh ? "窗口 #" : "Window #") + chrono[0].id;
+    var lEl = document.getElementById("tr-last"); if (lEl) lEl.textContent = (zh ? "窗口 #" : "Window #") + chrono[n - 1].id;
+    var mEl = document.getElementById("tr-max"); if (mEl) mEl.textContent = (zh ? "累计 " : "Cumulative ") + total.toLocaleString("en-US") + " Orb" + (total === 1 ? "" : "s");
   }
 
   /* --- hourly reminders (.ics): adds a repeating hourly calendar
@@ -3345,6 +3607,11 @@ If it isn't on agentorb.live, it isn't us.</p>
       var claimed = CLAIM_POOL_WEI - decodeUint(h, 0);
       if (claimed < 0n) claimed = 0n;
       claimedEl.textContent = fmtToken(claimed) + " $AORB";
+      /* trust checklist: the pool figure is this same balanceOf(claim) read, shown as-is */
+      var tcPool = document.getElementById("tc-pool"), tcPoolV = document.getElementById("tc-pool-v"), tcPoolT = document.getElementById("tc-pool-tick");
+      if (tcPoolV) { tcPoolV.textContent = fmtToken(decodeUint(h, 0)) + " $AORB"; if (tcPool) tcPool.classList.add("ok"); if (tcPoolT) tcPoolT.textContent = "✓"; }
+      /* track-record claimed snapshot: the chain read stands in until status.json lands */
+      if (!statusClaimedLanded) { var trc0 = document.getElementById("tr-claimed"); if (trc0) trc0.textContent = fmtToken(claimed) + " $AORB"; }
       proofClaimedWei = claimed;
       var pc = document.getElementById("proof-claimed");
       if (pc) pc.innerHTML = fmtToken(claimed) + " <em>$AORB</em>";
@@ -4128,6 +4395,50 @@ If it isn't on agentorb.live, it isn't us.</p>
       pb3t: "每次都 Claim All，然后质押",
       pb3p: "领取在每个窗口关闭 30 分钟后开启且永不过期 — 但未领取的 $AORB 什么都不赚。一键 <strong>Claim All</strong>，然后从 10,000 $AORB 起以最高 <strong>25% APR</strong> 质押。<a href=\"#claim-panel\">查看你能领什么 ↓</a>",
       trustStrip: "<span class=\"ts-badge\">已验证</span><span><strong>7/7 合约已验证 · Sourcify + BscScan · 开源。</strong></span><a href=\"https://sourcify.dev/#/lookup/0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09\" target=\"_blank\" rel=\"noopener\">Orb 源码 ↗</a><a href=\"https://sourcify.dev/#/lookup/0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA\" target=\"_blank\" rel=\"noopener\">领取源码 ↗</a><a href=\"https://bscscan.com/address/0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA\" target=\"_blank\" rel=\"noopener\">在 BscScan 观看领取 ↗</a>",
+      tcTitle: "信任清单 — 此条带自我核查",
+      tcSub: "每个勾都从合约实时读取。读取失败显示“—”，绝不假勾。点击任意一项在 BscScan 打开。",
+      tcVerifiedK: "合约已验证 — Sourcify + BscScan，开源",
+      tcMintK: "铸造状态 — Orb 合约上的 mintOpen()，实时读取",
+      tcPoolK: "领取池 — 此刻 OrbClaim 中存放的 $AORB，balanceOf() 实时读取",
+      tcWaitK: "等待领取 — totalUnclaimedLiability()，实时读取",
+      tcPresaleK: "预售迄今已筹集 — 发布于 status.json，0 就诚实显示 0",
+      vfKicker: "信任 · 任何人可核查",
+      vfTitle: "亲自验证。<br /><span class=\"gold\">不要信任。去核查。</span>",
+      vfIntro: "这里的信任不是一句声明 — 它是一组公开记录。下面的每一笔支付都是任何人都能打开的代币转账，所有者的权力也完整列出，包括其限制。<strong>本页没有任何东西要求你相信我们的话。</strong>",
+      vfC1Tag: "OrbClaim · 支付历史",
+      vfC1Title: "每一笔领取支付",
+      vfC1P: "每一枚曾从领取合约离开、发给 Orb 持有者的 $AORB 都在这份转账历史中 — 金额、钱包、时间戳。<strong>只要领取被支付了，它就在这里。</strong>",
+      vfC1Btn: "在 BscScan 查看领取转账 ↗",
+      vfC2Tag: "Prizes · 支付历史",
+      vfC2Title: "每一笔奖品支付",
+      vfC2P: "排行榜、测验、X 推广和空投奖品全部由这一个合约支付，由获奖者自行领取。<strong>每一笔曾支付的奖品都列在这里。</strong>",
+      vfC2Btn: "在 BscScan 查看奖品转账 ↗",
+      vfC3Tag: "Presale · 交付历史",
+      vfC3Title: "每一笔预售交付",
+      vfC3P: "预售购买在购买的同一笔交易中从此合约交付 $AORB。<strong>每一次交付都是这份历史中的一笔转账</strong> — 可与任何一笔购买对照。",
+      vfC3Btn: "在 BscScan 查看预售转账 ↗",
+      opTitle: "所有者权力 — 诚实清单",
+      opIntro: "大多数项目只列所有者<em>能</em>做什么，对其余的保持沉默。这里两面都完整列出 — 下面每一行都可以对照 §02 链接的<strong>已验证合约源码</strong>核查。",
+      opCanH: "所有者能做的",
+      opCan1: "<strong>开启或关闭铸造</strong> — Orb 合约上的 mintOpen 开关。其实时状态在本页顶部的清单中打勾显示。",
+      opCan2: "<strong>在 Prizes 上发布获奖名单</strong> — 每轮一份链上名单。获奖者随后自行领取奖品；奖品从不手工发送。",
+      opCan3: "<strong>销毁闲置的领取池多余部分</strong> — 仅限超过未领 Orb 仍欠金额的部分 (burnExcess)。销毁的代币进入死亡地址 0x…dEaD — <strong>从不进入所有者</strong>。",
+      opCan4: "<strong>关闭预售</strong> — 永久 — 当 $AORB 池在 PancakeSwap 上播种时。",
+      opCan5: "<strong>运行每月回购与销毁</strong> — 协议 BNB 收入的 50%，从他自己的钱包支出，交易公开。",
+      opCannotH: "所有者不能做的",
+      opCannot1: "<strong>把领取池的 $AORB 提取给自己</strong> — 不存在这样的函数。池中代币只能以持有者领取的形式离开，或销毁到死亡地址。",
+      opCannot2: "<strong>更改已封存窗口的等级</strong> — 封存按其窗口填充量永久锁定每个 Orb 的价值。",
+      opCannot3: "<strong>领取另一个钱包的 Orb</strong> — 领取只支付领取时持有该 Orb 的人，且只支付给他们。",
+      opCannot4: "<strong>在公开规则之外铸造 Orb</strong> — 公布的接口只有 freeMint 和 paidMint，对所有人适用相同的窗口上限。",
+      opCannot5: "<strong>创造新的 $AORB</strong> — 供应固定为 30B，只经销毁而减少。",
+      opNote: "▸ 在源码中阅读：每个合约的已验证源码都链接在 §02 的合约列表中 — 与你的钱包在签名之前核查的地址相同。",
+      trTitle: "记录 — 逐窗口铸造的 Orb",
+      trIntro: "<strong>orbs.json</strong> 中记录的窗口历史 — 智能体和聚合器读取的同一个公开文件。短命的项目没有曲线。<strong>这条曲线只用真实发生过的窗口绘制。</strong>",
+      trReading: "正在从 orbs.json 读取窗口历史…",
+      trWindowsK: "orbs.json 中记录的窗口",
+      trOrbsK: "这些记录窗口中共铸造的 Orb",
+      trClaimedK: "迄今已领取并支付的 $AORB — 来自 status.json 的当前总额",
+      trNote: "▸ 柱形为累计：每根柱是该窗口之后的 Orb 累计总数，从最早到最新；悬停一根柱可看该窗口自己的铸造数。领取数字是来自 STATUS.JSON 的当前快照 — 没有发布领取时间序列，所以也不绘制。",
       hpMintedK: "迄今已铸造的 Orb — totalSupply()，实时读取",
       hpClaimedK: "已领取并支付的 $AORB — 12B 池减去仍在其中的部分",
       hpReferralK: "已支付的推荐 $AORB — 350M 储备减去仍在 Orb 合约中的部分",

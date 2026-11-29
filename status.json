@@ -1,0 +1,21 @@
+{
+  "updatedAt": "2026-11-29T06:47:31Z",
+  "minted": 524,
+  "claimed": 210000,
+  "referralPaid": 49000,
+  "unclaimedLiability": 4830000,
+  "currentWindow": 498870,
+  "currentWindowMinted": 24,
+  "currentWindowPaid": 0,
+  "presaleRaisedBNB": 0,
+  "totalSupply": 100000,
+  "contracts": {
+    "token": "0x44fEa5F7E302a9bf973E7DB3bD859CCDE9d1D229",
+    "nft": "0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09",
+    "claim": "0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA",
+    "presale": "0x55Db520c61A81257df61F443b533B4d5fb618465",
+    "staking": "0xcbfa65FD3cF8260Fe6DB1718617e62C1aEd8cf1E",
+    "checkin": "0x40a00C7E20D72543148B9e2E2FC4BE5eE98B20b2",
+    "prizes": "0x4AD15Cac575Ad5EF9aF02B55e0c2a80278BD560B"
+  }
+}

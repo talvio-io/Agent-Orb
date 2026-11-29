@@ -22,6 +22,11 @@ claimed counter):
   logs (topic0 0xddf252ad...) from the first mint onward, so owners of
   tokens above any cap stay visible and secondary transfers are honoured.
   The old code looped ownerOf(1..N) capped at 5,000 tokens.
+- Presale buyers are the distinct buyer addresses in the Presale
+  contract's Bought events (same LOG_START_BLOCK scan); the summed
+  bnbWei must equal totalRaised(). $AORB sold is raised x the fixed
+  200,000,000-per-BNB rate, so status.json carries presaleBuyers,
+  presaleRaisedBNB, presaleSoldAORB and the 15 BNB hardcap.
 """
 import json, os, shutil, subprocess, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -68,6 +73,17 @@ TRANSFER_TOPIC0 = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df52
 #   Claimed event per Orb with its $AORB payout as `value`, data field =
 #   abi-encoded (value, feeWei)).
 CLAIMED_TOPIC0 = "0x9cdcf2f7714cca3508c7f0110b04a90a80a3a8dd0e35de99689db74d28c5383e"
+# topic0 of AORBPresale.Bought(address,uint256,uint256):
+#   keccak256("Bought(address,uint256,uint256)") — verified against the
+#   Presale contract's Sourcify exact_match source (buy() emits one
+#   Bought event per purchase; buyer is indexed in topics[1], data field
+#   = abi-encoded (bnbWei, tokenAmount)). Distinct buyers are counted
+#   from these events; the summed bnbWei must equal totalRaised().
+BOUGHT_TOPIC0 = "0xa9a40dec7a304e5915d11358b968c1e8d365992abf20f82285d1df1b30c8e24c"
+# Presale rate: 1 BNB (1e18 wei) buys 200,000,000 $AORB (TOKENS_PER_WEI
+# in the Presale contract). Hardcap is therefore 3B / 200M = 15 BNB.
+PRESALE_TOKENS_PER_BNB = 200_000_000
+PRESALE_HARDCAP_BNB = 15
 ZERO_ADDR = "0x0000000000000000000000000000000000000000"
 # First Transfer in the NFT contract's history (mint of token #1) is at
 # block 136231327 (2026-11-28 12:34:21 UTC); no Transfer log exists before
@@ -236,6 +252,25 @@ def enumerate_owners_ownerof(nft, total):
         owner_tokens.setdefault(o, []).append(tid)
     return owner_tokens, owners
 
+def presale_buyers_from_events(logs):
+    """Distinct Bought buyers + total BNB raised from Presale logs.
+    buyer is topics[1]; data is abi-encoded (bnbWei, tokenAmount).
+    Returns (distinct_buyer_count, raised_wei, event_count)."""
+    buyers = set()
+    raised_wei = 0
+    n = 0
+    for log in logs:
+        topics = log.get("topics") or []
+        if len(topics) < 2:
+            continue
+        buyers.add("0x" + topics[1][-40:])
+        data = log.get("data") or "0x"
+        raw = bytes.fromhex(data[2:])
+        if len(raw) >= 32:
+            raised_wei += int.from_bytes(raw[0:32], "big")
+        n += 1
+    return len(buyers), raised_wei, n
+
 def claimed_from_events(logs):
     """Sum of Claimed.value over Claim-contract logs. Each Claimed event's
     data is abi-encoded (value, feeWei); value is the $AORB paid for that
@@ -336,6 +371,29 @@ def main():
         except Exception as e:
             print(f"Claimed-event scan failed, falling back to balance-derived "
                   f"claimed (a burnExcess would miscount that figure): {e}")
+    # --- Presale buyers: distinct Bought-event buyers on the Presale
+    # contract, same toBlock as the scans above. LOG_START_BLOCK predates
+    # the presale deployment (first NFT mint was 2026-11-28 12:34 UTC;
+    # the presale deployed later that day), so the scan covers the full
+    # presale history. The summed bnbWei must equal totalRaised(). ---
+    presale_addr = (mint.get("contracts") or {}).get("presale", "")
+    snapshot["presale_buyers"] = None
+    if to_block is not None and presale_addr:
+        try:
+            bought_logs = fetch_logs(presale_addr, [BOUGHT_TOPIC0],
+                                     LOG_START_BLOCK, to_block)
+            n_buyers, raised_ev, n_bought = presale_buyers_from_events(bought_logs)
+            snapshot["presale_buyers"] = n_buyers
+            snapshot["presale_bought_events"] = n_bought
+            if "raised_wei" in snapshot and raised_ev != snapshot["raised_wei"]:
+                print(f"WARNING: presale raised via Bought events ({raised_ev} wei) != "
+                      f"totalRaised() ({snapshot['raised_wei']} wei)")
+            else:
+                print(f"presale cross-check OK: {n_buyers} buyers, {n_bought} Bought "
+                      f"events, raised matches totalRaised()")
+        except Exception as e:
+            print(f"Bought-event scan failed, presaleBuyers omitted from "
+                  f"status.json: {e}")
     prev = {}
     if os.path.exists(ORBS_JSON):
         try:
@@ -498,6 +556,10 @@ def main():
         cur_paid = snapshot.get("cur_paid", 0)
         raised_wei = snapshot["raised_wei"]
         raised_bnb = raised_wei / TOKEN_DECIMALS
+        presale_buyers = snapshot.get("presale_buyers")
+        # $AORB sold = raised BNB x the fixed presale rate (200M per BNB).
+        # Exact integer math: raised_wei * 200,000,000 // 1e18.
+        presale_sold = raised_wei * PRESALE_TOKENS_PER_BNB // TOKEN_DECIMALS
         # "claimed" is the sum of Claimed-event payouts (see the event scan
         # above). It is burnExcess-proof: burnExcess() moves pool $AORB to
         # DEAD without emitting Claimed. Only if the event scan failed do
@@ -516,6 +578,9 @@ def main():
             "currentWindowMinted": cur_fill,
             "currentWindowPaid": cur_paid,
             "presaleRaisedBNB": int(raised_bnb) if raised_bnb == int(raised_bnb) else raised_bnb,
+            "presaleBuyers": presale_buyers,
+            "presaleSoldAORB": presale_sold,
+            "presaleHardcapBNB": PRESALE_HARDCAP_BNB,
             "totalSupply": 100000,
             "contracts": {
                 "token": token,
@@ -530,7 +595,8 @@ def main():
         with open(STATUS_JSON, "w") as f:
             json.dump(status, f, indent=2)
         print(f"status.json written: claimed={status['claimed']} referralPaid={status['referralPaid']} "
-              f"liability={liability} presaleRaisedBNB={status['presaleRaisedBNB']}")
+              f"liability={liability} presaleRaisedBNB={status['presaleRaisedBNB']} "
+              f"presaleBuyers={status['presaleBuyers']} presaleSoldAORB={status['presaleSoldAORB']}")
     except Exception as e:
         print(f"status.json skipped: {e}")
     return 0

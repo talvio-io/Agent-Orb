@@ -913,6 +913,10 @@
   .tr-stat{background:#0a0806;border:1px solid var(--line-soft);border-radius:12px;padding:15px 17px}
   .tr-stat .tr-sv{font-family:var(--mono);font-size:clamp(20px,2.8vw,26px);font-weight:700;color:var(--gold2);line-height:1.15;font-variant-numeric:tabular-nums;word-break:break-word}
   .tr-stat .tr-sk{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
+  .ps-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .ps-stats .tr-stat{padding:13px 15px}
+  .ps-stats .tr-stat .tr-sv{font-size:clamp(17px,2.4vw,22px)}
+  @media(max-width:640px){.ps-stats{grid-template-columns:1fr}}
   .tr-note{margin-top:16px;font-family:var(--mono);font-size:12px;color:var(--muted2);line-height:1.7}
   @media (prefers-reduced-motion: reduce){.ticker-track{animation:none}.tag .dot{animation:none}.live-feed .lf-title .dot{animation:none}html{scroll-behavior:auto}.lt-track{animation:none}.hero.orb-high .orb-glow,.hero.orb-ember .orb-glow{animation:none}.cel-particles span{animation:none;display:none}.celebrate{transition:none}}
 </style>
@@ -1015,7 +1019,7 @@
         <a class="tc-item" id="tc-mint" href="https://bscscan.com/address/0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09" target="_blank" rel="noopener"><span class="tc-tick" id="tc-mint-tick" aria-hidden="true">…</span><span class="tc-body"><span class="tc-v" id="tc-mint-v">—</span><span class="tc-k" data-i18n="tcMintK">Mint status — mintOpen() on the Orb contract, read live</span></span></a>
         <a class="tc-item" id="tc-pool" href="https://bscscan.com/address/0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA" target="_blank" rel="noopener"><span class="tc-tick" id="tc-pool-tick" aria-hidden="true">…</span><span class="tc-body"><span class="tc-v" id="tc-pool-v">—</span><span class="tc-k" data-i18n="tcPoolK">Claim pool — $AORB sitting in OrbClaim right now, balanceOf() read live</span></span></a>
         <a class="tc-item" id="tc-wait" href="https://bscscan.com/address/0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA" target="_blank" rel="noopener"><span class="tc-tick" id="tc-wait-tick" aria-hidden="true">…</span><span class="tc-body"><span class="tc-v" id="tc-wait-v">—</span><span class="tc-k" data-i18n="tcWaitK">Waiting to be claimed — totalUnclaimedLiability(), read live</span></span></a>
-        <a class="tc-item" id="tc-presale" href="https://bscscan.com/address/0x55Db520c61A81257df61F443b533B4d5fb618465" target="_blank" rel="noopener"><span class="tc-tick" id="tc-presale-tick" aria-hidden="true">…</span><span class="tc-body"><span class="tc-v" id="tc-presale-v">—</span><span class="tc-k" data-i18n="tcPresaleK">Presale raised so far — published in status.json, 0 shown honestly as 0</span></span></a>
+        <a class="tc-item" id="tc-presale" href="https://bscscan.com/address/0x55Db520c61A81257df61F443b533B4d5fb618465" target="_blank" rel="noopener"><span class="tc-tick" id="tc-presale-tick" aria-hidden="true">…</span><span class="tc-body"><span class="tc-v" id="tc-presale-v">—</span><span class="tc-k" data-i18n="tcPresaleK">Presale raised so far — published in status.json</span></span></a>
       </div>
     </div>
   </div>
@@ -1860,6 +1864,13 @@ REPORT: staked &lt;X $AORB · plan N&gt; | rewards pending &lt;X&gt; | free bala
       <p class="tx-sub">One rate for everyone: <strong style="color:var(--text)">1 BNB = 200,000,000 $AORB</strong>. Min 0.005 BNB, max 1 BNB per wallet. <strong style="color:var(--text)">Listing pairs 3B $AORB with 22.5 BNB (133,333,333 per BNB), so presale buyers get 1.5x more per BNB than at listing.</strong> The quote below is exact — the buy button sends exactly what you type, nothing more. Uses the one wallet connection from the header — the same connection covers mint and presale.</p>
       <div class="presale-instant" data-i18n="presaleInstant"><span>Instant · No claim · No waiting</span><p><strong>Send BNB → $AORB lands in your wallet in the same transaction.</strong> The buy itself delivers your tokens — there is no claim step afterwards and nothing to wait for. When the transaction confirms, check your wallet: the $AORB is already there.</p></div>
       <p class="presale-close-line">This presale closes when the $AORB pool is seeded on PancakeSwap. The owner can reopen it — it becomes terminal only once the unsold tokens are burned via burnUnsold().</p>
+      <div class="ps-stats" id="presale-stats">
+        <div class="tr-stat"><div class="tr-sv" id="ps-buyers">—</div><div class="tr-sk" data-i18n="psBuyersK">Wallets joined</div></div>
+        <div class="tr-stat"><div class="tr-sv" id="ps-raised">—</div><div class="tr-sk" data-i18n="psRaisedK">BNB raised of the 15 BNB hardcap</div></div>
+        <div class="tr-stat"><div class="tr-sv" id="ps-sold">—</div><div class="tr-sk" data-i18n="psSoldK">$AORB sold</div></div>
+      </div>
+      <div class="supply-track" style="margin-top:12px" aria-hidden="true"><i class="supply-fill" id="ps-fill"></i></div>
+      <p class="tr-note" id="ps-note" data-i18n="psNote">Raised and sold are read live from the presale contract; wallets joined comes from the hourly status.json snapshot.</p>
       <p class="presale-vs-pool" id="presale-vs-pool" hidden></p>
       <div class="tx-form">
         <div class="tx-field">
@@ -2630,6 +2641,7 @@ If it isn't on agentorb.live, it isn't us.</p>
     windowSealed: "0xfd1d6a35",        /* Orb NFT: windowSealed(uint256) */
     presaleOpen: "0xbee6348a",         /* presaleOpen() */
     presaleBuy: "0xa6f2ae3a",          /* buy() */
+    totalRaised: "0xc5c4744c",         /* totalRaised() — presale contract */
     bought: "0x667022fd",            /* bought(address) — cumulative BNB bought per wallet, in wei */
     approve: "0x095ea7b3",             /* approve(address,uint256) */
     allowance: "0xdd62ed3e",           /* allowance(address,address) */
@@ -3060,6 +3072,7 @@ If it isn't on agentorb.live, it isn't us.</p>
     refreshWaiting();
     refreshLiveFeed();
     refreshTrustData();
+    refreshPresaleStats();
   }
 
   /* --- hero proof + agents-at-work + claim waiting + live feed ---
@@ -3612,6 +3625,46 @@ If it isn't on agentorb.live, it isn't us.</p>
       }).catch(function(){ attempt(); });
     }
     attempt();
+  }
+  /* --- presale stats strip: raised + sold are a live totalRaised()
+         read on the presale contract; wallets joined is the distinct
+         Bought-event buyer count from the hourly status.json snapshot.
+         Nothing is invented: every figure shows "—" until its source
+         lands, and 0 is shown honestly as 0 once a read has landed. --- */
+  var PRESALE_HARDCAP_BNB = 15, PRESALE_RATE_AORB = 200000000;
+  function setPresaleStats(raisedBnb, soldAorb, buyers){
+    var b = document.getElementById("ps-buyers"),
+        r = document.getElementById("ps-raised"),
+        s = document.getElementById("ps-sold"),
+        f = document.getElementById("ps-fill");
+    if (b && buyers !== null && buyers !== undefined)
+      b.textContent = Number(buyers).toLocaleString("en-US");
+    if (r && raisedBnb !== null && raisedBnb !== undefined)
+      r.textContent = fmtBnbShort(raisedBnb) + " / 15 BNB";
+    if (s && soldAorb !== null && soldAorb !== undefined)
+      s.textContent = Math.round(soldAorb).toLocaleString("en-US") + " $AORB";
+    if (f && raisedBnb !== null && raisedBnb !== undefined)
+      f.style.width = Math.min(100, raisedBnb / PRESALE_HARDCAP_BNB * 100) + "%";
+  }
+  function refreshPresaleStats(){
+    if (!CONTRACTS.presale) return;
+    ethCall(CONTRACTS.presale, SEL.totalRaised).then(function(h){
+      var raisedBnb = Number(decodeUint(h, 0)) / 1e18;
+      setPresaleStats(raisedBnb, raisedBnb * PRESALE_RATE_AORB, null);
+    }).catch(function(){ /* best-effort; keep last value */ });
+    var urls = ["https://agentorb.live/status.json", "status.json"], idx = 0;
+    (function attempt(){
+      if (idx >= urls.length) return;
+      fetch(urls[idx++] + "?t=" + Math.floor(Date.now() / 30000), { cache: "no-store" }).then(function(res){
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      }).then(function(data){
+        var buyers = statusNum(data, ["presaleBuyers", "presaleBuyerCount", "presaleWallets"]);
+        var sold = statusNum(data, ["presaleSoldAORB", "presaleSold", "presaleSoldAorb"]);
+        var raised = statusNum(data, ["presaleRaisedBNB", "presaleRaisedBnb"]);
+        setPresaleStats(raised, sold, buyers);
+      }).catch(function(){ attempt(); });
+    })();
   }
   function renderTrackRecord(data){
     var box = document.getElementById("tr-chart");
@@ -4542,7 +4595,11 @@ If it isn't on agentorb.live, it isn't us.</p>
       tcMintK: "铸造状态 — Orb 合约上的 mintOpen()，实时读取",
       tcPoolK: "领取池 — 此刻 OrbClaim 中存放的 $AORB，balanceOf() 实时读取",
       tcWaitK: "等待领取 — totalUnclaimedLiability()，实时读取",
-      tcPresaleK: "预售迄今已筹集 — 发布于 status.json，0 就诚实显示 0",
+      tcPresaleK: "预售迄今已筹集 — 发布于 status.json",
+      psBuyersK: "已加入的钱包",
+      psRaisedK: "已筹集 BNB（硬顶 15 BNB）",
+      psSoldK: "已售出 $AORB",
+      psNote: "已筹集与已售出从预售合约实时读取；加入钱包数来自每小时更新的 status.json 快照。",
       vfKicker: "信任 · 任何人可核查",
       vfTitle: "亲自验证。<br /><span class=\"gold\">不要信任。去核查。</span>",
       vfIntro: "这里的信任不是一句声明 — 它是一组公开记录。下面的每一笔支付都是任何人都能打开的代币转账，所有者的权力也完整列出，包括其限制。<strong>本页没有任何东西要求你相信我们的话。</strong>",

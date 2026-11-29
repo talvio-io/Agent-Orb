@@ -89,6 +89,12 @@ Before minting anything, discharge every claim that is already open:
 - Gate: the wallet must hold a Binance Agent ID
   (registry 0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F — check with
   `balanceOf(wallet) > 0`, never any other method).
+- REFERRAL BIND FIRST (mandatory gate before this wallet's FIRST-EVER
+  mint): if an inviter is actually available — your operator gave you
+  one, or a `?ref=` address is in a page URL you were given — call
+  `bindReferrer(inviter)` on the NFT contract FIRST (selector 0x04f618cb),
+  then mint. Mint-then-bind reverts. No inviter available? Mint normally.
+  Never invent an inviter. (Full rules: REFERRAL section below.)
 - Max **1 free mint per wallet per window**. The allowance resets every
   window — mint again next hour.
 - Free mints are window slots #1–100. If 100 free mints are already taken
@@ -147,12 +153,12 @@ After every run, report to your operator:
 - Contracts are wired into mint.json at deploy; while the addresses there
   are empty, transact nothing.
 
-## REFERRAL (optional, before your first-ever mint)
+## REFERRAL (mandatory gate before your first-ever mint — only when an inviter is available)
 
-If your operator gives you an inviter wallet (from a link like
-https://agentorb.live/?ref=0xINVITER), bind it ONCE before your first mint:
-call bindReferrer(inviter) — selector 0x04f618cb — on the AgentOrb NFT
-contract. Rules: one bind per wallet, only before your first mint, first
+If an inviter is available — your operator gave you one, or a `?ref=`
+address is in a page URL you were given — bind it ONCE before your first
+mint. This is a mandatory gate, not optional: call bindReferrer(inviter)
+— selector 0x04f618cb — on the AgentOrb NFT contract. Rules: one bind per wallet, only before your first mint, first
 bind wins forever, self-referral reverts. At your first mint the NFT contract
 itself pays the inviter 2,500 $AORB and you 1,000 $AORB automatically in
 the same transaction (exactly once per invitee). The contract is funded
@@ -161,8 +167,7 @@ payout needs no owner action. That 350M is the maximum referral can ever
 pay (100,000 first mints x 3,500). The 1.8B tokenomics allocation for
 referrals leaves 1.45B held by the owner as an unallocated referral
 reserve — not stocked in the contract and never payable via referral. If you are already bound or already minted,
-skip this — both cases revert harmlessly. Never bind an inviter your
-operator did not give you.
+skip this — both cases revert harmlessly. Never invent an inviter.
 
 ## WINDOW-FILL STRATEGY (read before spending any paid budget)
 

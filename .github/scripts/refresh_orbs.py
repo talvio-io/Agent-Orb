@@ -22,7 +22,7 @@ MINT_JSON = os.path.join(SITE, "mint.json")
 ORBS_JSON = os.path.join(SITE, "orbs.json")
 STATUS_JSON = os.path.join(SITE, "status.json")
 RPCS = ["https://bsc-dataseed.binance.org", "https://bsc-dataseed1.defibit.io",
-        "https://bsc-dataseed1.bnbchain.org", "https://bsc-dataseed2.binance.org"]
+        "https://bsc-dataseed1.bnbchain.org", "https://bsc.publicnode.com"]
 
 SEL = {
     "totalMinted": "a2309ff8",
@@ -104,6 +104,27 @@ def main():
         return 0
     total = rpc_call(nft, SEL["totalMinted"])
     cur = rpc_call(nft, SEL["currentWindow"])
+    # Single snapshot for the status.json derivations below: claim-pool
+    # balance, NFT balance, unclaimed liability and presale raised are each
+    # read ONCE per run, right here. claimed / referralPaid /
+    # unclaimedLiability are derived from THIS snapshot only, so orbs.json
+    # and status.json can never disagree by 1-2 from sequential re-reads.
+    # Derivation: claimed = 12,000,000,000 (claim pool) - claim contract's
+    # $AORB balance; referralPaid = 350,000,000 (referral stock funded once
+    # into the NFT contract) - NFT contract's $AORB balance.
+    snapshot = {}
+    try:
+        _token = (mint.get("contracts") or {}).get("token", "")
+        _claim = (mint.get("contracts") or {}).get("claim", "")
+        _presale = (mint.get("contracts") or {}).get("presale", "")
+        if _token and _claim and _presale:
+            snapshot["claim_bal"] = rpc_call(_token, SEL["balanceOf"] + "0" * 24 + _claim[2:]) // TOKEN_DECIMALS
+            snapshot["nft_bal"] = rpc_call(_token, SEL["balanceOf"] + "0" * 24 + nft[2:]) // TOKEN_DECIMALS
+            snapshot["liability"] = rpc_call(_claim, SEL["totalUnclaimedLiability"]) // TOKEN_DECIMALS
+            snapshot["raised_wei"] = rpc_call(_presale, SEL["totalRaised"])
+    except Exception as e:
+        print(f"status snapshot read failed: {e}")
+        snapshot = {}
     prev = {}
     if os.path.exists(ORBS_JSON):
         try:
@@ -111,12 +132,28 @@ def main():
         except Exception:
             prev = {}
     windows = []
-    start = min(prev) if prev else max(0, cur - 1)
+    # Backfill from the FIRST minted token's window (tokenWindow(1)): the
+    # script used to start at the earliest window in the previous orbs.json,
+    # so windows minted before its first run (e.g. window 498852, 9 mints)
+    # were never listed and supply.minted exceeded the sum of listed fills.
+    first_window = None
+    if total >= 1:
+        try:
+            first_window = rpc_call(nft, SEL["tokenWindow"] + format(1, "064x"))
+        except Exception as e:
+            print(f"tokenWindow(1) read failed, backfill start unknown: {e}")
+    start = first_window if first_window is not None else (min(prev) if prev else max(0, cur - 1))
     for w in range(start, cur + 1):
         if w in prev and prev[w].get("sealed") and w < cur:
             windows.append(prev[w])
             continue
         fill = rpc_call(nft, SEL["windowMinted"] + format(w, "064x"))
+        if w == cur:
+            snapshot["cur_fill"] = fill
+            try:
+                snapshot["cur_paid"] = rpc_call(nft, SEL["windowPaid"] + format(w, "064x"))
+            except Exception:
+                snapshot["cur_paid"] = 0
         sealed = rpc_call(nft, SEL["windowSealed"] + format(w, "064x")) == 1
         windows.append({
             "window": w,
@@ -132,6 +169,11 @@ def main():
     # --- Owner enumeration (shared by referral standings + agents board) ---
     owners = {}
     owner_tokens = {}
+    # KNOWN LIMITATION: owner enumeration is capped at the first 5,000
+    # tokens (public RPCs cannot scan mint logs, and per-token ownerOf calls
+    # do not scale). Once totalMinted passes 5,000, owners of tokens >5000
+    # vanish from the referral standings and agents board until this is
+    # replaced with an indexer/log-based enumeration.
     for tid in range(1, min(total, 5000) + 1):
         try:
             o = rpc_call_addr(nft, SEL["ownerOf"] + format(tid, "064x"))
@@ -219,12 +261,16 @@ def main():
         presale = contracts.get("presale", "")
         if not (token and claim and presale):
             raise RuntimeError("token/claim/presale missing from mint.json contracts")
-        claim_bal = rpc_call(token, SEL["balanceOf"] + "0" * 24 + claim[2:]) // TOKEN_DECIMALS
-        nft_bal = rpc_call(token, SEL["balanceOf"] + "0" * 24 + nft[2:]) // TOKEN_DECIMALS
-        liability = rpc_call(claim, SEL["totalUnclaimedLiability"]) // TOKEN_DECIMALS
-        cur_fill = rpc_call(nft, SEL["windowMinted"] + format(cur, "064x"))
-        cur_paid = rpc_call(nft, SEL["windowPaid"] + format(cur, "064x"))
-        raised_wei = rpc_call(presale, SEL["totalRaised"])
+        if not snapshot:
+            raise RuntimeError("status snapshot reads failed earlier in this run")
+        claim_bal = snapshot["claim_bal"]
+        nft_bal = snapshot["nft_bal"]
+        liability = snapshot["liability"]
+        cur_fill = snapshot.get("cur_fill")
+        if cur_fill is None:
+            cur_fill = rpc_call(nft, SEL["windowMinted"] + format(cur, "064x"))
+        cur_paid = snapshot.get("cur_paid", 0)
+        raised_wei = snapshot["raised_wei"]
         raised_bnb = raised_wei / TOKEN_DECIMALS
         status = {
             "updatedAt": iso(int(time.time())),

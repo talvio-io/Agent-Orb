@@ -1919,7 +1919,7 @@ REPORT: staked &lt;X $AORB · plan N&gt; | rewards pending &lt;X&gt; | free bala
       <div class="tx-form">
         <div class="tx-field">
           <label for="presale-amount">Amount in BNB (0.005 – 1)</label>
-          <input id="presale-amount" type="number" min="0.005" max="1" step="0.005" value="0.005" inputmode="decimal" />
+          <input id="presale-amount" type="text" inputmode="decimal" value="0.005" autocomplete="off" data-step="0.005" />
         </div>
         <div class="tx-total"><span class="tk2">You receive</span><span class="tv2" id="presale-out">1,000,000 $AORB</span></div>
         <p class="tx-note" id="presale-allowance">Connect a wallet to see how much of your 1 BNB per-wallet allowance remains.</p>
@@ -4501,14 +4501,28 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
     var parts = String(str).split("."), whole = parts[0] || "0", frac = (parts[1] || "").padEnd(18, "0").slice(0, 18);
     return BigInt(whole) * 1000000000000000000n + BigInt(frac || "0");
   }
-  /* BUG 3 (2026-11-30): the presale input is a 0.005-step BNB amount.
-     Some phone browsers store the stepped value as float32, so the
-     field showed 0.004999999888241291 for 0.005 — and bnbToWei() then
-     parsed it as 4,999,999,888,241,291 wei, BELOW the 0.005 BNB
-     minimum, so a correct buy could be rejected. Snap the field to
-     the nearest 0.005 step (3 decimals, exact) on change/blur and
-     right before any read; calcPresale rounds the same way for its
-     $AORB math so the preview never shows a float artifact either. */
+  /* BUG 3 (2026-11-30, root cause found by rendered testing): the presale
+     input MUST NOT be type="number" with a decimal step. In the cloud
+     browser and the Android in-app browser the field's rendered value was
+     "0.004999999888241291" — exactly 0.005 stored as float32 — at first
+     paint, +30s and +60s, even though normPresaleAmount() runs on load
+     and writes "0.005". No page JS produces that string (verified: the
+     only write to this field is normPresaleAmount, and a bare
+     <input type="number" step="0.005" value="0.005"> plus the full page
+     both read back clean "0.005" in headless Chromium 159). The artifact
+     comes from those browsers' own number-input step pipeline, which
+     re-derives the stored value through single-precision float — so every
+     JS write of "0.005" gets re-mangled and no amount of JS normalization
+     can fix the rendered value. Fix: type="text" + inputmode="decimal"
+     (decimal keyboard on phones is kept). A text input's value is a
+     verbatim string in every browser — no numeric pipeline can mangle it.
+     Min 0.005 / max 1 BNB are enforced in JS (buy handler, wei checks);
+     normPresaleAmount() below still snaps any typed/pasted value to the
+     nearest 0.005 step (3 decimals, exact) on change/blur and right
+     before any read, so bnbToWei() can never see the float32 artifact —
+     which parsed as 4,999,999,888,241,291 wei, BELOW the 0.005 BNB
+     minimum, so a correct buy could be rejected. calcPresale rounds the
+     same way for its $AORB math so the preview never shows an artifact. */
   function normPresaleAmount(){
     if (!presaleAmount) return 0;
     var v = parseFloat(presaleAmount.value);

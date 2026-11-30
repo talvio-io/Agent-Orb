@@ -4,6 +4,13 @@ name: Refresh orbs.json
 # and on manual dispatch. Contracts are deployed and live on BNB Chain.
 # This workflow refreshes orbs.json and status.json every 5 minutes from
 # on-chain reads.
+#
+# Push is race-proof: every attempt starts from a fresh origin/main,
+# regenerates the files from chain, then pushes. If main moved while the
+# script ran, the push fails fast and the loop retries from fresh main.
+# (The old commit -> pull --rebase -> push flow died on merge conflicts
+# whenever a commit landed mid-run, e.g. runs #14/#17/#18 on 30 Nov 2026,
+# and the schedule then went silent.)
 on:
   schedule:
     - cron: "*/5 * * * *"
@@ -11,6 +18,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: orbs-refresh
+  cancel-in-progress: false
 
 jobs:
   refresh:
@@ -21,16 +32,25 @@ jobs:
         with:
           python-version: "3.12"
       - name: Refresh orbs.json
-        run: python3 .github/scripts/refresh_orbs.py
-      - name: Commit if changed
         run: |
-          if ! git diff --quiet -- orbs.json status.json .github/scripts/refresh_state.json; then
-            git config user.name "agentorb-orbs-bot"
-            git config user.email "orbs-bot@users.noreply.github.com"
+          set -e
+          git config user.name "agentorb-orbs-bot"
+          git config user.email "orbs-bot@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 .github/scripts/refresh_orbs.py
+            if git diff --quiet -- orbs.json status.json .github/scripts/refresh_state.json; then
+              echo "orbs.json unchanged"
+              exit 0
+            fi
             git add orbs.json status.json .github/scripts/refresh_state.json
             git commit -m "orbs.json + status.json: 5-min window refresh"
-              git pull --rebase origin main
-              git push || (git pull --rebase origin main && git push)
-          else
-            echo "orbs.json unchanged"
-          fi
+            if git push; then
+              echo "pushed on attempt $attempt"
+              exit 0
+            fi
+            echo "push failed (main moved), retrying..."
+          done
+          echo "FAILED to push after 3 attempts" >&2
+          exit 1

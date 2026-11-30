@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "lastBlock": 136596853,
-  "updatedAt": "2026-11-30T10:20:03Z",
+  "lastBlock": 136597523,
+  "updatedAt": "2026-11-30T10:25:11Z",
   "claimedWei": 720000000000000000000000,
   "claimedEventCount": 72,
   "presaleRaisedWei": 10300000000000000,
@@ -10,7 +10,7 @@
     "0x94e4bdfc383396767d6ffa5bf34f283b219d0fbd"
   ],
   "presaleBoughtCount": 2,
-  "mintCount": 2050,
+  "mintCount": 2053,
   "tokenOwner": {
     "1": "0x7d42ffafdb1357854c81b6f83abc9edee98ed6ca",
     "2": "0xd323c01dca52e772541d4f629ca075302a7676b4",
@@ -2061,7 +2061,10 @@
     "2047": "0xc715cd64b3c6bc3c5a34ff84752d3b62c781e9ea",
     "2048": "0x2218ccaa4742e976d91c582f89c25d427bd7a46a",
     "2049": "0xbeca28b230e53f061821dbcbe96438e763744390",
-    "2050": "0x63379f6491c5ef5df254e6214e5dfee93929aa9d"
+    "2050": "0x63379f6491c5ef5df254e6214e5dfee93929aa9d",
+    "2051": "0x45fcc7adac8a1d38e29129fedb2c6c27cc4260b8",
+    "2052": "0x2b7b0dc5433edaa474696afdbc801ce17d28ba0a",
+    "2053": "0x5ac28eef3f4d6e01f2703576c7e98fe66b4cde61"
   },
   "tokenWindow": {
     "1": 498852,
@@ -4113,7 +4116,10 @@
     "2044": 498898,
     "2048": 498898,
     "2049": 498898,
-    "2050": 498898
+    "2050": 498898,
+    "2051": 498898,
+    "2052": 498898,
+    "2053": 498898
   },
   "recentJoins": [
     {

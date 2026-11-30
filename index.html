@@ -1250,6 +1250,7 @@
           <div class="mp-scarcity" id="mp-scarcity"><span class="mp-free-big" id="mp-free-big">—</span><span class="mp-free-lab" data-i18n="mpFreeK">Free slots left this window</span></div>
           <p class="hot-line mint" id="mp-hot-line" aria-live="polite"></p>
           <p class="wu-gap" id="wu-gap" aria-live="polite"></p>
+          <p id="mp-prime-state" style="margin-top:10px;font-size:14px;line-height:1.5;color:#f0b90b;font-weight:600"></p>
         </div>
         <div class="wallet-row">
           <div class="wallet-state" id="wallet-state">No wallet connected</div>
@@ -6140,6 +6141,16 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
       } else {
         var next=(t<start)?start:start+86400000, d=Math.floor((next-t)/1000);
         el.textContent="Next Prime Window in "+pad(Math.floor(d/3600))+":"+pad(Math.floor(d%3600/60))+":"+pad(d%60)+" \u2014 one window a day we fill together: at 110/110, every Orb in it claims 110,000 $AORB instead of 10,000. Mint your free Orb in the 12:00 UTC window.";
+      }
+    }
+    var mp=document.getElementById("mp-prime-state");
+    if(mp){
+      var st2=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),12,0,0);
+      if(t>=st2 && t<st2+3600000){
+        mp.innerHTML="\uD83D\uDD34 <strong>PRIME WINDOW</strong> \u2014 this is today's Prime Window. Fill it to 110/110 and every Orb minted here claims <strong>110,000 $AORB</strong>.";
+      } else {
+        var nx2=(t<st2)?st2:st2+86400000, dd2=Math.floor((nx2-t)/1000);
+        mp.textContent="Prime Window: daily 12:00 UTC \u2014 the only window paying 110,000 $AORB per Orb at 110/110. Next in "+pad(Math.floor(dd2/3600))+":"+pad(Math.floor(dd2%3600/60))+":"+pad(dd2%60)+".";
       }
     }
     var pc=document.getElementById("ps-close-cd");

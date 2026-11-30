@@ -94,10 +94,11 @@ budget: NONE, and only in the 12:00 UTC window.
 Check-in once per UTC day. Report after every run. Stop only when I say stop.
 ```
 
-ClawHub: `mint-agent-orb` v1.0.0 — PUBLIC by @pokemontownss
+ClawHub: `mint-agent-orb` v1.0.0 — PUBLIC by @pokemontownss;
+v1.0.1 (Prime Window patch) submitted 30 Nov 2026 under BOTH
+@pokemontownss and @talvio-io — pending security scan
 https://clawhub.ai/pokemontownss/skills/mint-agent-orb
-and submitted 30 Nov 2026 by @talvio-io (the project's own account;
-listing appears once its security scan passes)
+https://clawhub.ai/talvio-io/skills/mint-agent-orb
 https://clawhub.ai/talvio-io/skills/mint-agent-orb
 
 Agent mirror (here.now): https://vast-lichen-2s7a.here.now/

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AgentOrb orbs.json refresh — stdlib only.
+"""AgentOrb orbs.json refresh — stdlib only. INCREMENTAL (2026-11-30).
 
 Reads the NFT address from mint.json (same repo). If no address is wired,
 leaves orbs.json untouched and exits 0. Otherwise queries a
@@ -7,6 +7,64 @@ public BSC RPC for totalMinted / currentWindow / per-window fill + seal
 state and rewrites orbs.json with the window ledger, referral standings,
 an agents leaderboard (top holders + windows played, from tokenWindow), and
 a machine-readable status.json snapshot.
+
+INCREMENTAL SCAN (new in this revision)
+---------------------------------------
+The previous version replayed the full Transfer/Claimed/Bought log history
+(~330k blocks, ~35 min per run) on EVERY run. This version persists its
+position and its event-derived aggregates in refresh_state.json (same
+directory as this script, committed in the repo) and scans ONLY the blocks
+since the last run:
+
+  refresh_state.json: {
+    "version": 1,
+    "lastBlock": <last block scanned>,
+    "updatedAt": "<iso>",
+    "claimedWei": <sum of Claimed.value in wei>,
+    "claimedEventCount": <n>,
+    "presaleRaisedWei": <sum of Bought.bnbWei>,
+    "presaleBuyers": [<buyer addresses>],
+    "presaleBoughtCount": <n>,
+    "mintCount": <n>,
+    "tokenOwner": {"<tokenId>": "<wallet>"},   # current owner per token
+    "tokenWindow": {"<tokenId>": <window>},    # mint window per token
+    "recentJoins": [<last 5 buys, with blockTime>]
+  }
+
+Each run: read latest block, fetch the three log filters over
+(lastBlock, latest] only, merge the new logs into the cached aggregates,
+re-read only the cheap live values (totalMinted, currentWindow, window
+fills for the open/recent windows, snapshot balances, referral counts for
+current owners in parallel, tokenWindow ONLY for newly minted tokens) and
+rewrite orbs.json / status.json / refresh_state.json. A normal hourly run
+covers ~1-2k new blocks and finishes in seconds to a few minutes.
+
+FULL-SCAN FALLBACK — the full-chain scan from LOG_START_BLOCK runs ONLY when:
+  * refresh_state.json is missing, unreadable, wrong version, or lacks
+    lastBlock / the aggregate maps, or lastBlock is ahead of the chain head
+    (reorg / corrupt state), or
+  * an incremental consistency check fails (see below).
+The fallback rebuilds every aggregate from scratch and rewrites the state
+file, so the NEXT run is incremental again.
+
+CONSISTENCY CHECKS (kept from the previous version, plus one):
+  * mint logs / tokenOwner map must number exactly totalMinted and cover
+    tokenIds 1..totalMinted;
+  * sum of listed window fills must equal totalMinted;
+  * presale Bought-event sum must equal totalRaised();
+  * claimed via Claimed events must equal 12B - claim-pool $AORB balance
+    (warn-only: a future burnExcess() would legitimately break it, and the
+    event figure stays authoritative).
+The first three compare the aggregates against totalMinted/totalRaised
+pinned AT toBlock (eth_call with a block number), not against a fresh
+"latest" read: the aggregates describe the chain exactly at toBlock, and
+a "latest" read taken after a long scan already includes newer mints.
+On an incremental failure of the first three, the run redoes a full scan
+once; if the full scan still disagrees it warns loudly and proceeds with
+the fresh full-scan figures (never 0, never a stale value).
+
+On any single live-read failure the affected status.json field is written
+as null — never 0 and never a stale value.
 
 Event-based derivations (no per-token ownerOf cap, no balance-derived
 claimed counter):
@@ -27,6 +85,10 @@ claimed counter):
   bnbWei must equal totalRaised(). $AORB sold is raised x the fixed
   200,000,000-per-BNB rate, so status.json carries presaleBuyers,
   presaleRaisedBNB, presaleSoldAORB and the 15 BNB hardcap.
+- status.json also carries "recentJoins": the last 5 Bought events
+  (buyer, bnbAmount in BNB, aorbAmount whole $AORB, blockNumber, blockTime
+  ISO UTC, txHash), newest first. Block times come from eth_getBlockByNumber
+  for the buy blocks only. Only real buys are ever listed.
 """
 import json, os, shutil, subprocess, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -42,6 +104,8 @@ else:
 MINT_JSON = os.path.join(SITE, "mint.json")
 ORBS_JSON = os.path.join(SITE, "orbs.json")
 STATUS_JSON = os.path.join(SITE, "status.json")
+STATE_JSON = os.path.join(SCRIPT_DIR, "refresh_state.json")
+STATE_VERSION = 1
 RPCS = ["https://bsc-dataseed.binance.org", "https://bsc-dataseed1.defibit.io",
         "https://bsc-dataseed1.bnbchain.org", "https://bsc.publicnode.com"]
 
@@ -66,6 +130,7 @@ SEL = {
 TOKEN_DECIMALS = 10 ** 18
 CLAIM_POOL_AORB = 12_000_000_000
 REFERRAL_STOCK_AORB = 350_000_000
+RECENT_JOINS_KEEP = 5
 
 # --- eth_getLogs event scan -----------------------------------------------
 # topic0 of ERC721/ERC20 Transfer(address,address,uint256):
@@ -106,6 +171,10 @@ LOG_START_BLOCK = 136_230_000
 # ORBS_LOG_CHUNK if a runner proves a bigger chunk is faster there.
 LOG_CHUNK_BLOCKS = int(os.environ.get("ORBS_LOG_CHUNK", "1000"))
 LOG_WORKERS = int(os.environ.get("ORBS_LOG_WORKERS", "8"))
+# Parallel eth_call workers (tokenWindow / referralCount / window fills).
+# The old code did these sequentially — ~1,600 tokenWindow calls alone
+# were a large share of the ~35 min runtime. Override with ORBS_CALL_WORKERS.
+CALL_WORKERS = int(os.environ.get("ORBS_CALL_WORKERS", "16"))
 # Log RPCs: 48.club first — it is the one proven to serve topic-filtered
 # 5,000-block ranges from this network — then the generic list.
 LOG_RPCS = ["https://rpc-bsc.48.club"] + RPCS
@@ -138,6 +207,27 @@ def rpc_call(to, data):
     if res in (None, "0x"):
         raise RuntimeError("eth_call: empty result")
     return int(res, 16)
+
+def rpc_call_block(to, data, block_number):
+    """eth_call pinned at one block (hex block number as the block param).
+    Used by the consistency checks: the event aggregates describe the
+    chain exactly at toBlock, so they must be compared against
+    totalMinted/totalRaised AT toBlock — comparing them against a fresh
+    "latest" read instead is a race (mints/buys landing during the ~30
+    min full scan would look like a scan inconsistency and trigger a
+    pointless full rescan on every incremental run)."""
+    res = rpc_raw("eth_call", [{"to": to, "data": "0x" + data},
+                               hex(block_number)])
+    if res in (None, "0x"):
+        raise RuntimeError("eth_call @block: empty result")
+    return int(res, 16)
+
+def block_timestamp_iso(block_number):
+    """Block timestamp for one block, as ISO UTC. Only used for the few
+    recent-Joins buy blocks, never for a range."""
+    res = rpc_raw("eth_getBlockByNumber", [hex(block_number), False])
+    ts = int(res["timestamp"], 16)
+    return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 class LogRpcError(RuntimeError):
     def __init__(self, msg, range_limited=False):
@@ -199,7 +289,9 @@ def _fetch_chunk(address, topics, frm, to):
 def fetch_logs(address, topics, from_block, to_block):
     """All logs for one (address, topics) filter over [from_block,
     to_block], fetched in LOG_CHUNK_BLOCKS chunks in parallel and
-    returned sorted by (blockNumber, logIndex)."""
+    returned sorted by (blockNumber, logIndex). Empty range -> []."""
+    if from_block > to_block:
+        return []
     chunks = []
     frm = from_block
     while frm <= to_block:
@@ -217,6 +309,65 @@ def fetch_logs(address, topics, from_block, to_block):
 
 def latest_block():
     return int(rpc_raw("eth_blockNumber", []), 16)
+
+# --- incremental state ----------------------------------------------------
+def empty_state():
+    return {
+        "version": STATE_VERSION,
+        "lastBlock": None,
+        "updatedAt": None,
+        "claimedWei": 0,
+        "claimedEventCount": 0,
+        "presaleRaisedWei": 0,
+        "presaleBuyers": [],
+        "presaleBoughtCount": 0,
+        "mintCount": 0,
+        "tokenOwner": {},
+        "tokenWindow": {},
+        "recentJoins": [],
+    }
+
+def load_state():
+    """Validated incremental state, or None (caller falls back to a full
+    scan). Any structural problem -> None, never a half-loaded state."""
+    try:
+        with open(STATE_JSON) as f:
+            st = json.load(f)
+    except Exception as e:
+        print(f"no usable refresh_state.json ({e}) — full scan fallback")
+        return None
+    try:
+        if st.get("version") != STATE_VERSION:
+            print(f"refresh_state.json version {st.get('version')} != {STATE_VERSION} — full scan fallback")
+            return None
+        if not isinstance(st.get("lastBlock"), int):
+            print("refresh_state.json has no lastBlock — full scan fallback")
+            return None
+        for k in ("tokenOwner", "tokenWindow"):
+            if not isinstance(st.get(k), dict):
+                print(f"refresh_state.json missing {k} map — full scan fallback")
+                return None
+        for k in ("claimedWei", "claimedEventCount", "presaleRaisedWei",
+                  "presaleBoughtCount", "mintCount"):
+            if not isinstance(st.get(k), int):
+                print(f"refresh_state.json bad {k} — full scan fallback")
+                return None
+        if not isinstance(st.get("presaleBuyers"), list):
+            print("refresh_state.json bad presaleBuyers — full scan fallback")
+            return None
+        if not isinstance(st.get("recentJoins"), list):
+            st["recentJoins"] = []
+        return st
+    except Exception as e:
+        print(f"refresh_state.json failed validation ({e}) — full scan fallback")
+        return None
+
+def save_state(st):
+    st["updatedAt"] = datetime.fromtimestamp(time.time(), tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    tmp = STATE_JSON + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(st, f, indent=2)
+    os.replace(tmp, STATE_JSON)
 
 def owners_from_transfer_logs(logs):
     """Replay ERC721 Transfer logs into {wallet: [tokenIds]} + mint count.
@@ -257,29 +408,10 @@ def enumerate_owners_ownerof(nft, total):
         owner_tokens.setdefault(o, []).append(tid)
     return owner_tokens, owners
 
-def presale_buyers_from_events(logs):
-    """Distinct Bought buyers + total BNB raised from Presale logs.
-    buyer is topics[1]; data is abi-encoded (bnbWei, tokenAmount).
-    Returns (distinct_buyer_count, raised_wei, event_count)."""
-    buyers = set()
-    raised_wei = 0
-    n = 0
-    for log in logs:
-        topics = log.get("topics") or []
-        if len(topics) < 2:
-            continue
-        buyers.add("0x" + topics[1][-40:])
-        data = log.get("data") or "0x"
-        raw = bytes.fromhex(data[2:])
-        if len(raw) >= 32:
-            raised_wei += int.from_bytes(raw[0:32], "big")
-        n += 1
-    return len(buyers), raised_wei, n
-
 def claimed_from_events(logs):
     """Sum of Claimed.value over Claim-contract logs. Each Claimed event's
     data is abi-encoded (value, feeWei); value is the $AORB paid for that
-    Orb, in wei. Returns (claimed_aorb, event_count)."""
+    Orb, in wei. Returns (claimed_wei, event_count)."""
     total_wei = 0
     n = 0
     for log in logs:
@@ -289,7 +421,62 @@ def claimed_from_events(logs):
             continue
         total_wei += int.from_bytes(raw[0:32], "big")
         n += 1
-    return total_wei // TOKEN_DECIMALS, n
+    return total_wei, n
+
+def buys_from_events(logs):
+    """Parse Bought logs into buy dicts. buyer is topics[1]; data is
+    abi-encoded (bnbWei, tokenAmount). Returns list sorted by
+    (blockNumber, logIndex)."""
+    buys = []
+    for log in logs:
+        topics = log.get("topics") or []
+        if len(topics) < 2:
+            continue
+        data = log.get("data") or "0x"
+        raw = bytes.fromhex(data[2:])
+        if len(raw) < 64:
+            continue
+        buys.append({
+            "buyer": "0x" + topics[1][-40:],
+            "bnbWei": int.from_bytes(raw[0:32], "big"),
+            "aorbWei": int.from_bytes(raw[32:64], "big"),
+            "blockNumber": int(log["blockNumber"], 16),
+            "logIndex": int(log["logIndex"], 16),
+            "txHash": log.get("transactionHash", ""),
+        })
+    buys.sort(key=lambda b: (b["blockNumber"], b["logIndex"]))
+    return buys
+
+def enrich_joins_with_blocktime(joins):
+    """Fill blockTime (ISO UTC) for joins that lack it, via
+    eth_getBlockByNumber — one call per distinct block. A failure leaves
+    blockTime null for that join (never a guessed time)."""
+    by_block = {}
+    for j in joins:
+        by_block.setdefault(j["blockNumber"], []).append(j)
+    for block, js in by_block.items():
+        if all(j.get("blockTime") for j in js):
+            continue
+        try:
+            ts = block_timestamp_iso(block)
+        except Exception as e:
+            print(f"block time read failed for block {block}: {e}")
+            ts = None
+        for j in js:
+            j["blockTime"] = ts
+    return joins
+
+def public_join(j):
+    """recentJoins entry for status.json / state: full buyer address,
+    bnbAmount as a BNB number, aorbAmount whole $AORB, block + time."""
+    return {
+        "buyer": j["buyer"],
+        "bnbAmount": j["bnbWei"] / TOKEN_DECIMALS,
+        "aorbAmount": j["aorbWei"] // TOKEN_DECIMALS,
+        "blockNumber": j["blockNumber"],
+        "blockTime": j.get("blockTime"),
+        "txHash": j.get("txHash", ""),
+    }
 
 def tier_value(fill):
     if fill <= 103: return 10_000
@@ -300,25 +487,242 @@ def tier_value(fill):
 def iso(ts):
     return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-def windows_played_by_wallet(nft, owner_tokens):
-    """Per wallet, the set of distinct windows its held Orbs were minted
-    in, read from the NFT's on-chain tokenWindow(tokenId) mapping.
-    Raises on RPC failure so the caller can omit the field instead."""
-    played = {}
-    for wallet, tids in owner_tokens.items():
-        ws = set()
-        for tid in tids:
-            ws.add(rpc_call(nft, SEL["tokenWindow"] + format(tid, "064x")))
-        played[wallet] = ws
-    return played
+def read_token_windows_parallel(nft, tids):
+    """tokenWindow(tokenId) for many tokens, in parallel. Returns
+    {tokenId: window}. A failed token is retried once sequentially and
+    then skipped with a warning (its window is re-read on the next run,
+    since the state map simply lacks it)."""
+    out = {}
+    if not tids:
+        return out
+    def one(tid):
+        return tid, rpc_call(nft, SEL["tokenWindow"] + format(tid, "064x"))
+    with ThreadPoolExecutor(max_workers=CALL_WORKERS) as ex:
+        futs = {ex.submit(one, t): t for t in tids}
+        for fut in as_completed(futs):
+            try:
+                tid, w = fut.result()
+                out[tid] = w
+            except Exception as e:
+                print(f"tokenWindow({futs[fut]}) failed: {e}")
+    missing = [t for t in tids if t not in out]
+    for tid in missing:
+        try:
+            out[tid] = rpc_call(nft, SEL["tokenWindow"] + format(tid, "064x"))
+        except Exception as e:
+            print(f"tokenWindow({tid}) retry failed, skipping: {e}")
+    return out
+
+def read_referral_counts_parallel(nft, wallets, prev_counts):
+    """referralCount(owner) for many wallets, in parallel. On a per-wallet
+    failure the previous run's value is kept when known (never 0 on a
+    transient read error), else 0."""
+    counts = {}
+    if not wallets:
+        return counts
+    def one(w):
+        return w, rpc_call(nft, SEL["referralCount"] + "0" * 24 + w[2:])
+    with ThreadPoolExecutor(max_workers=CALL_WORKERS) as ex:
+        futs = {ex.submit(one, w): w for w in wallets}
+        for fut in as_completed(futs):
+            w = futs[fut]
+            try:
+                _, c = fut.result()
+                counts[w] = c
+            except Exception as e:
+                if w in prev_counts:
+                    print(f"referralCount({w}) failed, keeping previous {prev_counts[w]}: {e}")
+                    counts[w] = prev_counts[w]
+                else:
+                    print(f"referralCount({w}) failed, using 0: {e}")
+                    counts[w] = 0
+    return counts
+
+# --- aggregate building (incremental merge / full rebuild) -----------------
+def build_aggregates(nft, claim_addr, presale_addr, to_block, state):
+    """Returns (agg, new_token_ids, new_buys).
+
+    Incremental (state is not None): fetch the three log filters over
+    (state.lastBlock, to_block] only and merge into the state's cached
+    aggregates. new_token_ids are the tokens minted in that range (their
+    tokenWindow still needs one parallel read each).
+    Full (state is None): replay all three filters from LOG_START_BLOCK
+    and build every aggregate from scratch; new_token_ids are ALL minted
+    tokens.
+    Raises on a log-scan failure so the caller can fall back to the
+    ownerOf enumeration for owners (same as the old script)."""
+    if state is not None:
+        from_block = state["lastBlock"] + 1
+        mode = "incremental"
+        agg = {
+            "claimedWei": state["claimedWei"],
+            "claimedEventCount": state["claimedEventCount"],
+            "presaleRaisedWei": state["presaleRaisedWei"],
+            "presaleBuyers": set(state["presaleBuyers"]),
+            "presaleBoughtCount": state["presaleBoughtCount"],
+            "mintCount": state["mintCount"],
+            # keys arrive as strings from JSON; keep str keys here, the
+            # caller converts to int where needed.
+            "tokenOwner": dict(state["tokenOwner"]),
+            "tokenWindow": {int(k): v for k, v in state["tokenWindow"].items()},
+            "recentJoins": [dict(j) for j in state["recentJoins"]],
+        }
+        # Normalise stored joins to the internal shape (bnbWei/aorbWei).
+        for j in agg["recentJoins"]:
+            if "bnbWei" not in j:
+                j["bnbWei"] = int(round(j["bnbAmount"] * TOKEN_DECIMALS))
+            if "aorbWei" not in j:
+                j["aorbWei"] = j["aorbAmount"] * TOKEN_DECIMALS
+            j.setdefault("logIndex", 0)
+    else:
+        from_block = LOG_START_BLOCK
+        mode = "full"
+        agg = {
+            "claimedWei": 0,
+            "claimedEventCount": 0,
+            "presaleRaisedWei": 0,
+            "presaleBuyers": set(),
+            "presaleBoughtCount": 0,
+            "mintCount": 0,
+            "tokenOwner": {},
+            "tokenWindow": {},
+            "recentJoins": [],
+        }
+    print(f"event scan ({mode}): blocks {from_block}-{to_block}")
+    t0 = time.time()
+    claimed_logs = fetch_logs(claim_addr, [CLAIMED_TOPIC0], from_block, to_block)
+    cw, cn = claimed_from_events(claimed_logs)
+    agg["claimedWei"] += cw
+    agg["claimedEventCount"] += cn
+    bought_logs = fetch_logs(presale_addr, [BOUGHT_TOPIC0], from_block, to_block)
+    new_buys = buys_from_events(bought_logs)
+    for b in new_buys:
+        agg["presaleBuyers"].add(b["buyer"])
+        agg["presaleRaisedWei"] += b["bnbWei"]
+    agg["presaleBoughtCount"] += len(new_buys)
+    transfer_logs = fetch_logs(nft, [TRANSFER_TOPIC0], from_block, to_block)
+    new_token_ids = []
+    for log in transfer_logs:
+        topics = log.get("topics") or []
+        if len(topics) < 4:
+            continue
+        frm = "0x" + topics[1][-40:]
+        to = "0x" + topics[2][-40:]
+        tid = int(topics[3], 16)
+        if int(frm, 16) == 0:
+            agg["mintCount"] += 1
+            new_token_ids.append(tid)
+        agg["tokenOwner"][str(tid)] = to
+    print(f"event scan ({mode}) done in {time.time() - t0:.1f}s: "
+          f"{len(claimed_logs)} Claimed, {len(bought_logs)} Bought, "
+          f"{len(transfer_logs)} Transfer, {len(new_token_ids)} new mints")
+    # recentJoins: merge new buys into the stored last-5, keep the newest 5.
+    merged = list(agg["recentJoins"]) + [
+        {"buyer": b["buyer"], "bnbWei": b["bnbWei"], "aorbWei": b["aorbWei"],
+         "blockNumber": b["blockNumber"], "logIndex": b["logIndex"],
+         "txHash": b["txHash"], "blockTime": None} for b in new_buys]
+    merged.sort(key=lambda j: (j["blockNumber"], j.get("logIndex", 0)))
+    merged = enrich_joins_with_blocktime(merged[-RECENT_JOINS_KEEP:])
+    agg["recentJoins"] = [public_join(j) for j in merged]
+    # Internal shape for the merge above needs bnbWei/aorbWei back when
+    # this agg is later stored; public_join output already carries the
+    # public fields, and build_aggregates' incremental branch re-derives
+    # the wei fields from them on the next load. Keep both here so the
+    # state writer below has one shape to serialise.
+    agg["recentJoins"] = [
+        {**j, "bnbWei": int(round(j["bnbAmount"] * TOKEN_DECIMALS)),
+         "aorbWei": j["aorbAmount"] * TOKEN_DECIMALS}
+        for j in agg["recentJoins"]]
+    return agg, new_token_ids, new_buys
+
+def agg_to_state(agg, to_block):
+    return {
+        "version": STATE_VERSION,
+        "lastBlock": to_block,
+        "updatedAt": None,  # filled by save_state()
+        "claimedWei": agg["claimedWei"],
+        "claimedEventCount": agg["claimedEventCount"],
+        "presaleRaisedWei": agg["presaleRaisedWei"],
+        "presaleBuyers": sorted(agg["presaleBuyers"]),
+        "presaleBoughtCount": agg["presaleBoughtCount"],
+        "mintCount": agg["mintCount"],
+        "tokenOwner": {str(k): v for k, v in agg["tokenOwner"].items()},
+        "tokenWindow": {str(k): v for k, v in agg["tokenWindow"].items()},
+        "recentJoins": [public_join(j) for j in agg["recentJoins"]],
+    }
+
+def check_aggregates(agg, total_fresh, raised_fresh_wei):
+    """Incremental consistency checks. Returns a list of failure strings
+    (empty = pass). The claimed-vs-pool check is warn-only and lives in
+    main(), because a burnExcess() can legitimately break it."""
+    fails = []
+    if agg["mintCount"] != total_fresh:
+        fails.append(f"mint logs={agg['mintCount']} != totalMinted={total_fresh}")
+    try:
+        ids = {int(k) for k in agg["tokenOwner"]}
+    except Exception:
+        ids = set()
+    if ids != set(range(1, total_fresh + 1)):
+        fails.append(f"tokenOwner ids cover {len(ids)} tokens, expected 1..{total_fresh}")
+    if agg["presaleRaisedWei"] != raised_fresh_wei:
+        fails.append(f"Bought-event raised={agg['presaleRaisedWei']} wei != "
+                     f"totalRaised()={raised_fresh_wei} wei")
+    return fails
+
+def build_ledger(nft, prev, cur, first_window):
+    """Window ledger: reuse sealed entries from the previous orbs.json,
+    re-read fills (in parallel) only for windows that can still change
+    (unsealed + the last two). Returns (windows, fill_sum)."""
+    prev_list = prev.get("windows", []) if isinstance(prev, dict) else []
+    prev_map = {w["window"]: w for w in prev_list
+                if isinstance(w, dict) and "window" in w}
+    start = first_window if first_window is not None else (
+        min(prev_map) if prev_map else max(0, cur - 1))
+    to_read = set()
+    for w in range(start, cur + 1):
+        old = prev_map.get(w)
+        if old is not None and old.get("sealed") and w < cur:
+            continue
+        to_read.add(w)
+    def read_one(w):
+        fill = rpc_call(nft, SEL["windowMinted"] + format(w, "064x"))
+        sealed = rpc_call(nft, SEL["windowSealed"] + format(w, "064x")) == 1
+        return w, {
+            "window": w,
+            "startUtc": iso(w * 3600),
+            "closeUtc": iso((w + 1) * 3600),
+            "fill": fill,
+            "sealed": sealed,
+            "claimValueAorbPerOrb": tier_value(fill) if sealed else None,
+            "claimOpensUtc": iso((w + 1) * 3600 + 1800) if sealed else None,
+        }
+    fresh = {}
+    if to_read:
+        with ThreadPoolExecutor(max_workers=CALL_WORKERS) as ex:
+            futs = {ex.submit(read_one, w): w for w in sorted(to_read)}
+            for fut in as_completed(futs):
+                w, entry = fut.result()
+                fresh[w] = entry
+    windows = []
+    for w in range(start, cur + 1):
+        if w in fresh:
+            windows.append(fresh[w])
+        elif w in prev_map:
+            windows.append(prev_map[w])
+        else:
+            windows.append(read_one(w)[1])
+    return windows
 
 def main():
+    t_start = time.time()
     mint = json.load(open(MINT_JSON))
     contracts = mint.get("contracts") or {}
     nft = contracts.get("nft", "")
     if not nft:
         print("no NFT address in mint.json — orbs.json left as stub")
         return 0
+    claim_addr = contracts.get("claim", "")
+    presale_addr = contracts.get("presale", "")
     total = rpc_call(nft, SEL["totalMinted"])
     cur = rpc_call(nft, SEL["currentWindow"])
     # Single snapshot for the status.json derivations below: claim-pool
@@ -331,8 +735,8 @@ def main():
     # contract has no burn; only referral payouts move that stock.)
     # "claimed" is NOT derived from the claim-pool balance any more — see
     # the event scan below. The balance is still read once, as a
-    # cross-check: claimed_events must equal 12B - claim_bal while
-    # burnExcess() has never run.
+    # cross-check: claimed_events must equal 12B - claim-pool balance
+    # while burnExcess() has never run.
     snapshot = {}
     try:
         _token = (mint.get("contracts") or {}).get("token", "")
@@ -391,120 +795,142 @@ def main():
         print(f"extra snapshot fields skipped: {e}")
         _extra = {}
     snapshot.update(_extra)
-    # --- Event scans: claimed (Claimed events) + current owners (Transfer
-    # logs). One toBlock for both so they describe the same chain state. ---
-    claim_addr = (mint.get("contracts") or {}).get("claim", "")
-    snapshot["claimed_events"] = None
-    to_block = None
+    # --- Event scans (incremental when state exists, full otherwise). ---
+    # One toBlock for all three filters so they describe the same chain
+    # state. On a scan failure the run does NOT silently continue with
+    # stale aggregates: the claimed/presale fields fall back exactly as
+    # the old script did (balance-derived claimed, omitted presaleBuyers)
+    # and owners fall back to ownerOf enumeration — all printed loudly.
     try:
         to_block = latest_block()
     except Exception as e:
         print(f"latest block read failed, event scans skipped: {e}")
-    if to_block is not None and claim_addr:
+        to_block = None
+    state = load_state() if to_block is not None else None
+    if to_block is not None and state is not None and state["lastBlock"] > to_block:
+        print(f"state lastBlock {state['lastBlock']} is ahead of chain head "
+              f"{to_block} — full scan fallback")
+        state = None
+    agg = None
+    new_token_ids = []
+    scan_failed = False
+    if to_block is not None and claim_addr and presale_addr:
         try:
-            claimed_logs = fetch_logs(claim_addr, [CLAIMED_TOPIC0],
-                                      LOG_START_BLOCK, to_block)
-            claimed_ev, n_claimed = claimed_from_events(claimed_logs)
-            snapshot["claimed_events"] = claimed_ev
-            snapshot["claimed_event_count"] = n_claimed
-            if "claim_bal" in snapshot:
-                claimed_bal = CLAIM_POOL_AORB - snapshot["claim_bal"]
-                if claimed_ev != claimed_bal:
-                    print(f"WARNING: claimed via Claimed events ({claimed_ev}) != "
-                          f"12B - claim-pool balance ({claimed_bal}); difference "
-                          f"{claimed_bal - claimed_ev} is consistent with a "
-                          f"burnExcess() having moved pool tokens to DEAD — "
-                          f"using the event figure.")
+            agg, new_token_ids, _new_buys = build_aggregates(
+                nft, claim_addr, presale_addr, to_block, state)
+        except Exception as e:
+            print(f"event scan failed ({e}); aggregates unavailable")
+            scan_failed = True
+    # Fresh total/raised for the consistency checks. These MUST be the
+    # values AT toBlock (see rpc_call_block): the aggregates describe the
+    # chain exactly at toBlock, and a "latest" read taken after a ~30 min
+    # full scan already includes newer mints/buys. total_fresh/cur_fresh
+    # (latest) are still used for the live window ledger below.
+    try:
+        total_fresh = rpc_call(nft, SEL["totalMinted"])
+        cur_fresh = rpc_call(nft, SEL["currentWindow"])
+        raised_fresh = rpc_call(presale_addr, SEL["totalRaised"]) if presale_addr else None
+    except Exception as e:
+        print(f"fresh total/currentWindow re-read failed, keeping scan-time values: {e}")
+        total_fresh, cur_fresh = total, cur
+        raised_fresh = snapshot.get("raised_wei")
+    total_at_block = None
+    raised_at_block = None
+    if agg is not None:
+        try:
+            total_at_block = rpc_call_block(nft, SEL["totalMinted"], to_block)
+            raised_at_block = rpc_call_block(presale_addr, SEL["totalRaised"], to_block) if presale_addr else None
+        except Exception as e:
+            print(f"pinned @toBlock reads failed ({e}) — consistency check skipped, "
+                  f"proceeding with the scan figures")
+    if agg is not None and total_at_block is not None and raised_at_block is not None:
+        fails = check_aggregates(agg, total_at_block, raised_at_block)
+        if fails and state is not None:
+            print("INCREMENTAL consistency check FAILED: " + "; ".join(fails))
+            print("redoing a full-chain scan once")
+            try:
+                agg, new_token_ids, _new_buys = build_aggregates(
+                    nft, claim_addr, presale_addr, to_block, None)
+                state = None  # the full scan rebuilt everything; save it as the new state
+                fails = check_aggregates(agg, total_at_block, raised_at_block)
+                if fails:
+                    print("WARNING: full-scan consistency check STILL failing: "
+                          + "; ".join(fails) + " — proceeding with fresh full-scan figures")
                 else:
-                    print(f"claimed cross-check OK: events={claimed_ev} "
-                          f"== 12B - pool balance ({n_claimed} Claimed events)")
-        except Exception as e:
-            print(f"Claimed-event scan failed, falling back to balance-derived "
-                  f"claimed (a burnExcess would miscount that figure): {e}")
-    # --- Presale buyers: distinct Bought-event buyers on the Presale
-    # contract, same toBlock as the scans above. LOG_START_BLOCK predates
-    # the presale deployment (first NFT mint was 2026-11-28 12:34 UTC;
-    # the presale deployed later that day), so the scan covers the full
-    # presale history. The summed bnbWei must equal totalRaised(). ---
-    presale_addr = (mint.get("contracts") or {}).get("presale", "")
-    snapshot["presale_buyers"] = None
-    if to_block is not None and presale_addr:
-        try:
-            bought_logs = fetch_logs(presale_addr, [BOUGHT_TOPIC0],
-                                     LOG_START_BLOCK, to_block)
-            n_buyers, raised_ev, n_bought = presale_buyers_from_events(bought_logs)
-            snapshot["presale_buyers"] = n_buyers
-            snapshot["presale_bought_events"] = n_bought
-            if "raised_wei" in snapshot and raised_ev != snapshot["raised_wei"]:
-                print(f"WARNING: presale raised via Bought events ({raised_ev} wei) != "
-                      f"totalRaised() ({snapshot['raised_wei']} wei)")
+                    print("full-scan consistency check OK")
+            except Exception as e:
+                print(f"full-scan redo failed ({e}); proceeding without aggregates")
+                agg = None
+                scan_failed = True
+        elif fails:
+            print("WARNING: full-scan consistency check failing: "
+                  + "; ".join(fails) + " — proceeding with fresh full-scan figures")
+        else:
+            print(f"consistency check OK: mint logs={agg['mintCount']} == "
+                  f"totalMinted@{to_block}={total_at_block}; Bought raised == totalRaised()@{to_block}")
+    elif agg is not None:
+        print("consistency check skipped (no pinned reads); proceeding with scan figures")
+    # Claimed cross-check (warn-only): events vs 12B - pool balance.
+    claimed_ev = None
+    if agg is not None:
+        claimed_ev = agg["claimedWei"] // TOKEN_DECIMALS
+        if "claim_bal" in snapshot:
+            claimed_bal = CLAIM_POOL_AORB - snapshot["claim_bal"]
+            if claimed_ev != claimed_bal:
+                print(f"WARNING: claimed via Claimed events ({claimed_ev}) != "
+                      f"12B - claim-pool balance ({claimed_bal}); difference "
+                      f"{claimed_bal - claimed_ev} is consistent with a "
+                      f"burnExcess() having moved pool tokens to DEAD — "
+                      f"using the event figure.")
             else:
-                print(f"presale cross-check OK: {n_buyers} buyers, {n_bought} Bought "
-                      f"events, raised matches totalRaised()")
-        except Exception as e:
-            print(f"Bought-event scan failed, presaleBuyers omitted from "
-                  f"status.json: {e}")
+                print(f"claimed cross-check OK: events={claimed_ev} "
+                      f"== 12B - pool balance ({agg['claimedEventCount']} Claimed events)")
+    # tokenWindow for newly minted tokens only (incremental) or all tokens
+    # (full scan) — parallel. Cached per token forever: a token's mint
+    # window never changes.
+    if agg is not None and new_token_ids:
+        missing = [t for t in new_token_ids if t not in agg["tokenWindow"]]
+        if missing:
+            print(f"reading tokenWindow for {len(missing)} new token(s) (parallel)")
+            agg["tokenWindow"].update(read_token_windows_parallel(nft, missing))
+    # --- Previous orbs.json: window ledger base + referral baseline. ---
     prev = {}
     if os.path.exists(ORBS_JSON):
         try:
-            prev = {w["window"]: w for w in json.load(open(ORBS_JSON)).get("windows", [])}
+            prev = json.load(open(ORBS_JSON))
         except Exception:
             prev = {}
-    windows = []
-    # Backfill from the FIRST minted token's window (tokenWindow(1)): the
-    # script used to start at the earliest window in the previous orbs.json,
-    # so windows minted before its first run (e.g. window 498852, 9 mints)
-    # were never listed and supply.minted exceeded the sum of listed fills.
+    prev_windows = prev.get("windows", []) if isinstance(prev, dict) else []
     first_window = None
-    if total >= 1:
+    if total_fresh >= 1:
         try:
             first_window = rpc_call(nft, SEL["tokenWindow"] + format(1, "064x"))
         except Exception as e:
             print(f"tokenWindow(1) read failed, backfill start unknown: {e}")
-    start = first_window if first_window is not None else (min(prev) if prev else max(0, cur - 1))
-    # NOTE (2026-11-29 fix): `total` / `cur` above were read BEFORE the
-    # slow event scans, so the fills read here already described a LATER
-    # chain state than they did (fills summing above minted; a window
-    # still sealed:false after its hour had ended). The loop below reads
-    # fills against the scan-time `cur`; afterwards total/cur are
-    # RE-READ and the ledger is repaired (rollover extension + sealing
-    # of ended windows), so orbs.json and status.json share ONE
-    # consistent read. `total_scan` keeps the scan-time total for the
-    # Transfer-log self-check below (those logs end at toBlock).
-    def _read_window(w):
-        fill = rpc_call(nft, SEL["windowMinted"] + format(w, "064x"))
-        sealed_onchain = rpc_call(nft, SEL["windowSealed"] + format(w, "064x")) == 1
-        return {
-            "window": w,
-            "startUtc": iso(w * 3600),
-            "closeUtc": iso((w + 1) * 3600),
-            "fill": fill,
-            "sealed": sealed_onchain,
-            "claimValueAorbPerOrb": tier_value(fill) if sealed_onchain else None,
-            "claimOpensUtc": iso((w + 1) * 3600 + 1800) if sealed_onchain else None,
-        }
-    for w in range(start, cur + 1):
-        if w in prev and prev[w].get("sealed") and w < cur:
-            windows.append(prev[w])
-            continue
-        windows.append(_read_window(w))
+    # NOTE (2026-11-29 fix, kept): `total` / `cur` above were read BEFORE
+    # the event scans, so the fills read here already described a LATER
+    # chain state than they did. The ledger below reads fills against the
+    # scan-time `cur_fresh`; afterwards total/cur are RE-READ and the
+    # ledger is repaired (rollover extension + sealing of ended windows),
+    # so orbs.json and status.json share ONE consistent read.
+    windows = build_ledger(nft, prev, cur_fresh, first_window)
     # --- Consistency repair: one fresh read AFTER the fills. ---
     try:
         total_final = rpc_call(nft, SEL["totalMinted"])
         cur_final = rpc_call(nft, SEL["currentWindow"])
     except Exception as e:
         print(f"final total/currentWindow re-read failed, keeping scan-time values: {e}")
-        total_final, cur_final = total, cur
-    if cur_final > cur:
-        print(f"window rolled over during run: {cur} -> {cur_final}; repairing ledger")
+        total_final, cur_final = total_fresh, cur_fresh
+    if cur_final > cur_fresh:
+        print(f"window rolled over during run: {cur_fresh} -> {cur_final}; repairing ledger")
         by_id = {w["window"]: w for w in windows}
-        for w in range(cur + 1, cur_final + 1):
+        for w in range(cur_fresh + 1, cur_final + 1):
             if w not in by_id:
-                windows.append(_read_window(w))
+                windows.append(build_ledger(nft, {"windows": windows}, w, w)[-1])
         windows.sort(key=lambda e: e["window"])
-    elif cur_final < cur:
-        print(f"WARNING: currentWindow moved backwards {cur} -> {cur_final}; keeping scan-time ledger")
-        cur_final = cur
+    elif cur_final < cur_fresh:
+        print(f"WARNING: currentWindow moved backwards {cur_fresh} -> {cur_final}; keeping scan-time ledger")
+        cur_final = cur_fresh
     # Any window whose hour has ended has a final fill, so it is sealed
     # with its claim value even if sealWindow() has not been called
     # on-chain yet; only the still-open window keeps its on-chain flag.
@@ -515,14 +941,14 @@ def main():
             entry["claimOpensUtc"] = iso((entry["window"] + 1) * 3600 + 1800)
     windows = windows[-500:]
     # Current-window fill/paid for status.json, from the FINAL window.
+    # A failure here writes null for that field only (never 0, never stale).
     try:
         snapshot["cur_fill"] = rpc_call(nft, SEL["windowMinted"] + format(cur_final, "064x"))
         snapshot["cur_paid"] = rpc_call(nft, SEL["windowPaid"] + format(cur_final, "064x"))
     except Exception as e:
-        print(f"final current-window fill read failed: {e}")
-        snapshot.setdefault("cur_fill", 0)
-        snapshot.setdefault("cur_paid", 0)
-    total_scan = total
+        print(f"final current-window fill read failed, writing null: {e}")
+        snapshot["cur_fill"] = None
+        snapshot["cur_paid"] = None
     fill_sum = sum(e["fill"] for e in windows)
     if fill_sum != total_final:
         print(f"WARNING: sum of listed window fills ({fill_sum}) != totalMinted ({total_final})")
@@ -531,53 +957,38 @@ def main():
     total, cur = total_final, cur_final
 
     # --- Owner enumeration (shared by referral standings + agents board) ---
-    # Event-based: replay every ERC721 Transfer log from LOG_START_BLOCK
-    # (before the first mint) to the same toBlock as the Claimed scan.
-    # No token cap, and secondary transfers move the token to its new
-    # owner. Self-check: mint logs (from == 0x0) must number exactly
-    # totalMinted and cover tokenIds 1..totalMinted; a mismatch is
-    # printed loudly — it would mean a chunk was missed, not that the
-    # chain disagrees. Fallback on total scan failure: ownerOf(1..total).
+    # Event-based: the merged tokenOwner map from the incremental state
+    # (or the full replay). No token cap, and secondary transfers move
+    # the token to its new owner. Fallback on scan failure:
+    # ownerOf(1..total).
     owners = {}
     owner_tokens = {}
-    if to_block is not None:
-        try:
-            transfer_logs = fetch_logs(nft, [TRANSFER_TOPIC0],
-                                       LOG_START_BLOCK, to_block)
-            owner_tokens, owners, mint_count, minted_ids = \
-                owners_from_transfer_logs(transfer_logs)
-            if mint_count != total_scan or minted_ids != set(range(1, total_scan + 1)):
-                print(f"WARNING: Transfer-log self-check failed: "
-                      f"mint logs={mint_count} totalMinted={total_scan} "
-                      f"distinct minted ids={len(minted_ids)}; "
-                      f"owners below may be incomplete")
-            else:
-                print(f"owners from Transfer logs: {len(owners)} wallets, "
-                      f"{mint_count} mints, {len(transfer_logs)} logs")
-        except Exception as e:
-            print(f"Transfer-log scan failed, falling back to ownerOf "
-                  f"enumeration: {e}")
-            owner_tokens, owners = enumerate_owners_ownerof(nft, total)
+    if agg is not None:
+        token_owner = {int(k): v for k, v in agg["tokenOwner"].items()}
+        for tid, wallet in token_owner.items():
+            owner_tokens.setdefault(wallet, []).append(tid)
+        for tids in owner_tokens.values():
+            tids.sort()
+        owners = {w: len(t) for w, t in owner_tokens.items()}
+        print(f"owners from Transfer logs: {len(owners)} wallets, "
+              f"{agg['mintCount']} mints")
     else:
         owner_tokens, owners = enumerate_owners_ownerof(nft, total)
 
     # --- Referral standings (contest + leaderboard data) ---
-    # Read referralCount(owner) per unique owner. Weekly delta uses a
-    # baseline persisted in orbs.json itself, reset each ISO week.
+    # Read referralCount(owner) per unique owner, in parallel. Weekly
+    # delta uses a baseline persisted in orbs.json itself, reset each
+    # ISO week. A failed per-owner read keeps the previous run's value
+    # when known, never 0 on a transient error.
     referrals = {"week": None, "standings": []}
     try:
-        prev_doc = {}
-        if os.path.exists(ORBS_JSON):
-            prev_doc = json.load(open(ORBS_JSON))
-        counts = {}
-        for o in owners:
-            try:
-                counts[o] = rpc_call(nft, SEL["referralCount"] + "0" * 24 + o[2:])
-            except Exception:
-                counts[o] = 0
+        prev_ref = prev.get("referrals") or {}
+        prev_counts = {s["wallet"]: s["invitees"]
+                       for s in prev_ref.get("standings", [])
+                       if isinstance(s, dict) and "wallet" in s}
+        counts = read_referral_counts_parallel(nft, list(owners), prev_counts)
         now = datetime.now(timezone.utc)
         week = f"{now.isocalendar()[0]}-W{now.isocalendar()[1]:02d}"
-        prev_ref = prev_doc.get("referrals") or {}
         baseline = prev_ref.get("baseline") or {}
         if prev_ref.get("week") != week:
             baseline = dict(counts)
@@ -596,13 +1007,16 @@ def main():
         print(f"referral standings skipped: {e}")
 
     # --- Agents board: top holders + windows played (tokenWindow) ---
+    # windowsPlayed is derived from the cached tokenWindow map (per token,
+    # immutable) joined to current owners — no per-token RPC except for
+    # tokens minted since the last run (read above).
     agents = {"standings": []}
     try:
         played = {}
-        try:
-            played = windows_played_by_wallet(nft, owner_tokens)
-        except Exception as e:
-            print(f"tokenWindow read failed, windowsPlayed omitted: {e}")
+        if agg is not None:
+            for wallet, tids in owner_tokens.items():
+                played[wallet] = {agg["tokenWindow"].get(tid) for tid in tids
+                                  if agg["tokenWindow"].get(tid) is not None}
         rows = []
         for o, n in owners.items():
             row = {"wallet": o, "orbs": n}
@@ -632,6 +1046,14 @@ def main():
     with open(ORBS_JSON, "w") as f:
         json.dump(data, f, indent=2)
     print(f"orbs.json refreshed: minted={total} window={cur} windows listed={len(windows)}")
+    # Persist the incremental state now that the aggregates are durable
+    # in orbs.json (lastBlock = the toBlock all three scans share).
+    if agg is not None and to_block is not None:
+        try:
+            save_state(agg_to_state(agg, to_block))
+            print(f"refresh_state.json saved: lastBlock={to_block}")
+        except Exception as e:
+            print(f"WARNING: refresh_state.json save failed ({e}) — next run falls back to a full scan")
 
     # --- status.json: compact machine-readable snapshot, all live reads ---
     try:
@@ -642,26 +1064,34 @@ def main():
             raise RuntimeError("token/claim/presale missing from mint.json contracts")
         if not snapshot:
             raise RuntimeError("status snapshot reads failed earlier in this run")
-        claim_bal = snapshot["claim_bal"]
-        nft_bal = snapshot["nft_bal"]
-        liability = snapshot["liability"]
+        claim_bal = snapshot.get("claim_bal")
+        nft_bal = snapshot.get("nft_bal")
+        liability = snapshot.get("liability")
         cur_fill = snapshot.get("cur_fill")
         if cur_fill is None:
-            cur_fill = rpc_call(nft, SEL["windowMinted"] + format(cur, "064x"))
-        cur_paid = snapshot.get("cur_paid", 0)
-        raised_wei = snapshot["raised_wei"]
-        raised_bnb = raised_wei / TOKEN_DECIMALS
-        presale_buyers = snapshot.get("presale_buyers")
+            try:
+                cur_fill = rpc_call(nft, SEL["windowMinted"] + format(cur, "064x"))
+            except Exception as e:
+                print(f"current-window fill re-read failed, writing null: {e}")
+                cur_fill = None
+        cur_paid = snapshot.get("cur_paid")
+        raised_wei = snapshot.get("raised_wei")
+        raised_bnb = (raised_wei / TOKEN_DECIMALS) if raised_wei is not None else None
+        presale_buyers = None
+        if agg is not None:
+            presale_buyers = len(agg["presaleBuyers"])
         # $AORB sold = raised BNB x the fixed presale rate (200M per BNB).
         # Exact integer math: raised_wei * 200,000,000 // 1e18.
-        presale_sold = raised_wei * PRESALE_TOKENS_PER_BNB // TOKEN_DECIMALS
+        presale_sold = (raised_wei * PRESALE_TOKENS_PER_BNB // TOKEN_DECIMALS
+                        if raised_wei is not None else None)
         # "claimed" is the sum of Claimed-event payouts (see the event scan
         # above). It is burnExcess-proof: burnExcess() moves pool $AORB to
         # DEAD without emitting Claimed. Only if the event scan failed do
         # we fall back to the balance-derived figure, which then carries
-        # that miscount risk (already warned about above).
-        claimed = snapshot.get("claimed_events")
-        if claimed is None:
+        # that miscount risk (already warned about above). If neither is
+        # available, the field is null.
+        claimed = claimed_ev
+        if claimed is None and claim_bal is not None:
             claimed = CLAIM_POOL_AORB - claim_bal
         # Closed-window totals (2026-11-30): derived from the same
         # `windows` ledger the track-record chart draws, so the chart,
@@ -679,16 +1109,26 @@ def main():
             print(f"closed-window totals skipped: {e}")
             windows_closed = None
             orbs_closed = None
+        # recentJoins: last 5 real presale buys, newest first. Only
+        # written from the event scan — never fabricated. If the scan
+        # failed, the previous status.json value is NOT reused (stale);
+        # the field is an empty list.
+        recent_joins = []
+        if agg is not None:
+            recent_joins = sorted(
+                (public_join(j) for j in agg["recentJoins"]),
+                key=lambda j: (j["blockNumber"],), reverse=True)
         status = {
             "updatedAt": iso(int(time.time())),
             "minted": total,
             "claimed": claimed,
-            "referralPaid": REFERRAL_STOCK_AORB - nft_bal,
+            "referralPaid": (REFERRAL_STOCK_AORB - nft_bal) if nft_bal is not None else None,
             "unclaimedLiability": liability,
             "currentWindow": cur,
             "currentWindowMinted": cur_fill,
             "currentWindowPaid": cur_paid,
-            "presaleRaisedBNB": int(raised_bnb) if raised_bnb == int(raised_bnb) else raised_bnb,
+            "presaleRaisedBNB": (int(raised_bnb) if raised_bnb == int(raised_bnb) else raised_bnb)
+                if raised_bnb is not None else None,
             "presaleBuyers": presale_buyers,
             "presaleSoldAORB": presale_sold,
             "presaleHardcapBNB": PRESALE_HARDCAP_BNB,
@@ -700,6 +1140,7 @@ def main():
             "mintOpen": snapshot.get("mintOpen"),
             "windowsClosed": windows_closed,
             "orbsInClosedWindows": orbs_closed,
+            "recentJoins": recent_joins,
             "totalSupply": 100000,
             "contracts": {
                 "token": token,
@@ -719,9 +1160,11 @@ def main():
               f"stakingTotal={status['stakingTotal']} checkinTotal={status['checkinTotal']} "
               f"checkinPaid={status['checkinPaid']} burn={status['burn']} claimPool={status['claimPool']} "
               f"mintOpen={status['mintOpen']} windowsClosed={status['windowsClosed']} "
-              f"orbsInClosedWindows={status['orbsInClosedWindows']}")
+              f"orbsInClosedWindows={status['orbsInClosedWindows']} "
+              f"recentJoins={len(status['recentJoins'])}")
     except Exception as e:
         print(f"status.json skipped: {e}")
+    print(f"run finished in {time.time() - t_start:.1f}s")
     return 0
 
 if __name__ == "__main__":

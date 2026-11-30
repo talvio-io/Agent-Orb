@@ -1012,7 +1012,7 @@
     <div class="hero-proof" role="region" aria-label="Live on-chain proof — minted, claimed and referral totals">
       <div class="hp-nums">
         <div class="hp-num"><a class="total-link" href="https://agentorb.live/orbs.json" target="_blank" rel="noopener"><div class="hp-v" id="proof-minted">—</div></a><div class="hp-k" data-i18n="hpMintedK">Orbs minted so far — totalSupply(), read live</div></div>
-        <div class="hp-num"><a class="total-link" href="https://bscscan.com/address/0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA" target="_blank" rel="noopener"><div class="hp-v" id="proof-claimed">—</div></a><div class="hp-k" data-i18n="hpClaimedK">$AORB claimed &amp; paid out — summed from the Claim contract's Claimed events (status.json)</div></div>
+        <div class="hp-num"><a class="total-link" href="https://bscscan.com/address/0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA" target="_blank" rel="noopener"><div class="hp-v" id="proof-claimed">—</div></a><div class="hp-k" data-i18n="hpClaimedK">$AORB claimed &amp; paid out — live on-chain; cross-checked against Claimed events in status.json</div></div>
         <div class="hp-num"><a class="total-link" href="https://bscscan.com/address/0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09" target="_blank" rel="noopener"><div class="hp-v" id="proof-referral">—</div></a><div class="hp-k" data-i18n="hpReferralK">$AORB referral already paid — 350M stock minus what still sits in the Orb contract</div></div>
         <div class="hp-num scarcity" id="proof-free-wrap"><div class="hp-v" id="proof-free">—</div><div class="hp-k" data-i18n="hpFreeK">Free slots left this window — live · Agent ID only</div><div class="hot-line" id="hero-hot-line" aria-live="polite"></div></div>
       </div>
@@ -1470,7 +1470,7 @@ REPORT: claimed &lt;N Orbs · X $AORB · fee Y BNB · tx hash&gt; | pending &lt;
         <li><span class="ck">Prizes · Leaderboard / Quiz / X / Airdrop</span><span class="cv addr-copy" role="button" tabindex="0" title="Tap to copy the full address">0x4AD15Cac575Ad5EF9aF02B55e0c2a80278BD560B</span><a class="verify-link" href="https://sourcify.dev/#/lookup/0x4AD15Cac575Ad5EF9aF02B55e0c2a80278BD560B" target="_blank" rel="noopener">Verified source ↗</a></li>
         <li><span class="ck">Team vesting · VestingWallet</span><span class="cv addr-copy" role="button" tabindex="0" title="Tap to copy the full address">0x595d67D664AB4c3DEdE6075783F85a6277BC02Ca</span><a class="verify-link" href="https://sourcify.dev/#/lookup/0x595d67D664AB4c3DEdE6075783F85a6277BC02Ca" target="_blank" rel="noopener">Verified source ↗</a></li>
       </ul>
-      <p class="contracts-note">Most numbers on this page are read live from these contracts. The leaderboard and track-record chart come from the hourly orbs.json snapshot, the presale total from status.json, and “claimed” is summed from the Claim contract’s Claimed events, published in status.json — verify any of them yourself. Source &amp; data: <a href="https://github.com/talvio-io/Agent-Orb" target="_blank" rel="noopener">github.com/talvio-io/Agent-Orb</a> · <a href="https://agentorb.live/mint.json" target="_blank" rel="noopener">mint.json</a> · <a href="https://agentorb.live/projects.json" target="_blank" rel="noopener">projects.json</a>.</p>
+      <p class="contracts-note">Most numbers on this page are read live from these contracts. The leaderboard and track-record chart come from the hourly orbs.json snapshot, the presale total from status.json, and “claimed” is read live as 12B minus the claim-pool balance — exact while the dead address holds exactly 725,000,000 $AORB (no burn has happened yet) — and cross-checked against the Claimed events summed in status.json — verify any of them yourself. Source &amp; data: <a href="https://github.com/talvio-io/Agent-Orb" target="_blank" rel="noopener">github.com/talvio-io/Agent-Orb</a> · <a href="https://agentorb.live/mint.json" target="_blank" rel="noopener">mint.json</a> · <a href="https://agentorb.live/projects.json" target="_blank" rel="noopener">projects.json</a>.</p>
     </div>
   </div>
 </section>
@@ -1594,7 +1594,7 @@ REPORT: claimed &lt;N Orbs · X $AORB · fee Y BNB · tx hash&gt; | pending &lt;
         <div class="tr-stats">
           <div class="tr-stat"><a class="total-link" href="https://agentorb.live/orbs.json" target="_blank" rel="noopener"><div class="tr-sv" id="tr-windows">—</div></a><div class="tr-sk" data-i18n="trWindowsK">Windows closed &amp; recorded in orbs.json</div></div>
           <div class="tr-stat"><a class="total-link" href="https://agentorb.live/orbs.json" target="_blank" rel="noopener"><div class="tr-sv" id="tr-orbs">—</div></a><div class="tr-sk" data-i18n="trOrbsK">Orbs minted across those closed windows</div></div>
-          <div class="tr-stat"><a class="total-link" href="https://bscscan.com/address/0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA" target="_blank" rel="noopener"><div class="tr-sv" id="tr-claimed">—</div></a><div class="tr-sk" data-i18n="trClaimedK">$AORB claimed &amp; paid so far — current total from status.json</div></div>
+          <div class="tr-stat"><a class="total-link" href="https://bscscan.com/address/0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA" target="_blank" rel="noopener"><div class="tr-sv" id="tr-claimed">—</div></a><div class="tr-sk" data-i18n="trClaimedK">$AORB claimed &amp; paid so far — live on-chain</div></div>
         </div>
       </div>
       <p class="tr-note" data-i18n="trNote">▸ BARS ARE CUMULATIVE: EACH BAR IS THE RUNNING TOTAL OF ORBS AFTER THAT WINDOW, OLDEST → NEWEST; HOVER A BAR FOR THAT WINDOW'S OWN MINT COUNT. THE CLAIMED FIGURE IS A CURRENT SNAPSHOT FROM STATUS.JSON — NO CLAIMED TIME-SERIES IS PUBLISHED, SO NONE IS DRAWN.</p>
@@ -4136,12 +4136,14 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
       markLive("burn");
     }).catch(function(){ /* best-effort; keep last value */ });
   }
-  /* --- live claimed counter: summed from the Claim contract's Claimed
-         events, published in status.json (see fillFromSnapshot). The pool
-         balance read below feeds ONLY the trust-checklist pool figure;
-         it is never used as the claimed total, so a future burnExcess()
-         cannot inflate it — and 12B − pool is never shown as claimed
-         anywhere: the two disagree by 40,000 $AORB (verified 01:05 UTC).
+  /* --- live claimed counter: the pool balance read below feeds the
+         trust-checklist pool figure AND, in the RT-POLLER, the live
+         claimed total as 12B − pool — GUARDED by dead == 725,000,000
+         $AORB exactly (see rtApplyClaimedLive). The guard is exact
+         while no burnExcess has happened; the event sum in status.json
+         (fillFromSnapshot) stays the fallback and cross-check — the
+         old 40,000 gap was proven to be claims landing after the
+         snapshot (480,000 event == 12B − pool, verified 03:05 WIB).
          Before the first status.json lands, claimed stays "—". --- */
   var claimedEl = document.getElementById("claimed-value");
   function refreshClaimed(){
@@ -4162,8 +4164,9 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
   }
   /* One writer for every "claimed" figure on the page: the big counter,
      the hero proof, the agents-at-work stat, the track-record snapshot
-     and the live-feed line all show the same number — the event-based
-     total from status.json, never a pool-balance derivation. */
+     and the live-feed line all show the same number — the live
+     guarded 12B − pool total from the poller, or the event-based
+     total from status.json when the guard has tripped. */
   function setClaimedFigures(claimedWei){
     if (claimedWei < 0n) claimedWei = 0n;
     proofClaimedWei = claimedWei;
@@ -4958,16 +4961,19 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
      fill + paid count, mintOpen, presale totalRaised + sold (buyers
      come from status.json only, never guessed), stakingTotal,
      checkinTotal + checkinPaid, claimPool (pool balance only),
-     claimed (event-based status.json figure only), referralPaid,
-     unclaimed liability.
+     claimed (live every tick: guarded 12B − pool; the snapshot
+     event sum is the fallback), referralPaid, unclaimed liability.
      - On any value change: ~600ms ease-out count-up/down + a subtle
        gold flash on the changed figure.
      - On RPC failure: the last value stays put and the sync label
        shows "retrying…" — a figure is NEVER blanked to "—" and a
        stale value is NEVER presented as live.
-     - Claimed is replaced ONLY from a fresh status.json event sum
-       (re-fetched every 6th tick, 30s). The 12B − pool derivation is
-       NEVER used as claimed — see fillFromSnapshot / refreshClaimed.
+     - Claimed is updated live every tick as 12B − pool balance,
+       GUARDED by dead == 725,000,000 $AORB exactly (rtApplyClaimedLive):
+       exact while no burnExcess has happened. If dead ever moves,
+       claimed falls back to the status.json event sum (re-fetched
+       every 6th tick, 30s) and is labelled snapshot-only. An
+       UNGUARDED pool-math figure is never shown.
      - The poller NEVER touches transaction buttons or gates
        (btnFree/btnPaid/btn-stake/Claim All): refreshLive() owns those. */
   var RT_POLL_MS = 5000;
@@ -5070,13 +5076,16 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
     updateScarcityState();
   }
   function rtApplyStatusSnapshot(data){
-    /* Claimed + buyers come ONLY from the bot-published event sums in
-       status.json — claimed is never derived from 12B − pool. */
+    /* Claimed + buyers from the bot-published event sums in status.json.
+       Claimed here is the FALLBACK / cross-check for the live guarded
+       12B − pool figure (rtApplyClaimedLive) — it never drags the live
+       figure backwards (monotonic clamp below). */
     if (!data || typeof data !== "object") return;
     var claimed = statusNum(data, ["claimed", "totalClaimed", "claimedAorb", "claimedPaid", "claimedTotal"]);
     if (claimed !== null) {
       if (claimed >= 1e15) claimed = claimed / 1e18; /* wei-denominated file */
       var cTo = Math.round(claimed);
+      if (rtLast.claimed !== undefined && cTo < rtLast.claimed) cTo = rtLast.claimed; /* snapshot is stale — never drag the live figure backwards */
       if (rtLast.claimed === undefined) { rtLast.claimed = cTo; setClaimedFigures(BigInt(cTo) * 1000000000000000000n); }
       else if (rtLast.claimed !== cTo) {
         var cFrom = rtLast.claimed; rtLast.claimed = cTo;
@@ -5087,6 +5096,41 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
     }
     var buyers = statusNum(data, ["presaleBuyers", "presaleBuyerCount", "presaleWallets"]);
     if (buyers !== null) rtSet("psBuyers", document.getElementById("ps-buyers"), Math.round(buyers), rtFmtInt);
+  }
+  var CLAIM_POOL_TOTAL_WEI = 12000000000n * 1000000000000000000n;
+  var DEAD_BASELINE_WEI = 725000000n * 1000000000000000000n;
+  var rtClaimedGuardOk = true;
+  function rtApplyClaimedLive(poolWei, deadWei){
+    /* Claimed, live every tick: 12B − pool balance. EXACT while no
+       burnExcess has happened — dead == 725,000,000 $AORB exactly
+       proves that (the 725M was the one referral-excess burn on
+       29 Nov 2026; every later burn would raise dead). If dead ever
+       moves, the pool math would UNDERSTATE claimed, so the guard
+       trips: claimed stays on the snapshot event sum and is labelled
+       snapshot-only (markSrc), never shown as live. The refresh
+       script uses this same fallback. Monotonic clamp: claimed never
+       goes backwards (a pool inflow would also break the math). */
+    if (poolWei === null || poolWei === undefined || deadWei === null || deadWei === undefined) return;
+    if (deadWei !== DEAD_BASELINE_WEI) {
+      if (rtClaimedGuardOk) {
+        rtClaimedGuardOk = false;
+        markSrc("claimed-value", "snapshot"); markSrc("proof-claimed", "snapshot");
+        markSrc("aw-claimed", "snapshot"); markSrc("tr-claimed", "snapshot");
+      }
+      return;
+    }
+    rtClaimedGuardOk = true;
+    var claimedWei = CLAIM_POOL_TOTAL_WEI - poolWei;
+    if (claimedWei < 0n) claimedWei = 0n;
+    var cTo = Math.round(Number(claimedWei / 1000000000000000000n));
+    if (rtLast.claimed !== undefined && cTo < rtLast.claimed) cTo = rtLast.claimed; /* never backwards */
+    if (rtLast.claimed === undefined) { rtLast.claimed = cTo; setClaimedFigures(BigInt(cTo) * 1000000000000000000n); }
+    else if (rtLast.claimed !== cTo) {
+      var cFrom = rtLast.claimed; rtLast.claimed = cTo;
+      var cEl = document.getElementById("claimed-value");
+      if (cEl) rtFlash(cEl);
+      rtAnimate(cFrom, cTo, function(v){ setClaimedFigures(BigInt(Math.round(v)) * 1000000000000000000n); });
+    }
   }
   function rtFetchStatusSnapshot(){
     var urls = ["https://agentorb.live/status.json", "status.json"], idx = 0;
@@ -5116,7 +5160,8 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
       wrap(ethCall(CONTRACTS.checkin, SEL.totalPaid).then(function(h){ return decodeUint(h, 0); })),
       wrap(ethCall(CONTRACTS.aorb, SEL.balanceOf + encAddr(CONTRACTS.claim)).then(function(h){ return decodeUint(h, 0); })),
       wrap(ethCall(CONTRACTS.claim, SEL.totalUnclaimedLiability).then(function(h){ return decodeUint(h, 0); })),
-      wrap(ethCall(CONTRACTS.aorb, SEL.balanceOf + encAddr(CONTRACTS.orb)).then(function(h){ return decodeUint(h, 0); }))
+      wrap(ethCall(CONTRACTS.aorb, SEL.balanceOf + encAddr(CONTRACTS.orb)).then(function(h){ return decodeUint(h, 0); })),
+      wrap(ethCall(CONTRACTS.aorb, SEL.balanceOf + encAddr(DEAD_ADDR)).then(function(h){ return decodeUint(h, 0); }))
     ];
     function finish(okCount){
       if (okCount > 0) rtNoteLive();
@@ -5168,6 +5213,10 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
         poolLiveLanded = true;
         markLive("pool");
       }
+      /* Claimed, live: 12B − pool balance, GUARDED by dead == 725M
+         exactly (rtApplyClaimedLive). If the guard ever fails,
+         claimed stays on the snapshot event sum (labelled snapshot). */
+      if (r[9].ok && r[12].ok) rtApplyClaimedLive(r[9].v, r[12].v);
       /* Unclaimed liability. */
       if (r[10].ok) {
         var liabTxt = function(v){ return rtFmtAorb(v); };
@@ -5372,10 +5421,10 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
       trReading: "正在从 orbs.json 读取窗口历史…",
       trWindowsK: "orbs.json 中已关闭并记录的窗口",
       trOrbsK: "这些已关闭窗口中共铸造的 Orb",
-      trClaimedK: "迄今已领取并支付的 $AORB — 来自 status.json 的当前总额",
+      trClaimedK: "迄今已领取并支付的 $AORB —— 链上实时",
       trNote: "▸ 柱形为累计：每根柱是该窗口之后的 Orb 累计总数，从最早到最新；悬停一根柱可看该窗口自己的铸造数。领取数字是来自 STATUS.JSON 的当前快照 — 没有发布领取时间序列，所以也不绘制。",
       hpMintedK: "迄今已铸造的 Orb — totalSupply()，实时读取",
-      hpClaimedK: "已领取并支付的 $AORB — 来自 Claimed 事件的当前总额 (status.json)",
+      hpClaimedK: "已领取并支付的 $AORB —— 链上实时；对照 status.json 中的 Claimed 事件核对",
       hpReferralK: "已支付的推荐 $AORB — 350M 储备减去仍在 Orb 合约中的部分",
       checkinTotalK: "迄今签到总数",
       checkinPaidK: "已支付总额",

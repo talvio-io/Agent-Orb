@@ -613,6 +613,22 @@
   .sync-label.live{color:var(--gold2)}
   .rt-flash{animation:rtFlash .7s ease-out}
   @keyframes rtFlash{0%{background:rgba(255,217,77,.25);box-shadow:0 0 0 1px rgba(255,217,77,.35)}100%{background:transparent;box-shadow:none}}
+  /* ---------- RT-FEEDS: presale + staking live feeds, added 2026-11-30 ---------- */
+  .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(240,185,11,.8);animation:livePulse 1.6s ease-out infinite;flex:none}
+  @keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(240,185,11,.55)}70%{box-shadow:0 0 0 7px rgba(240,185,11,0)}100%{box-shadow:0 0 0 0 rgba(240,185,11,0)}}
+  @media (prefers-reduced-motion: reduce){.live-dot{animation:none}}
+  .ps-bar-row{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .ps-bar-row .supply-track{flex:1;margin-top:0}
+  .ps-pct{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--gold2);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .feed-head{display:flex;align-items:center;gap:8px;margin-top:16px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+  .feed-head .feed-src{margin-left:auto;font-weight:400;letter-spacing:.02em;text-transform:none;color:var(--muted2);font-size:11px}
+  .feed-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+  .feed-row{display:flex;align-items:baseline;gap:10px;background:#0a0806;border:1px solid var(--line-soft);border-radius:10px;padding:9px 12px;font-family:var(--mono);font-size:12.5px;line-height:1.5}
+  .feed-row .feed-addr{color:var(--gold2);text-decoration:none;white-space:nowrap}
+  .feed-row .feed-addr:hover{text-decoration:underline}
+  .feed-row .feed-amt{color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .feed-row .feed-ago{margin-left:auto;color:var(--muted2);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .feed-empty{font-family:var(--mono);font-size:12px;color:var(--muted2);line-height:1.6;padding:9px 2px}
   .supply-nums{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:end;margin-top:16px}
   .supply-num .sv2{font-family:var(--mono);font-size:clamp(34px,5.6vw,54px);font-weight:700;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
   .supply-num .sv2 em{font-style:normal;color:var(--gold)}
@@ -1726,6 +1742,8 @@ REPORT: claimed &lt;N Orbs · X $AORB · fee Y BNB · tx hash&gt; | pending &lt;
         </div>
         <p class="tx-status" id="stake-status" aria-live="polite"></p>
         <p id="stake-total-line" style="margin-top:10px;font-size:13.5px;color:var(--muted);line-height:1.6"><span data-i18n="stakeTotalLabel">Total staked so far</span>: <a class="total-link-inline" href="https://bscscan.com/address/0xcbfa65FD3cF8260Fe6DB1718617e62C1aEd8cf1E" target="_blank" rel="noopener"><strong id="stake-total" style="color:var(--text)">—</strong></a> <span data-i18n="stakeTotalNote">read live from the staking contract.</span></p>
+        <div class="feed-head"><span class="live-dot" aria-hidden="true"></span><span>Live · Recent stakers</span><span class="feed-src">live Staked events</span></div>
+        <ul class="feed-list" id="stake-feed"><li class="feed-empty">No stakes seen yet — watching the chain live; new stakes appear here as they land.</li></ul>
         <p class="tx-note">Buttons are live — staking runs against the live contract published in <strong>mint.json</strong> on agentorb.live. Orb NFTs are never staked — only $AORB.</p>
       </div>
     </article>
@@ -1887,9 +1905,11 @@ REPORT: staked &lt;X $AORB · plan N&gt; | rewards pending &lt;X&gt; | free bala
         <div class="tr-stat"><a class="total-link" href="https://bscscan.com/address/0x55Db520c61A81257df61F443b533B4d5fb618465" target="_blank" rel="noopener"><div class="tr-sv" id="ps-raised">—</div></a><div class="tr-sk" data-i18n="psRaisedK">BNB raised of the 15 BNB hardcap</div></div>
         <div class="tr-stat"><a class="total-link" href="https://bscscan.com/address/0x55Db520c61A81257df61F443b533B4d5fb618465" target="_blank" rel="noopener"><div class="tr-sv" id="ps-sold">—</div></a><div class="tr-sk" data-i18n="psSoldK">$AORB sold</div></div>
       </div>
-      <div class="supply-track" style="margin-top:12px" aria-hidden="true"><i class="supply-fill" id="ps-fill"></i></div>
+      <div class="ps-bar-row"><div class="supply-track" aria-hidden="true"><i class="supply-fill" id="ps-fill"></i></div><span class="ps-pct" id="ps-pct">—</span></div>
       <p class="tr-note" id="ps-note" data-i18n="psNote">Raised and sold are read live from the presale contract; wallets joined comes from the hourly status.json snapshot.</p>
       <p class="tr-note" id="ps-asof"></p>
+      <div class="feed-head"><span class="live-dot" aria-hidden="true"></span><span>Live · Just joined</span><span class="feed-src">status.json + live Bought events</span></div>
+      <ul class="feed-list" id="ps-feed"><li class="feed-empty">No presale buys yet — the first buy will appear here live.</li></ul>
       <p class="presale-vs-pool" id="presale-vs-pool" hidden></p>
       <div class="tx-form">
         <div class="tx-field">
@@ -4014,19 +4034,22 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
         s = document.getElementById("ps-sold"),
         f = document.getElementById("ps-fill");
     if (b && buyers !== null && buyers !== undefined) {
-      b.textContent = Number(buyers).toLocaleString("en-US");
+      rtSetSafe("psBuyers", b, Number(buyers), rtFmtInt); /* count-up on change, same key as the RT-POLLER */
       markSrc("ps-buyers", "snapshot"); /* buyers exist only in the snapshot */
     }
     if (r && raisedBnb !== null && raisedBnb !== undefined) {
-      r.textContent = fmtBnbShort(raisedBnb) + " / 15 BNB";
+      rtSetSafe("psRaised", r, raisedBnb, function(v){ return fmtBnbShort(v) + " / 15 BNB"; });
       markSrc("ps-raised", source || "live");
     }
     if (s && soldAorb !== null && soldAorb !== undefined) {
-      s.textContent = Math.round(soldAorb).toLocaleString("en-US") + " $AORB";
+      rtSetSafe("psSold", s, soldAorb, rtFmtAorb);
       markSrc("ps-sold", source || "live");
     }
-    if (f && raisedBnb !== null && raisedBnb !== undefined)
-      f.style.width = Math.min(100, raisedBnb / PRESALE_HARDCAP_BNB * 100) + "%";
+    if (raisedBnb !== null && raisedBnb !== undefined) {
+      var psPct = Math.min(100, raisedBnb / PRESALE_HARDCAP_BNB * 100);
+      if (f) f.style.width = psPct + "%"; /* .supply-fill already transitions width 1.2s */
+      rtSetSafe("psPct", document.getElementById("ps-pct"), psPct, function(v){ return v.toFixed(2) + "%"; });
+    }
   }
   function refreshPresaleStats(){
     if (!CONTRACTS.presale) return;
@@ -4184,7 +4207,7 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
     if (!CONTRACTS.staking) return;
     ethCall(CONTRACTS.staking, SEL.totalPrincipal).then(function(h){
       var el = document.getElementById("stake-total");
-      if (el) { el.textContent = fmtToken(decodeUint(h, 0)) + " $AORB"; markSrc("stake-total", "live"); }
+      if (el) { rtSetSafe("stakeTot", el, Number(decodeUint(h, 0) / 1000000000000000000n), rtFmtAorb); markSrc("stake-total", "live"); }
       stakeReadOk = true; enableStakeButtons();
       markLive("stake");
     }).catch(function(){
@@ -5190,7 +5213,7 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
         rtSet("psRaised", document.getElementById("ps-raised"), raisedBnb, function(v){ return fmtBnbShort(v) + " / 15 BNB"; });
         rtSet("psSold", document.getElementById("ps-sold"), raisedBnb * PRESALE_RATE_AORB, rtFmtAorb);
         var psFillEl = document.getElementById("ps-fill");
-        if (psFillEl) { var pct = Math.min(100, raisedBnb / PRESALE_HARDCAP_BNB * 100); if (rtLast.psFillPct !== pct) { rtLast.psFillPct = pct; psFillEl.style.width = pct + "%"; } }
+        if (psFillEl) { var pct = Math.min(100, raisedBnb / PRESALE_HARDCAP_BNB * 100); if (rtLast.psFillPct !== pct) { rtLast.psFillPct = pct; psFillEl.style.width = pct + "%"; } rtSetSafe("psPct", document.getElementById("ps-pct"), pct, function(v){ return v.toFixed(2) + "%"; }); }
         setTrustPresale(raisedBnb, "live");
         clearReadError("presale-status", "Could not read the presale total");
         presaleLiveLanded = true;
@@ -5261,6 +5284,227 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
       if (rtTick % 6 === 0) rtFetchStatusSnapshot();
     }).catch(function(){ finish(0); });
   }
+
+  /* --- RT-FEEDS: presale "just joined" + staking "recent stakers", added 2026-11-30 ---
+     Topics verified with cast keccak on 2026-11-30 against the deployed
+     contracts (contracts/AORBPresale.sol, contracts/AORBStaking.sol):
+       Bought(address indexed buyer, uint256 bnbWei, uint256 tokenAmount)
+         -> 0xa9a40dec7a304e5915d11358b968c1e8d365992abf20f82285d1df1b30c8e24c
+         (topics: [0]=event, [1]=buyer; data: bnbWei, tokenAmount)
+       Staked(address indexed user, uint256 indexed stakeIndex, uint256 amount, uint8 plan)
+         -> 0x11046f741396910185536955c79ec22a76d04229d188bc13962f8331b81008a9
+         (topics: [0]=event, [1]=user, [2]=stakeIndex; data: amount, plan)
+     Both decodes were verified against real receipts: Bought in tx
+     0x1f35a1138e31533d93cf2647bbdf0f580b98af6dab36e369a12173acbf4cc699
+     (0.005 BNB -> 1,000,000 $AORB) and Staked in tx
+     0x55e18dc269c7b9c2523b604a060c412b0b60a0bd5b2b050fc81765e5755a3076
+     (1,000,000 $AORB, plan 1, block 136540539).
+     ENDPOINT: eth_getLogs does NOT work on this page's rotating RPCs —
+     bsc-dataseed* answers -32005 "limit exceeded" (or a silent empty
+     array, which would be worse: it looks like "no events"), and
+     bsc.publicnode.com answers 403 from this VM. So logs use ONLY
+     https://rpc-bsc.48.club (CORS: Access-Control-Allow-Origin *, verified
+     2026-11-30), with NO fallback to the dataseeds — a failed logs call
+     keeps the last feed state and retries next round, it never shows a
+     false empty. eth_call reads are untouched (still the rotating list).
+     48.club is SLOW for logs (16-30s per 2,000-block chunk measured,
+     plus connection resets and 429s under load), so the staking backfill
+     is deliberately bounded (10 x 2,000 blocks, stop on first error) and
+     the forward watch uses tiny ranges only (~10 blocks per 30s tick).
+     If the staking backfill finds nothing, the feed honestly shows its
+     empty state — entries are NEVER invented. */
+  var TOPIC_BOUGHT = "0xa9a40dec7a304e5915d11358b968c1e8d365992abf20f82285d1df1b30c8e24c";
+  var TOPIC_STAKED = "0x11046f741396910185536955c79ec22a76d04229d188bc13962f8331b81008a9";
+  var RT_LOGS_RPC = "https://rpc-bsc.48.club";
+  function rtSetSafe(key, el, to, fmt){
+    /* rtSet/rtAnimate with a first-paint guard: before the RT-POLLER vars
+       initialise (setPresaleStats/refreshStakeTotal run first, from the
+       snapshot), set the value directly; afterwards animate on change
+       through the existing rtSet helper, sharing its rtLast keys. */
+    if (!el) return;
+    if (typeof rtLast === "undefined" || !rtLast) { el.textContent = fmt(to); return; }
+    rtSet(key, el, to, fmt);
+  }
+  function rpcLogs(method, params){
+    /* Logs-only RPC call: single endpoint (see header), 30s timeout for
+       the slow logs backend. Returns j.result as-is (an array for
+       eth_getLogs, a hex string for eth_blockNumber). */
+    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ try { ctrl.abort(); } catch (e) {} }, 30000) : null;
+    return fetch(RT_LOGS_RPC, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: method, params: params }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(res){
+      if (timer) clearTimeout(timer);
+      if (!res.ok) throw new Error("RPC HTTP " + res.status);
+      return res.json();
+    }).then(function(j){
+      if (!j || j.error) throw new Error((j && j.error && j.error.message) || "RPC error");
+      return j.result;
+    }).catch(function(e){
+      if (timer) clearTimeout(timer);
+      throw e;
+    });
+  }
+  function feedBlockNumber(){
+    return rpcLogs("eth_blockNumber", []).then(function(h){ return parseInt(h, 16); });
+  }
+  function feedGetLogs(address, topic, fromBlock, toBlock){
+    return rpcLogs("eth_getLogs", [{ address: address, topics: [topic], fromBlock: "0x" + fromBlock.toString(16), toBlock: "0x" + toBlock.toString(16) }]);
+  }
+  var feedBlockTs = {}; /* blockNumber -> ms epoch, cached */
+  function feedBlockTime(n){
+    if (feedBlockTs[n]) return Promise.resolve(feedBlockTs[n]);
+    return rpcLogs("eth_getBlockByNumber", ["0x" + n.toString(16), false]).then(function(b){
+      var ts = (b && b.timestamp) ? parseInt(b.timestamp, 16) * 1000 : Date.now();
+      feedBlockTs[n] = ts;
+      return ts;
+    }).catch(function(){ return Date.now(); });
+  }
+  function feedResolveTs(entries){
+    var blocks = [], seen = {};
+    entries.forEach(function(e){ if (!seen[e.block]) { seen[e.block] = true; blocks.push(e.block); } });
+    return Promise.all(blocks.map(function(b){ return feedBlockTime(b); })).then(function(){
+      entries.forEach(function(e){ e.tsMs = feedBlockTs[e.block] || Date.now(); });
+    });
+  }
+  var psFeed = []; /* presale entries, newest first: {tx, buyer, bnb, aorb, block, tsMs} */
+  var stFeed = []; /* staking entries, newest first: {tx, buyer, aorb, plan, block, tsMs} */
+  var feedHighWater = { presale: null, staking: null }; /* next fromBlock for the forward watch */
+  function truncAddr(a){ return a ? a.slice(0, 6) + "…" + a.slice(-4) : "—"; }
+  function agoText(tsMs){
+    var s = Math.max(0, Math.floor((Date.now() - (tsMs || Date.now())) / 1000));
+    if (s < 60) return s + "s ago";
+    var m = Math.floor(s / 60);
+    if (m < 60) return m + "m ago";
+    var h = Math.floor(m / 60);
+    if (h < 24) return h + "h ago";
+    return Math.floor(h / 24) + "d ago";
+  }
+  function feedHas(arr, e){
+    var tx = String(e.tx).toLowerCase();
+    for (var i = 0; i < arr.length; i++) if (String(arr[i].tx).toLowerCase() === tx) return true;
+    return false;
+  }
+  function feedUpsert(arr, e){
+    if (feedHas(arr, e)) return false;
+    arr.push(e);
+    arr.sort(function(a, b){ return (b.block - a.block) || ((b.tsMs || 0) - (a.tsMs || 0)); });
+    return true;
+  }
+  function fmtPsFeedAmt(e){
+    return (Math.round(e.bnb * 10000) / 10000).toString() + " BNB → " + Math.round(e.aorb).toLocaleString("en-US") + " $AORB";
+  }
+  function fmtStakeFeedAmt(e){
+    var plan = ["Flex", "30-day", "90-day"][e.plan];
+    return Math.round(e.aorb).toLocaleString("en-US") + " $AORB · " + (plan || ("plan " + e.plan));
+  }
+  function renderFeed(listId, entries, fmtAmt, emptyText){
+    var ul = document.getElementById(listId);
+    if (!ul) return;
+    if (!entries || !entries.length) { ul.innerHTML = '<li class="feed-empty">' + emptyText + '</li>'; return; }
+    ul.innerHTML = entries.slice(0, 5).map(function(e){
+      var ts = e.tsMs || Date.now();
+      return '<li class="feed-row"><a class="feed-addr" href="https://bscscan.com/tx/' + e.tx + '" target="_blank" rel="noopener">' + truncAddr(e.buyer) + '</a><span class="feed-amt">' + fmtAmt(e) + '</span><span class="feed-ago" data-ts="' + ts + '">' + agoText(ts) + '</span></li>';
+    }).join("");
+  }
+  function decodeBought(lg){
+    try {
+      if (!lg || !lg.topics || lg.topics.length < 2 || !lg.data || !lg.transactionHash) return null;
+      var d = lg.data.replace(/^0x/, "");
+      return { tx: lg.transactionHash, buyer: "0x" + lg.topics[1].slice(26), bnb: Number(BigInt("0x" + (d.slice(0, 64) || "0"))) / 1e18, aorb: Number(BigInt("0x" + (d.slice(64, 128) || "0"))) / 1e18, block: parseInt(lg.blockNumber, 16), tsMs: 0 };
+    } catch (e) { return null; }
+  }
+  function decodeStaked(lg){
+    try {
+      if (!lg || !lg.topics || lg.topics.length < 3 || !lg.data || !lg.transactionHash) return null;
+      var d = lg.data.replace(/^0x/, "");
+      return { tx: lg.transactionHash, buyer: "0x" + lg.topics[1].slice(26), aorb: Number(BigInt("0x" + (d.slice(0, 64) || "0"))) / 1e18, plan: Number(BigInt("0x" + (d.slice(64, 128) || "0"))), block: parseInt(lg.blockNumber, 16), tsMs: 0 };
+    } catch (e) { return null; }
+  }
+  function feedSeedPresale(){
+    /* First paint + 30s refresh: the bot's status.json recentJoins (real
+       Bought events only — if fewer than 5 buys exist, only those list). */
+    var urls = ["https://agentorb.live/status.json", "status.json"], idx = 0;
+    (function attempt(){
+      if (idx >= urls.length) return;
+      fetch(urls[idx++] + "?t=" + Math.floor(Date.now() / 30000), { cache: "no-store" }).then(function(res){
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      }).then(function(data){
+        var joins = data && data.recentJoins;
+        if (!Array.isArray(joins)) return;
+        var changed = false;
+        joins.forEach(function(j){
+          if (!j || !j.buyer || !j.txHash) return;
+          changed = feedUpsert(psFeed, { tx: j.txHash, buyer: String(j.buyer).toLowerCase(), bnb: Number(j.bnbAmount) || 0, aorb: Number(j.aorbAmount) || 0, block: Number(j.blockNumber) || 0, tsMs: j.blockTime ? Date.parse(j.blockTime) : Date.now() }) || changed;
+        });
+        if (changed) renderFeed("ps-feed", psFeed, fmtPsFeedAmt, "No presale buys yet — the first buy will appear here live.");
+      }).catch(function(){ attempt(); });
+    })();
+  }
+  function feedPollOne(kind, address, topic, latest, decode, listId, fmtAmt, emptyText){
+    /* Forward watch: tiny range [highWater, latest] only. On failure the
+       high-water mark does NOT advance, so the same range retries. */
+    var arr = (kind === "presale") ? psFeed : stFeed;
+    var from = feedHighWater[kind];
+    if (from === null || from === undefined) from = latest;
+    if (from > latest) return;
+    feedGetLogs(address, topic, from, latest).then(function(logs){
+      feedHighWater[kind] = latest + 1;
+      var fresh = [];
+      (logs || []).forEach(function(lg){ var e = decode(lg); if (e && !feedHas(arr, e)) fresh.push(e); });
+      if (!fresh.length) return;
+      feedResolveTs(fresh).then(function(){
+        var changed = false;
+        fresh.forEach(function(e){ changed = feedUpsert(arr, e) || changed; });
+        if (changed) renderFeed(listId, arr, fmtAmt, emptyText);
+      });
+    }).catch(function(){ /* logs backend down — keep last state, retry next round */ });
+  }
+  function feedPollLogs(){
+    feedBlockNumber().then(function(latest){
+      feedPollOne("presale", CONTRACTS.presale, TOPIC_BOUGHT, latest, decodeBought, "ps-feed", fmtPsFeedAmt, "No presale buys yet — the first buy will appear here live.");
+      feedPollOne("staking", CONTRACTS.staking, TOPIC_STAKED, latest, decodeStaked, "stake-feed", fmtStakeFeedAmt, "No stakes seen yet — watching the chain live; new stakes appear here as they land.");
+    }).catch(function(){ /* next round retries */ });
+  }
+  var STAKE_BACKFILL_CHUNKS = 10, STAKE_BACKFILL_SPAN = 2000; /* 20,000 blocks back, ~2 days */
+  function stakeBackfill(){
+    /* One-time history scan for the staking feed (no snapshot source
+       exists for stakes). Bounded and best-effort: stops at 5 entries,
+       after 10 chunks, or on the first RPC error — the forward watch
+       keeps running either way, and the empty state stays honest. */
+    feedBlockNumber().then(function(latest){
+      var end = latest, chunk = 0, found = 0;
+      (function next(){
+        if (chunk >= STAKE_BACKFILL_CHUNKS || found >= 5) return;
+        var from = Math.max(0, end - STAKE_BACKFILL_SPAN + 1);
+        feedGetLogs(CONTRACTS.staking, TOPIC_STAKED, from, end).then(function(logs){
+          var fresh = [];
+          (logs || []).forEach(function(lg){ var e = decodeStaked(lg); if (e && !feedHas(stFeed, e)) { fresh.push(e); found++; } });
+          feedResolveTs(fresh).then(function(){
+            var changed = false;
+            fresh.forEach(function(e){ changed = feedUpsert(stFeed, e) || changed; });
+            if (changed) renderFeed("stake-feed", stFeed, fmtStakeFeedAmt, "No stakes seen yet — watching the chain live; new stakes appear here as they land.");
+            chunk++; end = from - 1;
+            setTimeout(next, 250);
+          });
+        }).catch(function(){ /* RPC refused the range — stop the backfill; live watch continues */ });
+      })();
+    }).catch(function(){});
+  }
+  /* "x s/m ago" ticks every second on both feeds. */
+  setInterval(function(){
+    var els = document.querySelectorAll(".feed-ago[data-ts]");
+    for (var i = 0; i < els.length; i++) els[i].textContent = agoText(Number(els[i].getAttribute("data-ts")));
+  }, 1000);
+  feedSeedPresale();
+  stakeBackfill();
+  feedPollLogs();
+  setInterval(feedPollLogs, 30000);
+  setInterval(feedSeedPresale, 30000);
 
   /* --- public reads run without a wallet: read on load and every 30s --- */
   refreshLive();

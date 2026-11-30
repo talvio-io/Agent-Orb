@@ -73,7 +73,8 @@
   .topnav a:hover{color:var(--text);background:var(--panel2)}
   .topbar-cta{flex-shrink:0;background:var(--gold);color:#1a1405 !important;font-weight:800;border-radius:999px;padding:10px 18px !important}
   .topbar-cta:hover{background:var(--gold2) !important}
-  @media(max-width:760px){.topbar-in{flex-wrap:wrap;gap:8px 10px;padding-top:8px;padding-bottom:10px}.topnav{order:3;flex:1 1 100%;margin-left:0;overflow-x:auto;padding-bottom:2px}.topnav a{padding:8px 10px;font-size:13px}.topnav a:not([href="#scan"]):not([href="#referral"]):not([href="#agent"]):not(.topbar-cta){display:none}.topbar-cta{margin-left:auto;padding:10px 14px !important;font-size:13px}}
+  @media(max-width:900px){.topbar-in{flex-wrap:wrap;gap:8px 10px;padding-top:8px;padding-bottom:10px}.brand-name small{display:none}.topnav{order:3;flex:1 1 100%;margin-left:0;overflow-x:auto;padding-bottom:2px}.topnav a{padding:8px 10px;font-size:13px}.topnav a:not([href="#scan"]):not([href="#referral"]):not([href="#agent"]):not(.topbar-cta){display:none}.topbar-cta{margin-left:auto;padding:10px 14px !important;font-size:13px}}
+  @media(max-width:480px){.topnav a:not([href="#scan"]):not(.topbar-cta){display:none}} /* BUG 2 (2026-11-30): at 360–480px even Scan + Referral + Agents + CTA overflowed the 320–350px nav row and pushed "Check your Orbs" 18–48px past the right edge — only Scan + CTA stay, so the CTA is always fully visible. Breakpoint widened 760→900px so the 828px phone width gets the wrapped layout instead of the scrollable desktop nav, where the CTA sat at x≈1705. Brand tagline hidden ≤900px: it alone made the brand 328px wide. */
   /* ---------- hero ---------- */
   .hero{position:relative;overflow:hidden;background:#080604;border-bottom:1px solid var(--line)}
   .hero-bg{position:absolute;inset:0}
@@ -195,7 +196,8 @@
   .alt-sec{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .claim-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
   @media(max-width:820px){.claim-steps{grid-template-columns:1fr}}
-  .cstep{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .cstep{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;min-width:0;overflow-wrap:break-word} /* BUG 2 (2026-11-30): min-width:0 stops the 42-char VestingWallet address forcing the 1fr track 12px past the viewport (docScrollW 402 at 390px — the page-level overflow that cut off right-edge buttons/lines); overflow-wrap lets the address break inside the card instead of overflowing it */
+  .cstep a{overflow-wrap:anywhere}
   .cstep .cn{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--gold);border:1px solid rgba(240,185,11,.45);border-radius:999px;padding:3px 10px;display:inline-block}
   .cstep .cn.green{color:var(--green);border-color:rgba(43,217,143,.5)}
   .cstep .cn.ember{color:var(--ember);border-color:rgba(255,106,61,.5)}
@@ -323,7 +325,7 @@
   .file-chips span, .file-chips a{font-family:var(--mono);font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--gold2);text-decoration:none}
   .file-chips span b, .file-chips a b{color:var(--muted);font-weight:500}
   .total-link{display:block;text-decoration:none}
-  .total-link-inline{text-decoration:none;color:inherit}
+  .total-link-inline{text-decoration:none;color:inherit;overflow-wrap:anywhere} /* BUG 2 (2026-11-30): long 0x addresses inside inline links must break instead of widening their container — this was also overflowing the "Total staked so far" line and the .pd address lines by a few px */
   .checkin-total{margin-top:10px;font-size:13.5px;color:var(--muted);line-height:1.6}
   .agent-points{margin-top:22px;display:grid;gap:12px}
   .agent-points li{display:flex;gap:13px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 17px;font-size:14.5px;line-height:1.6;color:var(--muted)}
@@ -387,6 +389,7 @@
   .toast.show{transform:translate(-50%,0);opacity:1}
   /* ---------- mint & claim panels ---------- */
   .tx-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px;align-items:start}
+  .tx-grid>*{min-width:0} /* BUG 2 (2026-11-30): grid items default min-width:auto — the claim panel's .tx-total (nowrap total) forced the 1fr track to 358px at a 360px viewport (docScrollW 378). min-width:0 lets the track be the viewport width; the total itself wraps (see .tx-total below) instead of forcing the page wider */
   @media(max-width:900px){.tx-grid{grid-template-columns:1fr}}
   .tx-panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px}
   .tx-panel h3{font-family:var(--display);font-size:21px;font-weight:800;line-height:1.2}
@@ -442,9 +445,10 @@
   .stake-plan-btns{display:flex;flex-direction:column;gap:8px;margin-top:10px}
   .stake-plan-btn{width:100%;box-sizing:border-box;text-align:left;background:#0a0806;border:1px solid var(--line);border-radius:11px;color:var(--text);font-family:var(--mono);font-size:14.5px;padding:12px 14px;min-height:48px;cursor:pointer}
   .stake-plan-btn.active{border-color:var(--gold);background:var(--panel2);box-shadow:0 0 0 1px var(--gold)}
-  .tx-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:#0a0806;border:1px dashed rgba(240,185,11,.45);border-radius:12px;padding:13px 16px}
+  .tx-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:#0a0806;border:1px dashed rgba(240,185,11,.45);border-radius:12px;padding:13px 16px;flex-wrap:wrap}
   .tx-total .tk2{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted2);text-transform:uppercase}
   .tx-total .tv2{font-family:var(--mono);font-size:19px;font-weight:700;color:var(--gold2);white-space:nowrap}
+  @media(max-width:480px){.tx-total .tv2{white-space:normal}} /* BUG 2: the live Claim All total ("14,340,000 $AORB · 0.00336 BNB fee", ~420px at 19px mono) is nowrap — at 360px it would spill past the panel and the viewport. It now wraps between words on narrow screens; the label stays on its own line via flex-wrap. NOTE: this rule must stay AFTER the .tv2 rule above — same specificity, later wins. */
   .tx-actions{display:flex;flex-wrap:wrap;gap:10px}
   .btn-mint{flex:1 1 150px;border-radius:999px;padding:13px 18px;font-weight:800;font-size:14.5px;border:1px solid transparent}
   .btn-mint.free{background:var(--green);color:#06281a}
@@ -680,13 +684,14 @@
   .ab-live{font-family:var(--mono);font-size:12px;line-height:1.55;color:var(--muted);min-width:0}
   .ab-live b{color:var(--gold2);white-space:nowrap}
   .ab-live .ab-tier{color:var(--text)}
-  .ab-btns{margin-left:auto;display:flex;gap:8px;flex-shrink:0}
+  .ab-btns{margin-left:auto;display:flex;gap:8px;flex-shrink:0;min-width:0}
   .ab-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;font-size:14px;padding:11px 20px;border-radius:999px;min-height:44px;white-space:nowrap}
   .ab-btn.mint{background:var(--green);color:#06281a}
   .ab-btn.claim{background:var(--gold);color:#1a1405}
   body{padding-bottom:78px}
   .toast{bottom:96px}
   @media(max-width:560px){.ab-live .ab-tier{display:none}.ab-btn{padding:11px 15px;font-size:13.5px}}
+  @media(max-width:640px){.action-bar-in{flex-wrap:wrap;gap:6px 10px}.ab-live{flex:1 1 100%}.ab-btns{margin-left:0;flex:1 1 100%;min-width:0}.ab-btn{flex:1 1 0;min-width:0;padding:11px 10px}} /* BUG 2 (2026-11-30): at phone widths the Mint/Claim buttons get their own full-width row and share it 50/50 — the sticky Claim button can never be pushed past the right edge, whatever the live text width or font fallback */
   .ref-share-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
   .ref-tier .rt-prize{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--gold2);margin-top:8px}
   /* ---------- referral standings (from orbs.json) ---------- */
@@ -2825,6 +2830,15 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
     var s = v.toFixed(6).replace(/0+$/, "").replace(/\.$/, "");
     return (s === "" || s === "-0" ? "0" : s) + " BNB";
   }
+  /* BUG 3 (2026-11-30): round a BNB float to 6 decimals and trim the
+     tail — kills float32-style artifacts such as 0.004999999888241291
+     showing up where 0.005 was typed (0.005 stored as float32).
+     Use for every BNB amount parsed from, or echoed back to, an input. */
+  function fmtBnbClean(v){
+    if (!(v >= 0) || !isFinite(v)) return "0";
+    var s = (Math.round(v * 1000000) / 1000000).toFixed(6).replace(/0+$/, "").replace(/\.$/, "");
+    return (s === "" || s === "-0" ? "0" : s);
+  }
   function fmtNum(v){ return Math.round(v).toLocaleString("en-US"); }
 
   /* --- wallet connect: ONE shared connection for the whole page ---
@@ -3800,17 +3814,22 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
       supplySnapshotMinted = Math.round(minted);
       renderSupplySnapshot();
     }
-    /* Claimed: the event-based number from status.json is the ONLY
-       claimed figure anywhere on the page. The 12B − pool balance
-       derivation is NEVER shown as claimed — verified 01:05 UTC,
-       events say 420,000 while 12B − pool says 460,000 (40,000
-       $AORB unexplained); the pool balance is shown only as
-       "pool balance" in the trust checklist. */
+    /* Claimed (BUG 1, 2026-11-30): the event-based number from
+       status.json fills claimed ONLY until the first live guarded
+       12B − pool read lands (rtApplyClaimedLive, 5s poller). Once
+       claimedLiveLanded is true, the LIVE value wins and this
+       snapshot branch must never overwrite it: refreshTrustData()
+       re-runs every 30s inside refreshLive(), and the unguarded
+       write below was dragging live 590,000 back to the stale
+       snapshot 580,000 — where it stuck, because this write
+       bypasses rtLast.claimed so the poller saw no change to
+       re-apply. (The old 40,000 gap was proven to be claims
+       landing after the snapshot, not a math error — 03:05 WIB.) */
     var claimed = statusNum(data, ["claimed", "totalClaimed", "claimedAorb", "claimedPaid", "claimedTotal"]);
-    if (claimed !== null) {
+    if (claimed !== null && !claimedLiveLanded) {
       if (claimed >= 1e15) claimed = claimed / 1e18; /* wei-denominated file */
       statusClaimedLanded = true;
-      setClaimedFigures(BigInt(Math.round(claimed)) * 1000000000000000000n);
+      setClaimedFigures(BigInt(Math.round(claimed)) * 1000000000000000000n, "snapshot");
     }
     /* Referral paid: snapshot fills instantly; the live
        350M − balanceOf(Orb) read replaces it. */
@@ -3959,7 +3978,7 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
          Nothing is invented: a source that has not delivered leaves
          its figure at "—", and a failed live read keeps the last
          snapshot value with the real chain error in its status line. --- */
-  var trustBusy = false, statusClaimedLanded = false;
+  var trustBusy = false, statusClaimedLanded = false, claimedLiveLanded = false; /* BUG 1 (2026-11-30): set the first time the 5s poller applies the guarded live 12B − pool claimed figure (rtApplyClaimedLive). While true, fillFromSnapshot must NEVER overwrite claimed with the stale status.json event sum — the 30s refreshTrustData() inside refreshLive() was doing exactly that (live 590,000 → snapshot 580,000, and it stuck because that write bypasses rtLast.claimed). Cleared again only if the dead-address guard trips, so the snapshot event sum can take over as the fallback. */
   function statusNum(obj, keys){
     if (!obj || typeof obj !== "object") return null;
     for (var i = 0; i < keys.length; i++) {
@@ -4190,17 +4209,18 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
      and the live-feed line all show the same number — the live
      guarded 12B − pool total from the poller, or the event-based
      total from status.json when the guard has tripped. */
-  function setClaimedFigures(claimedWei){
+  function setClaimedFigures(claimedWei, src){
     if (claimedWei < 0n) claimedWei = 0n;
     proofClaimedWei = claimedWei;
+    var s = src || "live"; /* snapshot fills mark snapshot; live poller reads mark live */
     var txt = fmtToken(claimedWei) + " $AORB";
-    if (claimedEl) { claimedEl.textContent = txt; markSrc("claimed-value", "live"); }
+    if (claimedEl) { claimedEl.textContent = txt; markSrc("claimed-value", s); }
     var pc = document.getElementById("proof-claimed");
-    if (pc) { pc.innerHTML = fmtToken(claimedWei) + " <em>$AORB</em>"; markSrc("proof-claimed", "live"); }
+    if (pc) { pc.innerHTML = fmtToken(claimedWei) + " <em>$AORB</em>"; markSrc("proof-claimed", s); }
     var awc = document.getElementById("aw-claimed");
-    if (awc) { awc.textContent = txt; markSrc("aw-claimed", "live"); }
+    if (awc) { awc.textContent = txt; markSrc("aw-claimed", s); }
     var trc = document.getElementById("tr-claimed");
-    if (trc) { trc.textContent = txt; markSrc("tr-claimed", "live"); }
+    if (trc) { trc.textContent = txt; markSrc("tr-claimed", s); }
   }
   /* --- live total staked: totalPrincipal() of the staking contract --- */
   function refreshStakeTotal(){
@@ -4481,13 +4501,35 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
     var parts = String(str).split("."), whole = parts[0] || "0", frac = (parts[1] || "").padEnd(18, "0").slice(0, 18);
     return BigInt(whole) * 1000000000000000000n + BigInt(frac || "0");
   }
+  /* BUG 3 (2026-11-30): the presale input is a 0.005-step BNB amount.
+     Some phone browsers store the stepped value as float32, so the
+     field showed 0.004999999888241291 for 0.005 — and bnbToWei() then
+     parsed it as 4,999,999,888,241,291 wei, BELOW the 0.005 BNB
+     minimum, so a correct buy could be rejected. Snap the field to
+     the nearest 0.005 step (3 decimals, exact) on change/blur and
+     right before any read; calcPresale rounds the same way for its
+     $AORB math so the preview never shows a float artifact either. */
+  function normPresaleAmount(){
+    if (!presaleAmount) return 0;
+    var v = parseFloat(presaleAmount.value);
+    if (!(v > 0)) return 0;
+    v = Math.round(v / 0.005) * 0.005;
+    v = Math.round(v * 1000) / 1000;
+    presaleAmount.value = v.toFixed(3);
+    return v;
+  }
   function calcPresale(){
     if (!presaleAmount || !presaleOut) return;
-    var v = parseFloat(presaleAmount.value);
+    var v = Math.round(parseFloat(presaleAmount.value) * 1000) / 1000;
     if (!(v > 0)) { presaleOut.textContent = "— $AORB"; return; }
     presaleOut.textContent = Math.round(v * 200000000).toLocaleString("en-US") + " $AORB";
   }
-  if (presaleAmount) presaleAmount.addEventListener("input", calcPresale);
+  if (presaleAmount) {
+    presaleAmount.addEventListener("input", calcPresale);
+    presaleAmount.addEventListener("change", function(){ normPresaleAmount(); calcPresale(); });
+    presaleAmount.addEventListener("blur", function(){ normPresaleAmount(); calcPresale(); });
+    normPresaleAmount();
+  }
   calcPresale();
   function refreshPresaleAllowance(){
     var el = document.getElementById("presale-allowance");
@@ -4508,6 +4550,7 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
   }
   if (btnPresale) btnPresale.addEventListener("click", function(){
     if (!requireWallet("presale-status")) return;
+    normPresaleAmount(); /* BUG 3: snap the field to a clean 0.005 step before parsing — never parse a float artifact into wei */
     var wei;
     try { wei = bnbToWei(presaleAmount.value); } catch (e) { wei = 0n; }
     if (wei < 5000000000000000n) { setStatus("presale-status", "Minimum buy is 0.005 BNB = 1,000,000 $AORB.", "err"); return; }
@@ -4531,6 +4574,17 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
   /* --- stake: approve once if needed, then stake; unstake takes the latest stake --- */
   var stakePlan = document.getElementById("stake-plan"),
       stakeAmount = document.getElementById("stake-amount");
+  /* BUG 3: stake amounts are whole $AORB — round the field to an
+     integer on change/blur so no float artifact is ever parsed. */
+  if (stakeAmount) {
+    var normStakeAmount = function(){
+      var v = parseFloat(stakeAmount.value);
+      if (!(v > 0)) return;
+      stakeAmount.value = String(Math.round(v));
+    };
+    stakeAmount.addEventListener("change", normStakeAmount);
+    stakeAmount.addEventListener("blur", normStakeAmount);
+  }
   /* --- stake plan buttons: big tappable alternative to the native select (in-app browsers) --- */
   (function(){
     var planBtns = document.querySelectorAll(".stake-plan-btn");
@@ -5109,12 +5163,12 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
       if (claimed >= 1e15) claimed = claimed / 1e18; /* wei-denominated file */
       var cTo = Math.round(claimed);
       if (rtLast.claimed !== undefined && cTo < rtLast.claimed) cTo = rtLast.claimed; /* snapshot is stale — never drag the live figure backwards */
-      if (rtLast.claimed === undefined) { rtLast.claimed = cTo; setClaimedFigures(BigInt(cTo) * 1000000000000000000n); }
+      if (rtLast.claimed === undefined) { rtLast.claimed = cTo; setClaimedFigures(BigInt(cTo) * 1000000000000000000n, "snapshot"); }
       else if (rtLast.claimed !== cTo) {
         var cFrom = rtLast.claimed; rtLast.claimed = cTo;
         var cEl = document.getElementById("claimed-value");
         if (cEl) rtFlash(cEl);
-        rtAnimate(cFrom, cTo, function(v){ setClaimedFigures(BigInt(Math.round(v)) * 1000000000000000000n); });
+        rtAnimate(cFrom, cTo, function(v){ setClaimedFigures(BigInt(Math.round(v)) * 1000000000000000000n, "snapshot"); });
       }
     }
     var buyers = statusNum(data, ["presaleBuyers", "presaleBuyerCount", "presaleWallets"]);
@@ -5140,9 +5194,14 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
         markSrc("claimed-value", "snapshot"); markSrc("proof-claimed", "snapshot");
         markSrc("aw-claimed", "snapshot"); markSrc("tr-claimed", "snapshot");
       }
+      /* Guard tripped: the live figure is no longer trustworthy —
+         release the lock so the snapshot event sum (fillFromSnapshot /
+         rtApplyStatusSnapshot) can take over as the fallback. */
+      claimedLiveLanded = false;
       return;
     }
     rtClaimedGuardOk = true;
+    claimedLiveLanded = true; /* BUG 1: from here on, the snapshot must never overwrite claimed. */
     var claimedWei = CLAIM_POOL_TOTAL_WEI - poolWei;
     if (claimedWei < 0n) claimedWei = 0n;
     var cTo = Math.round(Number(claimedWei / 1000000000000000000n));

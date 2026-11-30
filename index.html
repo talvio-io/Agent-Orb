@@ -1690,7 +1690,7 @@ REPORT: claimed &lt;N Orbs · X $AORB · fee Y BNB · tx hash&gt; | pending &lt;
         <div class="burn-list">
           <div class="burn-item"><span class="bn">1</span><div><h4>Unsold presale tokens burn</h4><p>When the presale closes, every unsold $AORB is burned. Nothing goes back to the team.</p></div></div>
           <div class="burn-item"><span class="bn">2</span><div><h4>Leftover claim pool burns</h4><p>Once minting ends, claim-pool tokens above what unclaimed Orbs are still owed are burned. Unclaimed Orbs stay payable — <strong style="color:var(--text)">always</strong>. Only the true excess burns.</p></div></div>
-          <div class="burn-item"><span class="bn">3</span><div><h4>Buyback &amp; burn — run by the owner</h4><p>All BNB from paid mints and claim fees goes <strong style="color:var(--text)">straight to the owner wallet</strong> — the contracts hold no BNB balance to withdraw. The owner runs the buyback personally: <strong style="color:var(--text)">50% of that revenue</strong> buys $AORB on the market and burns it, monthly, with the transaction published. No buyback has happened yet — protocol BNB revenue so far is 0.0053 BNB (one presale buy, 29 Nov 2026).</p></div></div>
+          <div class="burn-item"><span class="bn">3</span><div><h4>Buyback &amp; burn — run by the owner</h4><p>All BNB from paid mints and claim fees goes <strong style="color:var(--text)">straight to the owner wallet</strong> — the contracts hold no BNB balance to withdraw. The owner runs the buyback personally: <strong style="color:var(--text)">50% of that revenue</strong> buys $AORB on the market and burns it, monthly, with the transaction published. No buyback has happened yet — protocol BNB revenue so far is 0.0103 BNB (two presale buys, 29–30 Nov 2026).</p></div></div>
         </div>
         <div class="sb-foot">▸ EVERY BURN IS ON-CHAIN AT 0x…dEaD · TOTAL SUPPLY NEVER INCREASES · NO NEW MINT, EVER</div>
       </article>
@@ -1857,7 +1857,7 @@ REPORT: staked &lt;X $AORB · plan N&gt; | rewards pending &lt;X&gt; | free bala
       <div class="proof p-span6" id="burn-counter" aria-label="Live burned $AORB counter">
         <a class="total-link" href="https://bscscan.com/token/0x44fEa5F7E302a9bf973E7DB3bD859CCDE9d1D229?a=0x000000000000000000000000000000000000dEaD" target="_blank" rel="noopener"><div class="pv" id="burned-value">—</div></a>
         <div class="pk">BURNED FOREVER</div>
-        <p class="pd">50% of all protocol BNB revenue goes to monthly buyback &amp; burn, and idle claim-pool excess is burnable. Every burn lands in the dead address — this counter is its live balance. No buyback has happened yet — protocol BNB revenue so far is 0.0053 BNB (one presale buy, 1,060,000 $AORB, 29 Nov 2026), so the monthly buyback starts once there is more revenue.</p>
+        <p class="pd">50% of all protocol BNB revenue goes to monthly buyback &amp; burn, and idle claim-pool excess is burnable. Every burn lands in the dead address — this counter is its live balance. No buyback has happened yet — protocol BNB revenue so far is 0.0103 BNB (two presale buys, 2,060,000 $AORB, 29–30 Nov 2026), so the monthly buyback starts once there is more revenue.</p>
         <p class="pd" style="margin-top:8px"><span class="mono" style="font-size:12px;color:var(--muted2)">Dead address · 0x000000000000000000000000000000000000dEaD · balanceOf read live</span></p>
       </div>
       <div class="proof p-span6" id="claimed-counter" aria-label="Live total claimed and paid $AORB counter">
@@ -2387,7 +2387,7 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
       </details>
       <details>
         <summary>What gets burned? <span class="plus">+</span></summary>
-        <div class="faq-body">Three things: <strong>unsold presale tokens</strong>, <strong>claim-pool leftovers</strong> above what unclaimed Orbs are still owed, and <strong>buyback burns</strong>. All BNB revenue (paid mints + claim fees) goes straight to the <strong>owner wallet</strong> — the contracts hold no BNB to withdraw. The owner personally spends <strong>50% of it</strong> on monthly buyback &amp; burn after listing. No buyback has happened yet — protocol BNB revenue so far is 0.0053 BNB (one presale buy, 1,060,000 $AORB, 29 Nov 2026). All burns go to 0x…dEaD, on-chain for anyone to verify.</div>
+        <div class="faq-body">Three things: <strong>unsold presale tokens</strong>, <strong>claim-pool leftovers</strong> above what unclaimed Orbs are still owed, and <strong>buyback burns</strong>. All BNB revenue (paid mints + claim fees) goes straight to the <strong>owner wallet</strong> — the contracts hold no BNB to withdraw. The owner personally spends <strong>50% of it</strong> on monthly buyback &amp; burn after listing. No buyback has happened yet — protocol BNB revenue so far is 0.0103 BNB (two presale buys, 2,060,000 $AORB, 29–30 Nov 2026). All burns go to 0x…dEaD, on-chain for anyone to verify.</div>
       </details>
       <details>
         <summary>Presale: what's the minimum? <span class="plus">+</span></summary>
@@ -2508,6 +2508,15 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
     var wuL = document.getElementById("wu-left"); if (wuL) wuL.textContent = leftTxt;
     var mpL = document.getElementById("mp-left"); if (mpL) mpL.textContent = leftTxt;
     var abL = document.getElementById("ab-left"); if (abL) abL.textContent = leftTxt;
+    /* Current window number, from the clock (2026-11-30): the window id
+       is floor(now/3600) — verified equal to on-chain currentWindow —
+       so it is known the instant the page loads, with no RPC wait.
+       The live read in refreshLive() then confirms/replaces it. Only
+       shown while no live window (or a stale one) is on screen, so a
+       live on-chain value is never overwritten by the clock. */
+    var clockWid = Math.floor(utcMs / 1000 / 3600);
+    var awWin0 = document.getElementById("aw-window");
+    if (awWin0 && (!liveWindow || liveWindow.id !== clockWid)) awWin0.textContent = "#" + clockWid;
     if (rtFill) rtFill.style.width = ((utcMs - hourStart) / windowMs * 100).toFixed(2) + "%";
     renderScarcityLines(Math.max(0, Math.floor((end - utcMs) / 1000)));
   }
@@ -3058,19 +3067,34 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
   }
   function refreshLive(){
     if (CONTRACTS.orb) {
-      ethCall(CONTRACTS.orb, SEL.mintOpen).then(function(openHex){
-        var open = decodeBool(openHex);
-        return ethCall(CONTRACTS.orb, SEL.currentWindow).then(function(wHex){
-          var wid = decodeUint(wHex, 0);
-          return ethCall(CONTRACTS.orb, SEL.windowMinted + encUint(wid)).then(function(mHex){
-            var minted = Number(decodeUint(mHex, 0));
-            return ethCall(CONTRACTS.orb, SEL.windowPaid + encUint(wid)).then(function(pHex){
-              return { wid: wid, minted: minted, paid: Number(decodeUint(pHex, 0)), open: open };
-            }).catch(function(){
-              return { wid: wid, minted: minted, paid: 0, open: open };
-            });
-          });
-        });
+      /* Window state, read in PARALLEL (2026-11-30): the four calls
+         used to chain sequentially — mintOpen → currentWindow →
+         windowMinted → windowPaid — each with up to 4 RPC endpoints
+         × 8s timeout, so the first live window read could take
+         30–60s and the window fill sat at "—/110" meanwhile. The
+         window id is clock-derived (floor(now/3600), verified equal
+         to on-chain currentWindow), so the fill/paid reads fire
+         against the clock window in the same round trip as mintOpen
+         and currentWindow. If on-chain currentWindow ever disagrees
+         with the clock, the fill/paid are re-read once for the
+         on-chain window (defensive — never show the wrong window's
+         fill). A failed windowPaid still falls back to 0, as before;
+         any other failure keeps the old setReadError path. Every
+         downstream writer below is unchanged. */
+      var clockWid = Math.floor(Date.now() / 1000 / 3600);
+      var pOpen = ethCall(CONTRACTS.orb, SEL.mintOpen).then(function(h){ return decodeBool(h); });
+      var pCur = ethCall(CONTRACTS.orb, SEL.currentWindow).then(function(h){ return Number(decodeUint(h, 0)); }); /* Number, not BigInt: the wid !== clockWid guard below compares numbers — a BigInt would never === a Number and the defensive re-read would fire on every refresh */
+      var pMinted = ethCall(CONTRACTS.orb, SEL.windowMinted + encUint(clockWid)).then(function(h){ return Number(decodeUint(h, 0)); });
+      var pPaid = ethCall(CONTRACTS.orb, SEL.windowPaid + encUint(clockWid)).then(function(h){ return Number(decodeUint(h, 0)); }).catch(function(){ return 0; });
+      Promise.all([pOpen, pCur, pMinted, pPaid]).then(function(vals){
+        var open = vals[0], wid = vals[1], minted = vals[2], paid = vals[3];
+        if (wid !== clockWid) {
+          return Promise.all([
+            ethCall(CONTRACTS.orb, SEL.windowMinted + encUint(wid)).then(function(h){ return Number(decodeUint(h, 0)); }),
+            ethCall(CONTRACTS.orb, SEL.windowPaid + encUint(wid)).then(function(h){ return Number(decodeUint(h, 0)); }).catch(function(){ return 0; })
+          ]).then(function(vals2){ return { wid: wid, minted: vals2[0], paid: vals2[1], open: open }; });
+        }
+        return { wid: wid, minted: minted, paid: paid, open: open };
       }).then(function(state){
         if (!state) return;
         clearReadError("mint-status", "Could not read the mint state");
@@ -3827,6 +3851,38 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
       var tpEl = document.getElementById("tc-pool-v");
       if (tpEl) { tpEl.textContent = fmtToken(BigInt(Math.round(poolBal)) * 1000000000000000000n) + " $AORB"; markSrc("tc-pool-v", "snapshot"); }
     }
+    /* Mint status: snapshot fills instantly (2026-11-30); the live
+       mintOpen() read replaces it. No ✓ tick: the tick means a live
+       chain read. Null (read failed in the refresh run) keeps the
+       old live-only behavior: "—" until the first RPC read answers.
+       A boolean false is a real value — never treated as missing. */
+    var snapMintOpen = (data && typeof data.mintOpen === "boolean") ? data.mintOpen : null;
+    if (snapMintOpen !== null) {
+      var tcM = document.getElementById("tc-mint"), tcMV = document.getElementById("tc-mint-v");
+      if (tcM && tcMV) {
+        tcM.classList.toggle("ok", snapMintOpen);
+        tcM.classList.toggle("off", !snapMintOpen);
+        tcMV.textContent = snapMintOpen ? (isZh() ? "铸造已开放" : "Mint open") : (isZh() ? "铸造已关闭" : "Mint closed");
+        markSrc("tc-mint-v", "snapshot");
+      }
+    }
+    /* Closed-window totals: snapshot fills instantly (2026-11-30);
+       orbs.json still replaces/confirms them via renderTrackRecord /
+       refreshLiveFeed. 0 is honest here — it means the ledger really
+       holds zero sealed windows. Null leaves the "—" until orbs.json
+       lands. */
+    var winClosed = statusNum(data, ["windowsClosed"]);
+    var orbsClosed = statusNum(data, ["orbsInClosedWindows"]);
+    if (winClosed !== null) {
+      var twEl = document.getElementById("tr-windows");
+      if (twEl) { twEl.textContent = Math.round(winClosed).toLocaleString("en-US"); markSrc("tr-windows", "snapshot"); }
+      var awSe = document.getElementById("aw-sealed");
+      if (awSe) { awSe.textContent = Math.round(winClosed).toLocaleString("en-US"); markSrc("aw-sealed", "snapshot"); }
+    }
+    if (orbsClosed !== null) {
+      var toEl = document.getElementById("tr-orbs");
+      if (toEl) { toEl.textContent = Math.round(orbsClosed).toLocaleString("en-US"); markSrc("tr-orbs", "snapshot"); }
+    }
     /* Current-window fill: snapshot fills instantly ONLY when it is
        for the window that is open right now; the live window read
        replaces it. A stale snapshot never overwrites live window state. */
@@ -3846,6 +3902,22 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
       var wu = document.getElementById("wu-fnum");
       if (wu) wu.textContent = curMinted + "/110";
       updateTierLadder(curMinted);
+    } else if (curW !== null && curW < nowWid && !liveWindow) {
+      /* Stale snapshot at an hour rollover (2026-11-30): the snapshot
+         window has closed, so its fill must NOT be shown — but the
+         new window's number is clock-derived, so say that honestly
+         instead of leaving bare "—" until the live read lands. NEVER
+         a guessed fill number: 0/110 is shown only when a read
+         actually says 0. The parallel live read (refreshLive) lands
+         in seconds and replaces all of this. */
+      var wu2 = document.getElementById("wu-fnum");
+      if (wu2) wu2.textContent = "#" + nowWid + " · reading live fill…";
+      if (svFill) svFill.textContent = "Window #" + nowWid + " just opened — reading live fill…";
+      var wf = document.getElementById("wu-free"); if (wf) wf.textContent = "…";
+      var wp = document.getElementById("wu-paid"); if (wp) wp.textContent = "…";
+      var pf2 = document.getElementById("proof-free"); if (pf2) pf2.textContent = "…";
+      var mf2 = document.getElementById("mp-free-big"); if (mf2) mf2.textContent = "…";
+      if (tierStatusEl) tierStatusEl.innerHTML = "This window: <strong>#" + nowWid + "</strong> — reading the live fill…";
     }
     setSyncLabel();
     renderTrAsof(); renderAwAsof(); renderPsAsof();
@@ -5220,7 +5292,7 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
       [".burn-item p", [
         "预售关闭时，每个未售 $AORB 都被销毁。什么都不回团队。",
         "铸造结束后，领取池中超过未领 Orb 仍欠金额的代币被销毁。未领 Orb 始终可付 — <strong style=\"color:var(--text)\">永远</strong>。只有真正的多余部分销毁。",
-        "付费铸造和领取费用的全部 BNB <strong style=\"color:var(--text)\">直接进入所有者钱包</strong> — 合约没有可提取的 BNB 余额。所有者亲自运行回购：<strong style=\"color:var(--text)\">该收入的 50%</strong> 在市场上买 $AORB 并销毁，每月一次，交易公开。尚未发生过回购 — 协议 BNB 收入目前为 0.0053 BNB（一次预售购买，2026 年 11 月 29 日）。"
+        "付费铸造和领取费用的全部 BNB <strong style=\"color:var(--text)\">直接进入所有者钱包</strong> — 合约没有可提取的 BNB 余额。所有者亲自运行回购：<strong style=\"color:var(--text)\">该收入的 50%</strong> 在市场上买 $AORB 并销毁，每月一次，交易公开。尚未发生过回购 — 协议 BNB 收入目前为 0.0103 BNB（两次预售购买，2026 年 11 月 29–30 日）。"
       ]],
       [".sb-foot", ["▸ 最低质押 10,000 $AORB · 奖励来自 2.525B 储备与质押池 · 发行上限 600M / 年 · 超额时先到先得，上限 600M / 年", "▸ 每次销毁都在链上 0x…dEaD · 总供应从不增加 · 永不新增铸造"]],
       ["article[aria-label=\"Stake panel\"] .tx-tag", "质押面板"],
@@ -5243,7 +5315,7 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
       ["#tokenomics .bar-row .bl span", ["领取 Orb 池 — 支付每次 Orb 领取", "预售 — 每 BNB 200M · 最低 0.005 BNB · 最高 1 BNB / 钱包", "流动性 — 上市时的 DEX 池", "社区与空投 — 上市时发放", "推荐 — 首次铸造时自动支付 · 第一天上线", "储备与质押 — 质押奖励 + 应急", "排行榜 — 每周奖品，尚未开始", "每日签到 — 第一天上线", "测验与小游戏 — 测验 10 × 50,000/周 · 小游戏 4M/周 · 尚未开始", "X 推广 — 尚未开始", "团队与运营 — 归属：上市时 10%，然后 67.5M/月 × 12"]],
       ["#tokenomics .vs-note", "▸ 40+10+10+8+6+6+5+5+4+3+3 = 100% · 且总量只减不增 — 剩余销毁 (§05) · 推荐：1.8B 是分配额 — 只有 350M 注入 Orb 合约，即推荐最多可支付的总额 (100,000 × 3,500)；其余 1.45B 已于 2026 年 11 月 29 日分完 — 7.25 亿销毁，7.25 亿转入质押储备，所有者不再持有任何推荐储备。储备与质押：1.8B 是分配额 — 所有者于 2026 年 11 月 29 日追加 7.25 亿后，实际注资 2.525B。"],
       ["#burn-counter .pk", "永久销毁"],
-      ["#burn-counter .pd", ["全部协议 BNB 收入的 50% 用于每月回购与销毁，闲置领取池多余部分也可销毁。每次销毁都进入死亡地址 — 此计数器是其实时余额。尚未发生过回购 — 协议 BNB 收入目前为 0.0053 BNB（一次预售购买，1,060,000 $AORB，2026 年 11 月 29 日），有更多收入后每月回购即开始。", "<span class=\"mono\" style=\"font-size:12px;color:var(--muted2)\">死亡地址 · 0x000000000000000000000000000000000000dEaD · balanceOf 实时读取</span>"]],
+      ["#burn-counter .pd", ["全部协议 BNB 收入的 50% 用于每月回购与销毁，闲置领取池多余部分也可销毁。每次销毁都进入死亡地址 — 此计数器是其实时余额。尚未发生过回购 — 协议 BNB 收入目前为 0.0103 BNB（两次预售购买，2,060,000 $AORB，2026 年 11 月 29–30 日），有更多收入后每月回购即开始。", "<span class=\"mono\" style=\"font-size:12px;color:var(--muted2)\">死亡地址 · 0x000000000000000000000000000000000000dEaD · balanceOf 实时读取</span>"]],
       ["#tokenomics .claim-steps .cstep", [
         "<span class=\"cn\">预售 · 3B</span><h4>最低 0.005 BNB = 1,000,000 $AORB</h4><p>费率：<strong>每 1 BNB 200,000,000</strong>。小额起步，所有人同一费率：0.01 → 2M · 0.1 → 20M · 1 BNB → 200M（每钱包最高）。全部售罄恰好筹集 <strong>15 BNB</strong>。上市时以 3B $AORB 配对 <strong>22.5 BNB</strong>（预售所得加所有者补足）——<strong>每 BNB 133,333,333 $AORB</strong>，预售买家每 BNB 多得 <strong>1.5 倍</strong>。上市：2026年12月21日，21:00 UTC。预售 BNB <strong>直接进入所有者钱包</strong>，不停在合约中。<strong>买 = 收，即时：</strong>你的 $AORB 在同一笔交易中到达你的钱包 — 无领取步骤，无等待。<strong>未售代币销毁。</strong></p>",
         "<span class=\"cn\">流动性 · 3B</span><h4>交易在上市时开始</h4><p>上市时，所有者以 3B $AORB 配对 22.5 BNB（预售所得加所有者补足），每 BNB 133,333,333 $AORB——预售买家每 BNB 多得 1.5 倍。所有者随后销毁 LP 代币，流动性永久锁定。上市：2026年12月21日，21:00 UTC。</p>",
@@ -5331,7 +5403,7 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
         "由其窗口填充量决定：≤103 次铸造时 <strong>10,000</strong> $AORB · 104–107 时 <strong>30,000</strong> · 108–109 时 <strong>60,000</strong> · 满窗口时 <strong>110,000</strong>。该窗口每个 Orb 相同。",
         "从 10,000 起质押 <strong>$AORB</strong>。<strong>灵活：5% APR</strong>，无锁定。<strong>30 天：12% APR。90 天：25% APR。</strong>奖励来自 2.525B 储备与质押池（所有者于 2026 年 11 月 29 日追加 7.25 亿 $AORB），上限 <strong>每年 600M</strong>  — 没有按比例分：每次解押以当年剩余发行量为上限，按解押顺序先到先得，pendingReward 显示未设上限的累积金额。没有单独领取 — 奖励只在解押时支付，解押即关闭仓位，锁定期结束后仍继续累积，直到解押。提前离开锁定质押取消其奖励 — 你的本金完整返还。质押已开放。",
         "<strong>已在链上锁定于 VestingWallet。</strong>团队池 (900M, 3%)：<strong>810M</strong> 自 2026年12月21日 21:00 UTC 起 12 个月线性归属，合约 <a href=\"https://bscscan.com/address/0x595d67D664AB4c3DEdE6075783F85a6277BC02Ca\" target=\"_blank\" rel=\"noopener\">0x595d67D664AB4c3DEdE6075783F85a6277BC02Ca</a>（每月约 67.5M；开始前可领取为 0）。<strong>90M (10%)</strong> 上市份额留在 owner 钱包 — 不在归属合约内。测验与小游戏共享 1.2B 池：第一轮开启后，测验支付 <strong>10 名获奖者 × 50,000 每周</strong> (500,000/周)，小游戏支付 <strong>每周 4,000,000</strong> — 合计每周 4.5M，约 266 周的跑道。尚未举办过任何一轮。",
-        "三样东西：<strong>未售预售代币</strong>、<strong>领取池剩余</strong>（超过未领 Orb 仍欠金额的部分），以及<strong>回购销毁</strong>。全部 BNB 收入（付费铸造 + 领取费）直接进入<strong>所有者钱包</strong> — 合约没有可提取的 BNB。所有者在上市后亲自花<strong>其中 50%</strong>做每月回购与销毁。尚未发生过回购 — 协议 BNB 收入目前为 0.0053 BNB（一次预售购买，1,060,000 $AORB，2026 年 11 月 29 日）。全部销毁进入 0x…dEaD，链上任何人可验证。",
+        "三样东西：<strong>未售预售代币</strong>、<strong>领取池剩余</strong>（超过未领 Orb 仍欠金额的部分），以及<strong>回购销毁</strong>。全部 BNB 收入（付费铸造 + 领取费）直接进入<strong>所有者钱包</strong> — 合约没有可提取的 BNB。所有者在上市后亲自花<strong>其中 50%</strong>做每月回购与销毁。尚未发生过回购 — 协议 BNB 收入目前为 0.0103 BNB（两次预售购买，2,060,000 $AORB，2026 年 11 月 29–30 日）。全部销毁进入 0x…dEaD，链上任何人可验证。",
         "<strong>0.005 BNB → 1,000,000 $AORB。</strong>费率：每 1 BNB 200,000,000，每钱包最高 1 BNB。售罄筹集 15 BNB，直接付给所有者钱包。上市时所有者以 3B $AORB 配对 22.5 BNB——预售的 15 BNB 加所有者补足的 7.5 BNB——每 BNB 133,333,333 $AORB，预售买家每 BNB 多得 1.5 倍。上市：2026年12月21日，21:00 UTC。未售代币销毁。<strong>且你的代币即时到达 — 在你购买的同一笔交易中（见下一个答案）。</strong>",
         "2026年12月20日 — 在 $AORB 池于 PancakeSwap 上播种（上市，2026年12月21日 21:00 UTC）前一天 — 但所有者可以重新开放，只有通过 burnUnsold() 销毁未售代币后才永久终止。之后，池是唯一的进入方式。",
         "<strong>即时 — 在你购买的同一笔交易中。</strong>发送 BNB，预售合约在那一笔交易内将你的 $AORB 直接发回你的钱包。没有<strong>领取步骤、等待期或第二笔交易</strong>。你的购买在 BNB 链上确认的那一刻，代币已在你的钱包中 — 与 Orb 领取不同，预售代币从不需要领取。",

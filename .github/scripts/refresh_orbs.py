@@ -47,6 +47,7 @@ RPCS = ["https://bsc-dataseed.binance.org", "https://bsc-dataseed1.defibit.io",
 
 SEL = {
     "totalMinted": "a2309ff8",
+    "mintOpen": "24bbd049",
     "currentWindow": "ba0bafb4",
     "windowMinted": "ddb13af2",
     "windowPaid": "2caa0787",
@@ -369,6 +370,12 @@ def main():
             ("checkinPaid", _checkin, SEL["totalPaid"], TOKEN_DECIMALS),
             ("burn", _token, SEL["balanceOf"] + "0" * 24 + DEAD_ADDR[2:], TOKEN_DECIMALS),
             ("claimPool", _token, SEL["balanceOf"] + "0" * 24 + _claim[2:], TOKEN_DECIMALS),
+            # mintOpen is a bool on the NFT contract (selector 0x24bbd049,
+            # verified with `cast sig`). div 1 keeps the raw 0/1 int;
+            # it is converted to a real JSON boolean just below, so the
+            # page can snapshot-fill "Mint open/closed" — a false is a
+            # value, never a missing read.
+            ("mintOpen", nft, SEL["mintOpen"], 1),
         ):
             if not _to:
                 _extra[_key] = None
@@ -378,6 +385,8 @@ def main():
             except Exception as e:
                 print(f"snapshot field {_key} read failed, writing null: {e}")
                 _extra[_key] = None
+        if _extra.get("mintOpen") is not None:
+            _extra["mintOpen"] = bool(_extra["mintOpen"])
     except Exception as e:
         print(f"extra snapshot fields skipped: {e}")
         _extra = {}
@@ -654,6 +663,22 @@ def main():
         claimed = snapshot.get("claimed_events")
         if claimed is None:
             claimed = CLAIM_POOL_AORB - claim_bal
+        # Closed-window totals (2026-11-30): derived from the same
+        # `windows` ledger the track-record chart draws, so the chart,
+        # tr-windows/tr-orbs and aw-sealed can never disagree. Sealed
+        # entries only — the still-open window is never counted as
+        # closed. The ledger keeps the last 500 windows, so these are
+        # the counts for the listed windows. Null on any failure —
+        # never 0 guessed (0 is only written when the ledger really
+        # holds zero sealed windows).
+        try:
+            _sealed = [e for e in windows if e.get("sealed")]
+            windows_closed = len(_sealed)
+            orbs_closed = sum(e.get("fill", 0) for e in _sealed)
+        except Exception as e:
+            print(f"closed-window totals skipped: {e}")
+            windows_closed = None
+            orbs_closed = None
         status = {
             "updatedAt": iso(int(time.time())),
             "minted": total,
@@ -672,6 +697,9 @@ def main():
             "checkinPaid": snapshot.get("checkinPaid"),
             "burn": snapshot.get("burn"),
             "claimPool": snapshot.get("claimPool"),
+            "mintOpen": snapshot.get("mintOpen"),
+            "windowsClosed": windows_closed,
+            "orbsInClosedWindows": orbs_closed,
             "totalSupply": 100000,
             "contracts": {
                 "token": token,
@@ -689,7 +717,9 @@ def main():
               f"liability={liability} presaleRaisedBNB={status['presaleRaisedBNB']} "
               f"presaleBuyers={status['presaleBuyers']} presaleSoldAORB={status['presaleSoldAORB']} "
               f"stakingTotal={status['stakingTotal']} checkinTotal={status['checkinTotal']} "
-              f"checkinPaid={status['checkinPaid']} burn={status['burn']} claimPool={status['claimPool']}")
+              f"checkinPaid={status['checkinPaid']} burn={status['burn']} claimPool={status['claimPool']} "
+              f"mintOpen={status['mintOpen']} windowsClosed={status['windowsClosed']} "
+              f"orbsInClosedWindows={status['orbsInClosedWindows']}")
     except Exception as e:
         print(f"status.json skipped: {e}")
     return 0

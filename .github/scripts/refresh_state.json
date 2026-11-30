@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "lastBlock": 136593523,
-  "updatedAt": "2026-11-30T09:54:23Z",
+  "lastBlock": 136594222,
+  "updatedAt": "2026-11-30T09:59:18Z",
   "claimedWei": 720000000000000000000000,
   "claimedEventCount": 72,
   "presaleRaisedWei": 10300000000000000,
@@ -10,7 +10,7 @@
     "0x94e4bdfc383396767d6ffa5bf34f283b219d0fbd"
   ],
   "presaleBoughtCount": 2,
-  "mintCount": 1998,
+  "mintCount": 2004,
   "tokenOwner": {
     "1": "0x7d42ffafdb1357854c81b6f83abc9edee98ed6ca",
     "2": "0xd323c01dca52e772541d4f629ca075302a7676b4",
@@ -2009,7 +2009,13 @@
     "1995": "0x9dd2e969ceffd8582c33f7714e751980d8ada7b5",
     "1996": "0xa7ed2307e45c4ce5617853b945e6d90e09d257e5",
     "1997": "0xa52ef49837d9fbd98bff4f02c5b7d38b9661ecba",
-    "1998": "0xbdbc04ed00639462c5f990c4771374b20f32d1ce"
+    "1998": "0xbdbc04ed00639462c5f990c4771374b20f32d1ce",
+    "1999": "0x73e48819cc6c0f1edf525f3f266e3d815a2b65f3",
+    "2000": "0xb9a3733adf0b27d7449bc61ee9a67d6b940c0b46",
+    "2001": "0x77cea038a04d8bce77ac32f4eb74179550aa1bed",
+    "2002": "0x01592ea1aecd34976cdb3d55916591a8a7be1488",
+    "2003": "0x84cd40c6e5b8145f8371e2f33a7cce152eebbcd8",
+    "2004": "0xaf8091a64f9c85dd272805a9aad2ed4660a79ce4"
   },
   "tokenWindow": {
     "1": 498852,
@@ -4009,7 +4015,13 @@
     "1995": 498897,
     "1997": 498897,
     "1994": 498897,
-    "1993": 498897
+    "1993": 498897,
+    "2001": 498897,
+    "2000": 498897,
+    "2004": 498897,
+    "2002": 498897,
+    "2003": 498897,
+    "1999": 498897
   },
   "recentJoins": [
     {

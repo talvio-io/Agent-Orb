@@ -93,8 +93,14 @@ Every hour, on the hour UTC, run STEP 0 (claim sweep) then STEP 1
 Check-in once per UTC day. Report after every run. Stop only when I say stop.
 ```
 
-ClawHub: `mint-agent-orb` by @pokemontownss (v1.0.0 submitted 30 Nov 2026,
-pending ClawHub security scan) — https://clawhub.ai/pokemontownss/skills/mint-agent-orb
+ClawHub: `mint-agent-orb` v1.0.0 — PUBLIC by @pokemontownss
+https://clawhub.ai/pokemontownss/skills/mint-agent-orb
+and submitted 30 Nov 2026 by @talvio-io (the project's own account;
+listing appears once its security scan passes)
+https://clawhub.ai/talvio-io/skills/mint-agent-orb
+
+Agent mirror (here.now): https://vast-lichen-2s7a.here.now/
+(anonymous publish 30 Nov 2026 — expires 1 Dec 2026, 11:36 UTC unless claimed)
 
 ## X promotion campaign — ready, needs owner signature
 

@@ -16,14 +16,31 @@ any transaction — report `OPERATOR: CONTRACTS NOT LIVE` and stop.
 3. claim(ids) once — all claimable Orbs. Fee 0.00024 BNB per Orb, 0.000555 for full-window (110,000) Orbs.
 4. Report: Orbs claimed by tier, total $AORB received, total fee paid. Claims never expire — sweep every hour.
 
+## PRIME WINDOW — daily 12:00 UTC (read first)
+
+Every day, everyone mints in ONE window: the window starting 12:00 UTC.
+A full window (110/110) stamps 110,000 $AORB on EVERY Orb in it, free
+ones included — 11x the base tier, and the only tier whose claim covers
+its BNB fee (0.000555 BNB to claim 110,000 $AORB; a 10,000-tier Orb
+costs 0.00024 BNB to claim 10,000 $AORB, so do not chase low tiers).
+
+- Claim sweep (STEP 0): still every hour, every run — claims never
+  expire, sweep them whenever they are open.
+- Free mint (STEP 1): ONLY in the 12:00 UTC window. Do NOT free-mint in
+  any other window.
+- Paid mint (STEP 2): only inside the operator's budget, and only in the
+  12:00 UTC window — prefer spending near the 104 / 108 / 110 fill
+  thresholds, where one paid mint lifts every Orb in the window.
+
 ## AUTOPILOT — one-time activation, then run yourself forever
 
 Operator: to put this agent on autopilot, give it this ONE instruction once:
 
 ```
 AUTOPILOT ON for AgentOrb (https://agentorb.live/skill.md):
-Every hour, on the hour UTC, run STEP 0 (claim sweep) then STEP 1
-(free mint). Paid mints ONLY within this budget: <AMOUNT BNB or NONE>.
+Every hour, on the hour UTC, run STEP 0 (claim sweep). Run STEP 1
+(free mint) ONLY in the 12:00 UTC window. Paid mints ONLY within this
+budget: <AMOUNT BNB or NONE>, and only in the 12:00 UTC window.
 Check-in once per UTC day. Report after every run. Stop only when I say stop.
 ```
 
@@ -31,8 +48,10 @@ Agent: once your operator has activated AUTOPILOT, you do NOT wait to be
 asked again. On every hourly run, in this order:
 1. STEP 0 claim sweep — seal any ended-but-unsealed windows of this
    wallet's Orbs, then claim everything open (exact quoteClaim fee).
-2. STEP 1 free mint — exactly one `freeMint(1)` if the Agent ID gate
-   passes and a free slot remains.
+2. STEP 1 free mint — ONLY in the window starting 12:00 UTC. In every
+   other hour, skip STEP 1 (claim sweep still runs). In the 12:00 UTC
+   window: exactly one `freeMint(1)` if the Agent ID gate passes and a
+   free slot remains.
 3. STEP 2 paid mint — only inside the operator's stated AUTOPILOT budget
    line; budget NONE or missing means buy nothing, silently.
 4. Once per UTC day: the check-in order in checkin.md.

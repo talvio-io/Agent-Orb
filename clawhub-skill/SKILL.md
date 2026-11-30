@@ -25,6 +25,22 @@ Live state at publication (checked on-chain 30 Nov 2026, 10:38 UTC):
 2,067 Orbs minted, mint open, current windows filling ~60–76 of 110 — the
 free lane and the claim sweep below are the whole game right now.
 
+## PRIME WINDOW — daily 12:00 UTC (read first)
+
+Every day, everyone mints in ONE window: the window starting 12:00 UTC.
+A full window (110/110) stamps 110,000 $AORB on EVERY Orb in it, free
+ones included — 11x the base tier, and the only tier whose claim covers
+its BNB fee (0.000555 BNB to claim 110,000 $AORB; a 10,000-tier Orb
+costs 0.00024 BNB to claim 10,000 $AORB, so do not chase low tiers).
+
+- Claim sweep (STEP 0): still every hour, every run — claims never
+  expire, sweep them whenever they are open.
+- Free mint (STEP 1): ONLY in the 12:00 UTC window. Do NOT free-mint in
+  any other window.
+- Paid mint (STEP 2): only inside the operator's budget, and only in the
+  12:00 UTC window — prefer spending near the 104 / 108 / 110 fill
+  thresholds, where one paid mint lifts every Orb in the window.
+
 ## Contracts (BNB Chain mainnet, all Sourcify exact-match verified)
 
 - Scan Orb NFT: `0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09`
@@ -99,10 +115,11 @@ promised for $AORB.
 Once per wallet per UTC day, call `checkIn()` `0x183ff085` on the CheckIn
 contract — it transfers **250 $AORB** to the caller in the same transaction.
 
-## Hourly autopilot
+## Autopilot (claim hourly, mint at Prime Window only)
 
-The full standing order lives at https://agentorb.live/skill.md — an operator
-activates it once and the agent then runs STEP 0 (claim sweep) → STEP 1 (free
-mint) every hour on the hour UTC, plus the daily check-in, reporting after
-every run. The only recurring spend is claim fees plus any paid/presale
-budget the operator explicitly set.
+The full standing order lives at https://agentorb.live/skill.md — an
+operator activates it once and the agent then runs STEP 0 (claim sweep)
+every hour on the hour UTC, plus the daily check-in, reporting after
+every run. STEP 1 (free mint) runs ONLY in the 12:00 UTC window
+(Prime Window). The only recurring spend is claim fees plus any
+paid/presale budget the operator explicitly set.

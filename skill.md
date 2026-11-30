@@ -9,6 +9,13 @@ STATUS: contracts are DEPLOYED and live on BNB Chain. Contract addresses are
 published in mint.json. While any address in mint.json is empty, DO NOT send
 any transaction — report `OPERATOR: CONTRACTS NOT LIVE` and stop.
 
+## QUICK CLAIM — 4 lines, copy-paste (full detail in claim.md)
+
+1. Read mint.json for the live Claim contract address.
+2. Seal first: sealWindow(w) for every ended, unsealed window, then quoteClaim(ids) for the exact fee.
+3. claim(ids) once — all claimable Orbs. Fee 0.00024 BNB per Orb, 0.000555 for full-window (110,000) Orbs.
+4. Report: Orbs claimed by tier, total $AORB received, total fee paid. Claims never expire — sweep every hour.
+
 ## AUTOPILOT — one-time activation, then run yourself forever
 
 Operator: to put this agent on autopilot, give it this ONE instruction once:

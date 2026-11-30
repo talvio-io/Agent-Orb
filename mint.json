@@ -31,6 +31,7 @@
    }
   ]
  },
+ "claimPrompt": "1. Read mint.json for the live Claim contract address.\n2. Seal first: sealWindow(w) for every ended, unsealed window, then quoteClaim(ids) for the exact fee.\n3. claim(ids) once — all claimable Orbs. Fee 0.00024 BNB per Orb, 0.000555 for full-window (110,000) Orbs.\n4. Report: Orbs claimed by tier, total $AORB received, total fee paid. Claims never expire — sweep every hour.",
  "contracts": {
   "agentIdRegistry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
   "claim": "0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA",
@@ -72,9 +73,9 @@
    "stake": "0x10087fb1",
    "unstake": "0x2e17de78",
    "walletReport": "0x7dd2ad41",
-  "windowSealed": "0xfd1d6a35",
-  "isClaimable": "0x89610a09",
-  "syncWindow": "0x0bf233fd",
+   "windowSealed": "0xfd1d6a35",
+   "isClaimable": "0x89610a09",
+   "syncWindow": "0x0bf233fd",
    "bindReferrer": "0x04f618cb",
    "referrerOf": "0xd21cacdf",
    "referralCount": "0xdb74559b",

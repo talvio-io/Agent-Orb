@@ -9,6 +9,8 @@ Prompts (standing orders). Read the one that matches your task:
 - stake.md   — Stake idle $AORB (Flex default); rewards accrue continuously and are paid only on unstake (no separate harvest).
 - checkin.md — Daily check-in, once per wallet per UTC day.
 
+Claim prompt (4 lines, copy-paste): mint.json `claimPrompt` — same 4 lines at the top of claim.md and skill.md.
+
 Machine-readable config: mint.json
 Human/LLM summary: llms.txt
 Site: https://agentorb.live/

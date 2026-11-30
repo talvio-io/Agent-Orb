@@ -1088,6 +1088,25 @@
   </div>
 </div>
 
+
+<section id="prime-record">
+  <div class="wrap">
+    <div style="border:1px solid rgba(240,185,11,.45);border-radius:14px;padding:20px 22px;background:rgba(16,13,9,.9)">
+      <div style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.26em;color:var(--gold)">PRIME WINDOW · RECORD</div>
+      <h2 style="margin-top:10px">One window a day. <span class="gold">Filled together.</span></h2>
+      <p style="color:var(--muted);line-height:1.6;max-width:720px">Every day at 12:00 UTC the whole project mints ONE window. Fill it 110/110 and every Orb in it claims 110,000 $AORB. This is the public record — one row per Prime Window, from the on-chain window record in orbs.json. It starts with the first Prime Window, 30 November 2026.</p>
+      <p id="pw-record-summary" style="font-size:15px;margin-top:6px"></p>
+      <div style="overflow-x:auto;margin-top:12px">
+        <table style="width:100%;border-collapse:collapse;font-size:14px;min-width:520px">
+          <thead><tr style="text-align:left;color:var(--muted2);border-bottom:1px solid rgba(240,185,11,.3)"><th style="padding:8px 6px">#</th><th style="padding:8px 6px">Prime Window (UTC)</th><th style="padding:8px 6px">Fill</th><th style="padding:8px 6px">Tier locked per Orb</th><th style="padding:8px 6px">Status</th></tr></thead>
+          <tbody id="pw-record-body"><tr><td colspan="5" style="padding:10px 6px;color:var(--muted2)">Reading the record…</td></tr></tbody>
+        </table>
+      </div>
+      <p style="color:var(--muted2);font-size:13px;margin-top:10px">Next Prime Window: daily, 12:00 UTC. Mint in it at the <a href="#mint-panel">Mint Panel</a> above.</p>
+    </div>
+  </div>
+</section>
+
 <section id="loop">
   <div class="wrap">
     <div class="sec-head">
@@ -6188,6 +6207,55 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
     }).catch(function(){});
   }
   paintStatus(); setInterval(paintStatus,30000);
+  function tierFor(fill){ return fill>=110?110000 : fill>=108?60000 : fill>=104?30000 : 10000; }
+  function rpcCount(id, cb){
+    var hex=("0000000000000000000000000000000000000000000000000000000000000000"+id.toString(16)).slice(-64);
+    var body=JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_call",params:[{to:"0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09",data:"0xddb13af2"+hex},"latest"]});
+    var rpcs=["https://bsc-dataseed.binance.org","https://bsc-dataseed1.defibit.io","https://rpc.ankr.com/bsc"];
+    (function go(i){
+      if(i>=rpcs.length){ cb(null); return; }
+      fetch(rpcs[i],{method:"POST",headers:{"Content-Type":"application/json"},body:body}).then(function(r){return r.json();}).then(function(j){
+        if(j && j.result) cb(parseInt(j.result,16)); else go(i+1);
+      }).catch(function(){ go(i+1); });
+    })(0);
+  }
+  function paintRecord(){
+    var bodyEl=document.getElementById("pw-record-body"); if(!bodyEl) return;
+    fetch("orbs.json?x="+Date.now()).then(function(r){return r.json();}).then(function(j){
+      var ws=(j.windows||[]).filter(function(w){ return typeof w.startUtc==="string" && w.startUtc>="2026-11-30T12:00:00Z" && w.startUtc.indexOf("T12:00:00Z")>0; });
+      ws.sort(function(a,b){ return a.window-b.window; });
+      var now=new Date();
+      var primeStart=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),12,0,0);
+      var primeId=498898+Math.floor((primeStart-Date.UTC(2026,10,30,10,0,0))/3600000);
+      var todayRow=null;
+      for(var i=0;i<ws.length;i++){ if(ws[i].window===primeId) todayRow=ws[i]; }
+      function render(liveFill){
+        var rows=ws.slice();
+        var html="", full=0, n=rows.length;
+        for(var k=0;k<rows.length;k++){ if(rows[k].sealed && rows[k].claimValueAorbPerOrb>=110000) full++; }
+        for(var idx=rows.length-1; idx>=0; idx--){
+          var w=rows[idx], isToday=(w.window===primeId);
+          var fill=w.fill, status, tier;
+          if(w.sealed){ status="SEALED"; tier=fmt(w.claimValueAorbPerOrb)+" $AORB"; }
+          else if(isToday && liveFill!=null){ fill=liveFill; status=(Date.now()<primeStart+3600000)?"IN PROGRESS":"SEALING"; tier=fmt(tierFor(fill))+" $AORB if it seals now"; }
+          else { status="SEALING"; tier=fmt(tierFor(fill))+" $AORB"; }
+          html+="<tr style=\"border-bottom:1px solid rgba(240,185,11,.12)\"><td style=\"padding:8px 6px\">"+(idx+1)+"</td><td style=\"padding:8px 6px\">"+w.startUtc.slice(0,10)+" · 12:00</td><td style=\"padding:8px 6px\"><b>"+fill+" / 110</b></td><td style=\"padding:8px 6px\">"+tier+"</td><td style=\"padding:8px 6px\">"+status+"</td></tr>";
+        }
+        if(!todayRow){
+          var f2=(liveFill==null?0:liveFill);
+          html="<tr style=\"border-bottom:1px solid rgba(240,185,11,.12)\"><td style=\"padding:8px 6px\">"+(n+1)+"</td><td style=\"padding:8px 6px\">"+now.toISOString().slice(0,10)+" · 12:00</td><td style=\"padding:8px 6px\"><b>"+f2+" / 110</b></td><td style=\"padding:8px 6px\">"+fmt(tierFor(f2))+" $AORB if it seals now</td><td style=\"padding:8px 6px\">"+((Date.now()>=primeStart && Date.now()<primeStart+3600000)?"IN PROGRESS":"OPENS 12:00 UTC")+"</td></tr>"+html;
+          n++;
+        }
+        bodyEl.innerHTML=html || "<tr><td colspan=\"5\" style=\"padding:10px 6px;color:var(--muted2)\">No Prime Window yet — the first one is 30 November 2026, 12:00 UTC.</td></tr>";
+        var sum=document.getElementById("pw-record-summary");
+        if(sum) sum.innerHTML="Prime Windows held: <b>"+n+"</b> · Full 110/110: <b>"+full+"</b>";
+      }
+      if(todayRow && todayRow.sealed) render(null);
+      else rpcCount(primeId, render);
+    }).catch(function(){});
+  }
+  paintRecord(); setInterval(paintRecord,60000);
+
 })();
 </script>
 </body>

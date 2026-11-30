@@ -57,6 +57,9 @@ SEL = {
     "balanceOf": "70a08231",
     "totalUnclaimedLiability": "cb27cd3d",
     "totalRaised": "c5c4744c",
+    "totalPrincipal": "4b1533b2",
+    "totalCheckIns": "a563eaa3",
+    "totalPaid": "e7b0f666",
 }
 
 TOKEN_DECIMALS = 10 ** 18
@@ -85,6 +88,7 @@ BOUGHT_TOPIC0 = "0xa9a40dec7a304e5915d11358b968c1e8d365992abf20f82285d1df1b30c8e
 PRESALE_TOKENS_PER_BNB = 200_000_000
 PRESALE_HARDCAP_BNB = 15
 ZERO_ADDR = "0x0000000000000000000000000000000000000000"
+DEAD_ADDR = "0x000000000000000000000000000000000000dEaD"
 # First Transfer in the NFT contract's history (mint of token #1) is at
 # block 136231327 (2026-11-28 12:34:21 UTC); no Transfer log exists before
 # it (verified: 0 logs in 136210000-136225000). The scan starts 1,327
@@ -341,6 +345,43 @@ def main():
     except Exception as e:
         print(f"status snapshot read failed: {e}")
         snapshot = {}
+    # --- Extra snapshot fields (2026-11-30): the four totals that were
+    # live-only on the page (staking total, check-in totals, burn,
+    # claim pool) now also get a snapshot value, so the page fills them
+    # instantly instead of showing "—" until the first RPC read.
+    # Each read is independent: a failure writes None for that field
+    # only (never 0, never a stale value) and the run continues.
+    # Units match status.json conventions: $AORB whole units for
+    # stakingTotal / checkinPaid / burn / claimPool; plain count for
+    # checkinTotal. claimPool is the POOL BALANCE in the Claim
+    # contract — never present it as claimed (claimed comes only from
+    # Claimed events; the two disagree while burnExcess has never run
+    # and claims keep landing after the snapshot).
+    _extra = {}
+    try:
+        _staking = (mint.get("contracts") or {}).get("staking", "")
+        _checkin = (mint.get("contracts") or {}).get("checkin", "")
+        _token = (mint.get("contracts") or {}).get("token", "")
+        _claim = (mint.get("contracts") or {}).get("claim", "")
+        for _key, _to, _data, _div in (
+            ("stakingTotal", _staking, SEL["totalPrincipal"], TOKEN_DECIMALS),
+            ("checkinTotal", _checkin, SEL["totalCheckIns"], 1),
+            ("checkinPaid", _checkin, SEL["totalPaid"], TOKEN_DECIMALS),
+            ("burn", _token, SEL["balanceOf"] + "0" * 24 + DEAD_ADDR[2:], TOKEN_DECIMALS),
+            ("claimPool", _token, SEL["balanceOf"] + "0" * 24 + _claim[2:], TOKEN_DECIMALS),
+        ):
+            if not _to:
+                _extra[_key] = None
+                continue
+            try:
+                _extra[_key] = rpc_call(_to, _data) // _div
+            except Exception as e:
+                print(f"snapshot field {_key} read failed, writing null: {e}")
+                _extra[_key] = None
+    except Exception as e:
+        print(f"extra snapshot fields skipped: {e}")
+        _extra = {}
+    snapshot.update(_extra)
     # --- Event scans: claimed (Claimed events) + current owners (Transfer
     # logs). One toBlock for both so they describe the same chain state. ---
     claim_addr = (mint.get("contracts") or {}).get("claim", "")
@@ -626,6 +667,11 @@ def main():
             "presaleBuyers": presale_buyers,
             "presaleSoldAORB": presale_sold,
             "presaleHardcapBNB": PRESALE_HARDCAP_BNB,
+            "stakingTotal": snapshot.get("stakingTotal"),
+            "checkinTotal": snapshot.get("checkinTotal"),
+            "checkinPaid": snapshot.get("checkinPaid"),
+            "burn": snapshot.get("burn"),
+            "claimPool": snapshot.get("claimPool"),
             "totalSupply": 100000,
             "contracts": {
                 "token": token,
@@ -641,7 +687,9 @@ def main():
             json.dump(status, f, indent=2)
         print(f"status.json written: claimed={status['claimed']} referralPaid={status['referralPaid']} "
               f"liability={liability} presaleRaisedBNB={status['presaleRaisedBNB']} "
-              f"presaleBuyers={status['presaleBuyers']} presaleSoldAORB={status['presaleSoldAORB']}")
+              f"presaleBuyers={status['presaleBuyers']} presaleSoldAORB={status['presaleSoldAORB']} "
+              f"stakingTotal={status['stakingTotal']} checkinTotal={status['checkinTotal']} "
+              f"checkinPaid={status['checkinPaid']} burn={status['burn']} claimPool={status['claimPool']}")
     except Exception as e:
         print(f"status.json skipped: {e}")
     return 0

@@ -3661,7 +3661,7 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
      relevant status element — never a blank, never "—". --- */
   var snapshotAtISO = null, snapshotAtText = "";
   var orbsAtText = "";
-  var referralLiveLanded = false, waitingLiveLanded = false, presaleLiveLanded = false;
+  var referralLiveLanded = false, waitingLiveLanded = false, presaleLiveLanded = false, checkinCountLiveLanded = false, checkinPaidLiveLanded = false, burnLiveLanded = false, poolLiveLanded = false;
   var liveSync = {};
   var liveSyncAt = null;
   var CORE_LIVE_KEYS = ["supply", "mint", "pool", "waiting", "referral", "presale"];
@@ -3790,6 +3790,43 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
     var buyers = statusNum(data, ["presaleBuyers", "presaleBuyerCount", "presaleWallets"]);
     if (!presaleLiveLanded && raised !== null) setTrustPresale(raised, "snapshot");
     setPresaleStats(presaleLiveLanded ? null : raised, presaleLiveLanded ? null : sold, buyers, "snapshot");
+    /* Staking total: snapshot fills instantly; the live
+       totalPrincipal() read replaces it. Null (read failed in the
+       refresh run) leaves the live-only behavior: "—" until the
+       first RPC read answers. */
+    var stakeTot = statusNum(data, ["stakingTotal", "stakeTotal", "totalStaked", "stakingTotalAorb"]);
+    if (stakeTot !== null && !stakeReadOk) {
+      var stEl = document.getElementById("stake-total");
+      if (stEl) { stEl.textContent = fmtToken(BigInt(Math.round(stakeTot)) * 1000000000000000000n) + " $AORB"; markSrc("stake-total", "snapshot"); }
+    }
+    /* Check-in totals: snapshot fills instantly; the live
+       totalCheckIns()/totalPaid() reads replace them, each guarded
+       by its own flag so one landing does not block the other. */
+    var chkTot = statusNum(data, ["checkinTotal", "checkinTotals", "totalCheckIns", "checkIns"]);
+    if (chkTot !== null && !checkinCountLiveLanded) {
+      var ctEl = document.getElementById("checkin-total");
+      if (ctEl) { ctEl.textContent = Math.round(chkTot).toLocaleString("en-US"); markSrc("checkin-total", "snapshot"); }
+    }
+    var chkPaid = statusNum(data, ["checkinPaid", "checkinPaidAorb", "totalCheckinPaid", "checkinPaidTotal"]);
+    if (chkPaid !== null && !checkinPaidLiveLanded) {
+      var cpEl = document.getElementById("checkin-paid");
+      if (cpEl) { cpEl.textContent = fmtToken(BigInt(Math.round(chkPaid)) * 1000000000000000000n) + " $AORB"; markSrc("checkin-paid", "snapshot"); }
+    }
+    /* Burn: snapshot fills instantly; the live balanceOf(DEAD)
+       read replaces it. */
+    var burnTot = statusNum(data, ["burn", "burned", "burnedAorb", "burnTotal", "totalBurned"]);
+    if (burnTot !== null && !burnLiveLanded) {
+      var buEl = document.getElementById("burned-value");
+      if (buEl) { buEl.textContent = fmtToken(BigInt(Math.round(burnTot)) * 1000000000000000000n) + " $AORB"; markSrc("burned-value", "snapshot"); }
+    }
+    /* Claim pool: snapshot fills instantly; the live balanceOf(Claim)
+       read replaces it. Shown as POOL BALANCE only — never as
+       claimed. No tick: the ✓ tick means a live chain read. */
+    var poolBal = statusNum(data, ["claimPool", "claimPoolBalance", "claimPoolAorb"]);
+    if (poolBal !== null && !poolLiveLanded) {
+      var tpEl = document.getElementById("tc-pool-v");
+      if (tpEl) { tpEl.textContent = fmtToken(BigInt(Math.round(poolBal)) * 1000000000000000000n) + " $AORB"; markSrc("tc-pool-v", "snapshot"); }
+    }
     /* Current-window fill: snapshot fills instantly ONLY when it is
        for the window that is open right now; the live window read
        replaces it. A stale snapshot never overwrites live window state. */
@@ -4021,6 +4058,7 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
       var v = decodeUint(h, 0);
       burnedEl.textContent = fmtToken(v) + " $AORB";
       markSrc("burned-value", "live");
+      burnLiveLanded = true;
       markLive("burn");
     }).catch(function(){ /* best-effort; keep last value */ });
   }
@@ -4039,6 +4077,7 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
       claimReadOk = true; enableClaimAll(); /* claim section's own read — independent of the mint/presale reads */
       clearReadError("claim-status", "Could not read the claim pool");
       markLive("pool");
+      poolLiveLanded = true;
       /* trust checklist: the pool figure is this same balanceOf(claim)
          read, shown as-is — it is the POOL BALANCE, never the claimed
          total. Claimed comes only from the Claimed events in
@@ -4185,12 +4224,12 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
     if (!CONTRACTS.checkin) return;
     ethCall(CONTRACTS.checkin, SEL.totalCheckIns).then(function(h){
       var el = document.getElementById("checkin-total");
-      if (el) { el.textContent = Number(decodeUint(h, 0)).toLocaleString("en-US"); markSrc("checkin-total", "live"); }
+      if (el) { el.textContent = Number(decodeUint(h, 0)).toLocaleString("en-US"); markSrc("checkin-total", "live"); checkinCountLiveLanded = true; }
       markLive("checkin");
     }).catch(function(){ /* best-effort; keep last value */ });
     ethCall(CONTRACTS.checkin, SEL.totalPaid).then(function(h){
       var el = document.getElementById("checkin-paid");
-      if (el) { el.textContent = fmtToken(decodeUint(h, 0)) + " $AORB"; markSrc("checkin-paid", "live"); }
+      if (el) { el.textContent = fmtToken(decodeUint(h, 0)) + " $AORB"; markSrc("checkin-paid", "live"); checkinPaidLiveLanded = true; }
       markLive("checkin");
     }).catch(function(){ /* best-effort; keep last value */ });
   }

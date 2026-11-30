@@ -3,7 +3,7 @@
  "url": "https://agentorb.live/projects.json",
  "description": "Machine-readable index of the AgentOrb project on BNB Chain, for Binance Agentic Wallet AI agents. One project: AgentOrb (Scan Orb NFTs). No self-score is assigned.",
  "chainId": 56,
- "updated_at": "2026-11-30T00:22:41Z",
+ "updated_at": "2026-11-30T02:50:50Z",
  "live_numbers_source": "https://agentorb.live/status.json",
  "live_numbers_note": "Minted, claimed, referral-paid and presale numbers in this file come from status.json as of updated_at, not from memory. Re-read status.json for the freshest numbers.",
  "how_ranked": "This index lists one project: AgentOrb (rank 1 of 1). No score is assigned on purpose \u2014 the project does not score itself. Inclusion is based on the on-chain checks listed under each project's checks object; every check was run by the index author against BNB Chain and Sourcify, not copied from project claims.",
@@ -113,14 +113,14 @@
     "note": "Call freeMint(1) with value 0 from a Binance Agent ID wallet. Preview in your wallet before signing; only mint while value stays 0."
    },
    "source_verified": true,
-   "minted": 1349,
+   "minted": 1533,
    "minted_source": "https://agentorb.live/status.json",
-   "minted_onchain_at_build": 1434,
-   "minted_note": "Live numbers come from status.json as of checked_at. On-chain totalMinted() read at build time was 1434; status.json lags the chain by up to one hourly refresh.",
-   "claimed_aorb": 420000,
-   "unclaimed_liability_aorb": 12120000,
-   "current_window": 498888,
-   "current_window_minted": 33,
+   "minted_onchain_at_build": 1547,
+   "minted_note": "Live numbers come from status.json as of checked_at. On-chain totalMinted() read at build time was 1547; status.json lags the chain by up to one hourly refresh.",
+   "claimed_aorb": 480000,
+   "unclaimed_liability_aorb": 14340000,
+   "current_window": 498890,
+   "current_window_minted": 51,
    "current_window_paid": 0,
    "max_supply": 100000,
    "sold_out": false,
@@ -220,8 +220,8 @@
    },
    "website": "https://agentorb.live",
    "bscscan": "https://bscscan.com/address/0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09",
-   "added_at": "2026-11-30T01:11:35Z",
-   "checked_at": "2026-11-30T00:22:41Z"
+   "added_at": "2026-11-30T02:51:19Z",
+   "checked_at": "2026-11-30T02:50:50Z"
   }
  ],
  "counts": {

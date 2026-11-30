@@ -6139,12 +6139,12 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
     if(f) f.style.width=Math.min(100,(n/110)*100)+"%";
     if(c) c.textContent=n+" / 110";
   }
-  function rpcFill(w){
+  function rpcFill(w, fb){
     var hex=("0000000000000000000000000000000000000000000000000000000000000000"+w.toString(16)).slice(-64);
     var body=JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_call",params:[{to:"0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09",data:"0xddb13af2"+hex},"latest"]});
     var rpcs=["https://bsc-dataseed.binance.org","https://bsc-dataseed1.defibit.io","https://rpc.ankr.com/bsc"];
     (function go(i){
-      if(i>=rpcs.length) return;
+      if(i>=rpcs.length){ if(fb!=null) paintFill(fb); return; }
       fetch(rpcs[i],{method:"POST",headers:{"Content-Type":"application/json"},body:body}).then(function(r){return r.json();}).then(function(j){
         if(j && j.result) paintFill(parseInt(j.result,16)); else go(i+1);
       }).catch(function(){ go(i+1); });
@@ -6154,8 +6154,7 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
     fetch("status.json?x="+Date.now()).then(function(r){return r.json();}).then(function(j){
       var u=document.getElementById("proof-unclaimed");
       if(u && j.unclaimedLiability) u.textContent=fmt(j.unclaimedLiability)+" $AORB";
-      if(j.currentWindowMinted!=null) paintFill(j.currentWindowMinted);
-      if(j.currentWindow) rpcFill(j.currentWindow);
+      rpcFill(498898+Math.floor((Date.now()-Date.UTC(2026,10,30,10,0,0))/3600000), j.currentWindowMinted);
     }).catch(function(){});
   }
   paintStatus(); setInterval(paintStatus,30000);

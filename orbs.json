@@ -17,7 +17,7 @@
   },
   "supply": {
     "total": 100000,
-    "minted": 1975
+    "minted": 1992
   },
   "currentWindow": 498897,
   "windows": [
@@ -430,7 +430,7 @@
       "window": 498897,
       "startUtc": "2026-11-30T09:00:00Z",
       "closeUtc": "2026-11-30T10:00:00Z",
-      "fill": 46,
+      "fill": 63,
       "sealed": false,
       "claimValueAorbPerOrb": null,
       "claimOpensUtc": null
@@ -923,6 +923,11 @@
         "windowsPlayed": 38
       },
       {
+        "wallet": "0xb75c888715253b681fb33fb1f31a8c9b9e8829a9",
+        "orbs": 35,
+        "windowsPlayed": 35
+      },
+      {
         "wallet": "0xd323c01dca52e772541d4f629ca075302a7676b4",
         "orbs": 35,
         "windowsPlayed": 35
@@ -931,11 +936,6 @@
         "wallet": "0xf11ca64f9b5e83c919a445d3ccd4aed8b82b2161",
         "orbs": 35,
         "windowsPlayed": 35
-      },
-      {
-        "wallet": "0xb75c888715253b681fb33fb1f31a8c9b9e8829a9",
-        "orbs": 34,
-        "windowsPlayed": 34
       },
       {
         "wallet": "0x4dd17ff0cf28aca284f72daf1d12e79f67703a98",
@@ -964,8 +964,8 @@
       },
       {
         "wallet": "0xbbde73fcf8ff0199089c186fa5ab59dfbcd4c89d",
-        "orbs": 28,
-        "windowsPlayed": 28
+        "orbs": 29,
+        "windowsPlayed": 29
       },
       {
         "wallet": "0x30588cfbce27269d4e76128c7ed934e270c9c927",
@@ -988,19 +988,19 @@
         "windowsPlayed": 26
       },
       {
+        "wallet": "0xcd710a311aedb31068661b6c8dfcdaff555b806a",
+        "orbs": 25,
+        "windowsPlayed": 25
+      },
+      {
         "wallet": "0x58dadb19ef374a26f28cd4250ad19818e57aebbb",
         "orbs": 24,
         "windowsPlayed": 24
       },
       {
-        "wallet": "0xcd710a311aedb31068661b6c8dfcdaff555b806a",
+        "wallet": "0x5ac28eef3f4d6e01f2703576c7e98fe66b4cde61",
         "orbs": 24,
         "windowsPlayed": 24
-      },
-      {
-        "wallet": "0x5ac28eef3f4d6e01f2703576c7e98fe66b4cde61",
-        "orbs": 23,
-        "windowsPlayed": 23
       },
       {
         "wallet": "0xc66740a674884a4d30d28a8a28174bba7dd4e4df",
@@ -1029,5 +1029,5 @@
       }
     ]
   },
-  "updatedAt": "2026-11-30T09:20:09Z"
+  "updatedAt": "2026-11-30T09:49:05Z"
 }

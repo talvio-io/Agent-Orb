@@ -611,6 +611,8 @@
   .supply-state.live{color:#06281a;background:var(--green);border-color:var(--green)}
   .sync-label{margin-top:12px;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--muted)}
   .sync-label.live{color:var(--gold2)}
+  .rt-flash{animation:rtFlash .7s ease-out}
+  @keyframes rtFlash{0%{background:rgba(255,217,77,.25);box-shadow:0 0 0 1px rgba(255,217,77,.35)}100%{background:transparent;box-shadow:none}}
   .supply-nums{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:end;margin-top:16px}
   .supply-num .sv2{font-family:var(--mono);font-size:clamp(34px,5.6vw,54px);font-weight:700;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
   .supply-num .sv2 em{font-style:normal;color:var(--gold)}
@@ -4945,9 +4947,277 @@ Run the standing order and let your agent mint while you sleep: agentorb.live/sk
   });
   calcEst();
 
+  /* --- REAL-TIME HEADLINE POLLER (~5s) — RT-POLLER, added 2026-11-30 ---
+     Re-reads the headline numbers straight from the chain every 5s
+     (BSC makes a block ~every 3s, so 5s is effectively live; 1s
+     polling would trip public-RPC rate limits — 429s seen before).
+     Uses ONLY the existing rpcCall()/ethCall() rotating endpoints —
+     no new endpoints. refreshLive() (30s) keeps doing the heavier
+     reads (feeds, standings, wallet-gated checks); this poller covers
+     the headline figures only: totalMinted, currentWindow + window
+     fill + paid count, mintOpen, presale totalRaised + sold (buyers
+     come from status.json only, never guessed), stakingTotal,
+     checkinTotal + checkinPaid, claimPool (pool balance only),
+     claimed (event-based status.json figure only), referralPaid,
+     unclaimed liability.
+     - On any value change: ~600ms ease-out count-up/down + a subtle
+       gold flash on the changed figure.
+     - On RPC failure: the last value stays put and the sync label
+       shows "retrying…" — a figure is NEVER blanked to "—" and a
+       stale value is NEVER presented as live.
+     - Claimed is replaced ONLY from a fresh status.json event sum
+       (re-fetched every 6th tick, 30s). The 12B − pool derivation is
+       NEVER used as claimed — see fillFromSnapshot / refreshClaimed.
+     - The poller NEVER touches transaction buttons or gates
+       (btnFree/btnPaid/btn-stake/Claim All): refreshLive() owns those. */
+  var RT_POLL_MS = 5000;
+  var rtBusy = false, rtTick = 0, rtEverLive = false;
+  var rtLast = {}; /* logical key -> last numeric value applied */
+  var rtFlashTimers = {};
+  function rtFlash(el){
+    if (!el || reduceMotion) return;
+    el.classList.remove("rt-flash");
+    void el.offsetWidth; /* restart the animation */
+    el.classList.add("rt-flash");
+    var id = el.id || "";
+    if (rtFlashTimers[id]) clearTimeout(rtFlashTimers[id]);
+    rtFlashTimers[id] = setTimeout(function(){ el.classList.remove("rt-flash"); }, 750);
+  }
+  function rtAnimate(from, to, apply){
+    /* ~600ms ease-out count between two numbers; apply(v) writes each
+       intermediate value. Reduced-motion or hidden tab: set directly. */
+    if (reduceMotion || document.hidden || from === to) { apply(to); return; }
+    var t0 = null, dur = 600;
+    function step(ts){
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      apply(from + (to - from) * e);
+      if (p < 1) requestAnimationFrame(step);
+      else apply(to);
+    }
+    requestAnimationFrame(step);
+  }
+  function rtFmtInt(v){ return Math.round(v).toLocaleString("en-US"); }
+  function rtFmtAorb(v){ return Math.round(v).toLocaleString("en-US") + " $AORB"; }
+  function rtSet(key, el, to, fmt){
+    /* Animate el's text from its last poller value to `to` when it
+       changed. First sighting seeds the baseline without animation. */
+    if (!el) { rtLast[key] = to; return; }
+    if (rtLast[key] === undefined) { rtLast[key] = to; el.textContent = fmt(to); return; }
+    var from = rtLast[key];
+    rtLast[key] = to;
+    if (from === to) return;
+    rtFlash(el);
+    rtAnimate(from, to, function(v){ el.textContent = fmt(v); });
+  }
+  function rtSetHTML(key, el, to, fmt){
+    if (!el) { rtLast[key] = to; return; }
+    if (rtLast[key] === undefined) { rtLast[key] = to; el.innerHTML = fmt(to); return; }
+    var from = rtLast[key];
+    rtLast[key] = to;
+    if (from === to) return;
+    rtFlash(el);
+    rtAnimate(from, to, function(v){ el.innerHTML = fmt(v); });
+  }
+  function rtSetSyncRetrying(){
+    var el = document.getElementById("sync-label");
+    if (!el || !rtEverLive) return; /* before the first live sync the snapshot label stays honest */
+    el.textContent = "Live on-chain · retrying…";
+    el.classList.remove("live");
+  }
+  function rtNoteLive(){
+    /* A tick with at least one live read refreshes the sync clock.
+       markLive() flips the label to live once every core key
+       (supply, mint, pool, waiting, referral, presale) has landed. */
+    rtEverLive = true;
+    if (syncIsLive()) { liveSyncAt = new Date(); setSyncLabel(); }
+  }
+  function rtApplyWindow(open, wid, minted, paid){
+    var freeLeft = Math.max(0, 100 - (minted - paid));
+    var paidLeft = Math.max(0, 10 - paid);
+    liveWindow = { id: wid, minted: minted, paid: paid, freeLeft: freeLeft, paidLeft: paidLeft, open: open };
+    markLive("mint");
+    /* trust checklist: the mint tick is this same mintOpen read */
+    var tcMint = document.getElementById("tc-mint"), tcMintV = document.getElementById("tc-mint-v"), tcMintT = document.getElementById("tc-mint-tick");
+    if (tcMint && tcMintV) { tcMint.classList.toggle("ok", open); tcMint.classList.toggle("off", !open); tcMintV.textContent = open ? (isZh() ? "铸造已开放" : "Mint open") : (isZh() ? "铸造已关闭" : "Mint closed"); if (tcMintT) tcMintT.textContent = open ? "✓" : "✕"; }
+    /* living orb: the hero artwork's glow tracks this same fill read */
+    var heroEl = document.getElementById("top");
+    if (heroEl) {
+      var fillPct = Math.max(0, Math.min(1, minted / 110));
+      heroEl.style.setProperty("--orb-fill", fillPct.toFixed(3));
+      heroEl.classList.toggle("orb-mid", fillPct >= 0.5 && fillPct < 0.8);
+      heroEl.classList.toggle("orb-high", fillPct >= 0.8);
+    }
+    rtSet("winFree", document.getElementById("proof-free"), freeLeft, function(v){ return String(Math.round(v)); });
+    rtSet("winFreeBig", document.getElementById("mp-free-big"), freeLeft, function(v){ return String(Math.round(v)); });
+    if (svFill) { var svTxt = minted + " / 110 minted this window · " + freeLeft + " free left · " + paidLeft + " paid left"; if (rtLast.winText !== svTxt) { rtLast.winText = svTxt; svFill.textContent = svTxt; } }
+    var awWin = document.getElementById("aw-window");
+    if (awWin) { var awTxt = "#" + wid; if (rtLast.winId !== awTxt) { rtLast.winId = awTxt; awWin.textContent = awTxt; } }
+    var abFree = document.getElementById("ab-free");
+    if (abFree) { var abTxt = freeLeft + " free left · " + paidLeft + " paid left · " + minted + "/110 minted"; if (rtLast.winAb !== abTxt) { rtLast.winAb = abTxt; abFree.textContent = abTxt; } }
+    var abTier = document.getElementById("ab-tier");
+    if (abTier) {
+      var abTierTxt;
+      if (minted >= 110) abTierTxt = "· window full — every Orb pays 110,000 $AORB";
+      else { var nxTier = TIER_RUNGS[tierIndexForFill(minted) + 1]; abTierTxt = nxTier ? "· " + (nxTier.min - minted) + " more mints → " + nxTier.label + " $AORB for everyone in this window" : ""; }
+      if (rtLast.winTier !== abTierTxt) { rtLast.winTier = abTierTxt; abTier.textContent = abTierTxt; }
+    }
+    var wuF = document.getElementById("wu-fnum");
+    if (wuF) { var wuTxt = minted + "/110"; if (rtLast.winWu !== wuTxt) { rtLast.winWu = wuTxt; wuF.textContent = wuTxt; } }
+    updateTierLadder(minted);
+    scarcityFree = freeLeft; scarcityPaid = paidLeft;
+    updateScarcityState();
+  }
+  function rtApplyStatusSnapshot(data){
+    /* Claimed + buyers come ONLY from the bot-published event sums in
+       status.json — claimed is never derived from 12B − pool. */
+    if (!data || typeof data !== "object") return;
+    var claimed = statusNum(data, ["claimed", "totalClaimed", "claimedAorb", "claimedPaid", "claimedTotal"]);
+    if (claimed !== null) {
+      if (claimed >= 1e15) claimed = claimed / 1e18; /* wei-denominated file */
+      var cTo = Math.round(claimed);
+      if (rtLast.claimed === undefined) { rtLast.claimed = cTo; setClaimedFigures(BigInt(cTo) * 1000000000000000000n); }
+      else if (rtLast.claimed !== cTo) {
+        var cFrom = rtLast.claimed; rtLast.claimed = cTo;
+        var cEl = document.getElementById("claimed-value");
+        if (cEl) rtFlash(cEl);
+        rtAnimate(cFrom, cTo, function(v){ setClaimedFigures(BigInt(Math.round(v)) * 1000000000000000000n); });
+      }
+    }
+    var buyers = statusNum(data, ["presaleBuyers", "presaleBuyerCount", "presaleWallets"]);
+    if (buyers !== null) rtSet("psBuyers", document.getElementById("ps-buyers"), Math.round(buyers), rtFmtInt);
+  }
+  function rtFetchStatusSnapshot(){
+    var urls = ["https://agentorb.live/status.json", "status.json"], idx = 0;
+    (function attempt(){
+      if (idx >= urls.length) return;
+      fetch(urls[idx++] + "?t=" + Math.floor(Date.now() / 30000), { cache: "no-store" }).then(function(res){
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      }).then(function(data){ rtApplyStatusSnapshot(data); }).catch(function(){ attempt(); });
+    })();
+  }
+  function pollHeadlines(){
+    if (rtBusy) return; /* previous tick still in flight — skip, never stack up */
+    rtBusy = true;
+    rtTick++;
+    var clockWid = Math.floor(Date.now() / 1000 / 3600);
+    function wrap(promise){ return promise.then(function(v){ return { ok: true, v: v }; }).catch(function(){ return { ok: false }; }); }
+    var reads = [
+      wrap(ethCall(CONTRACTS.orb, SEL.totalSupply).then(function(h){ return Number(decodeUint(h, 0)); })),
+      wrap(ethCall(CONTRACTS.orb, SEL.mintOpen).then(function(h){ return decodeBool(h); })),
+      wrap(ethCall(CONTRACTS.orb, SEL.currentWindow).then(function(h){ return Number(decodeUint(h, 0)); })),
+      wrap(ethCall(CONTRACTS.orb, SEL.windowMinted + encUint(clockWid)).then(function(h){ return Number(decodeUint(h, 0)); })),
+      wrap(ethCall(CONTRACTS.orb, SEL.windowPaid + encUint(clockWid)).then(function(h){ return Number(decodeUint(h, 0)); })),
+      wrap(ethCall(CONTRACTS.presale, SEL.totalRaised).then(function(h){ return Number(decodeUint(h, 0)) / 1e18; })),
+      wrap(ethCall(CONTRACTS.staking, SEL.totalPrincipal).then(function(h){ return decodeUint(h, 0); })),
+      wrap(ethCall(CONTRACTS.checkin, SEL.totalCheckIns).then(function(h){ return Number(decodeUint(h, 0)); })),
+      wrap(ethCall(CONTRACTS.checkin, SEL.totalPaid).then(function(h){ return decodeUint(h, 0); })),
+      wrap(ethCall(CONTRACTS.aorb, SEL.balanceOf + encAddr(CONTRACTS.claim)).then(function(h){ return decodeUint(h, 0); })),
+      wrap(ethCall(CONTRACTS.claim, SEL.totalUnclaimedLiability).then(function(h){ return decodeUint(h, 0); })),
+      wrap(ethCall(CONTRACTS.aorb, SEL.balanceOf + encAddr(CONTRACTS.orb)).then(function(h){ return decodeUint(h, 0); }))
+    ];
+    function finish(okCount){
+      if (okCount > 0) rtNoteLive();
+      else rtSetSyncRetrying();
+      rtBusy = false;
+    }
+    Promise.all(reads).then(function(r){
+      var okCount = 0;
+      for (var i = 0; i < r.length; i++) if (r[i].ok) okCount++;
+      /* Total minted — animated through the existing writer so the
+         hero, proof and remaining figures stay in lockstep. */
+      if (r[0].ok) {
+        var sTo = Math.max(0, Math.min(SUPPLY_TOTAL, r[0].v));
+        if (rtLast.supply === undefined) { rtLast.supply = sTo; renderSupply(sTo, true); }
+        else if (rtLast.supply !== sTo) {
+          var sFrom = rtLast.supply; rtLast.supply = sTo;
+          if (supplyMintedEl) rtFlash(supplyMintedEl);
+          rtAnimate(sFrom, sTo, function(v){ renderSupply(Math.round(v), true); });
+        } else renderSupply(sTo, true);
+        markLive("supply");
+      }
+      /* Presale raised + sold (sold = raised × fixed 200M rate, the
+         same rule as refreshPresaleStats); buyers stay snapshot-only. */
+      if (r[5].ok) {
+        var raisedBnb = r[5].v;
+        rtSet("psRaised", document.getElementById("ps-raised"), raisedBnb, function(v){ return fmtBnbShort(v) + " / 15 BNB"; });
+        rtSet("psSold", document.getElementById("ps-sold"), raisedBnb * PRESALE_RATE_AORB, rtFmtAorb);
+        var psFillEl = document.getElementById("ps-fill");
+        if (psFillEl) { var pct = Math.min(100, raisedBnb / PRESALE_HARDCAP_BNB * 100); if (rtLast.psFillPct !== pct) { rtLast.psFillPct = pct; psFillEl.style.width = pct + "%"; } }
+        setTrustPresale(raisedBnb, "live");
+        clearReadError("presale-status", "Could not read the presale total");
+        presaleLiveLanded = true;
+        markLive("presale");
+      }
+      /* Staking total (whole $AORB). */
+      if (r[6].ok) {
+        rtSet("stakeTot", document.getElementById("stake-total"), Number(r[6].v / 1000000000000000000n), rtFmtAorb);
+        markLive("stake");
+      }
+      /* Check-in totals. */
+      if (r[7].ok) { rtSet("chkN", document.getElementById("checkin-total"), r[7].v, rtFmtInt); markLive("checkin"); }
+      if (r[8].ok) { rtSet("chkP", document.getElementById("checkin-paid"), Number(r[8].v / 1000000000000000000n), rtFmtAorb); markLive("checkin"); }
+      /* Claim pool balance — shown as POOL BALANCE only, never claimed. */
+      if (r[9].ok) {
+        rtSet("poolBal", document.getElementById("tc-pool-v"), Number(r[9].v / 1000000000000000000n), rtFmtAorb);
+        var tcPool = document.getElementById("tc-pool"), tcPoolT = document.getElementById("tc-pool-tick");
+        if (tcPool) tcPool.classList.add("ok");
+        if (tcPoolT) tcPoolT.textContent = "✓";
+        poolLiveLanded = true;
+        markLive("pool");
+      }
+      /* Unclaimed liability. */
+      if (r[10].ok) {
+        var liabTxt = function(v){ return rtFmtAorb(v); };
+        rtSet("liab", document.getElementById("claim-waiting"), Number(r[10].v / 1000000000000000000n), liabTxt);
+        rtSet("liabTc", document.getElementById("tc-wait-v"), Number(r[10].v / 1000000000000000000n), liabTxt);
+        var tcWait = document.getElementById("tc-wait"), tcWaitT = document.getElementById("tc-wait-tick");
+        if (tcWait) tcWait.classList.add("ok");
+        if (tcWaitT) tcWaitT.textContent = "✓";
+        waitingLiveLanded = true;
+        clearReadError("claim-status", "Could not read the claim liability");
+        markLive("waiting");
+      }
+      /* Referral paid = 350M stock − what still sits in the Orb contract. */
+      if (r[11].ok) {
+        var refPaid = REFERRAL_STOCK_WEI - r[11].v;
+        if (refPaid < 0n) refPaid = 0n;
+        rtSetHTML("refPaid", document.getElementById("proof-referral"), Number(refPaid / 1000000000000000000n), function(v){ return rtFmtInt(v) + " <em>$AORB</em>"; });
+        referralLiveLanded = true;
+        markLive("referral");
+      }
+      /* Window state (mintOpen + fill + paid). If the on-chain window
+         disagrees with the clock, re-read the fill for the on-chain
+         window — never show the wrong window's fill. */
+      if (r[1].ok && r[2].ok && r[3].ok) {
+        var wOpen = r[1].v, wId = r[2].v, wMinted = r[3].v, wPaid = r[4].ok ? r[4].v : 0;
+        if (wId !== clockWid) {
+          Promise.all([
+            wrap(ethCall(CONTRACTS.orb, SEL.windowMinted + encUint(wId)).then(function(h){ return Number(decodeUint(h, 0)); })),
+            wrap(ethCall(CONTRACTS.orb, SEL.windowPaid + encUint(wId)).then(function(h){ return Number(decodeUint(h, 0)); }))
+          ]).then(function(w2){
+            if (w2[0].ok) rtApplyWindow(wOpen, wId, w2[0].v, w2[1].ok ? w2[1].v : 0);
+            finish(okCount);
+          }).catch(function(){ finish(okCount); });
+        } else {
+          rtApplyWindow(wOpen, wId, wMinted, wPaid);
+          finish(okCount);
+        }
+      } else {
+        finish(okCount);
+      }
+      /* Claimed (event sum) + buyers: fresh status.json every 6th tick. */
+      if (rtTick % 6 === 0) rtFetchStatusSnapshot();
+    }).catch(function(){ finish(0); });
+  }
+
   /* --- public reads run without a wallet: read on load and every 30s --- */
   refreshLive();
   setInterval(refreshLive, 30000);
+  setTimeout(pollHeadlines, 1500); /* first live tick, after the snapshot paints */
+  setInterval(pollHeadlines, RT_POLL_MS); /* headline totals, ~5s */
 
 })();
 </script>

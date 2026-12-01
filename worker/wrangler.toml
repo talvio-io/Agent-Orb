@@ -1,0 +1,24 @@
+# AgentOrb indexer Worker — deploy from this folder: npx wrangler deploy
+# Or paste worker.js into the Cloudflare dashboard editor (see README-ID.md).
+name = "agentorb-indexer"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+# Every 5 minutes
+[triggers]
+crons = ["*/5 * * * *"]
+
+# Create the KV namespace first (dashboard: Storage & Databases > KV,
+# or: npx wrangler kv namespace create STATE) and paste its id here.
+[[kv_namespaces]]
+binding = "STATE"
+id = "PASTE_KV_NAMESPACE_ID_HERE"
+
+[vars]
+GH_OWNER = "talvio-io"
+GH_REPO = "Agent-Orb"
+GH_BRANCH = "main"
+# Secrets (dashboard: Worker > Settings > Variables and Secrets, or
+# `npx wrangler secret put NAME`):
+#   GH_TOKEN  — GitHub fine-grained PAT, Contents read/write, Agent-Orb repo only
+#   SYNC_KEY  — any random string; protects the manual /run endpoint

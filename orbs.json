@@ -18,7 +18,7 @@
   },
   "supply": {
     "total": 100000,
-    "minted": 3523
+    "minted": 3532
   },
   "currentWindow": 498924,
   "windows": [
@@ -674,7 +674,7 @@
       "window": 498924,
       "startUtc": "2026-12-01T12:00:00Z",
       "closeUtc": "2026-12-01T13:00:00Z",
-      "fill": 24,
+      "fill": 33,
       "sealed": false,
       "claimValueAorbPerOrb": null,
       "claimOpensUtc": null
@@ -1154,11 +1154,16 @@
       },
       {
         "wallet": "0x67864abc64448ee3acc090093b9510f012282c14",
-        "orbs": 51,
-        "windowsPlayed": 51
+        "orbs": 52,
+        "windowsPlayed": 52
       },
       {
         "wallet": "0xccfaa6a7dbc37957c262bbf262765d2283d1c3b3",
+        "orbs": 46,
+        "windowsPlayed": 46
+      },
+      {
+        "wallet": "0xcd710a311aedb31068661b6c8dfcdaff555b806a",
         "orbs": 46,
         "windowsPlayed": 46
       },
@@ -1169,11 +1174,6 @@
       },
       {
         "wallet": "0x974fad0a00f4c3999b05b2ab0885d9d03736a280",
-        "orbs": 45,
-        "windowsPlayed": 45
-      },
-      {
-        "wallet": "0xcd710a311aedb31068661b6c8dfcdaff555b806a",
         "orbs": 45,
         "windowsPlayed": 45
       },
@@ -1189,13 +1189,13 @@
       },
       {
         "wallet": "0x0aab3263b2b76b91c67b342b7ebc8c335516652b",
-        "orbs": 41,
-        "windowsPlayed": 41
+        "orbs": 42,
+        "windowsPlayed": 42
       },
       {
         "wallet": "0x454125f2e0ea71ed79b69ec55f0db60b9e2997ea",
-        "orbs": 41,
-        "windowsPlayed": 41
+        "orbs": 42,
+        "windowsPlayed": 42
       },
       {
         "wallet": "0x5ac28eef3f4d6e01f2703576c7e98fe66b4cde61",
@@ -1223,12 +1223,12 @@
         "windowsPlayed": 40
       },
       {
-        "wallet": "0x63379f6491c5ef5df254e6214e5dfee93929aa9d",
-        "orbs": 39,
-        "windowsPlayed": 39
+        "wallet": "0x9cb87807c0eb07ae2f2376e8bb4a2d92cdb366b9",
+        "orbs": 40,
+        "windowsPlayed": 40
       },
       {
-        "wallet": "0x9cb87807c0eb07ae2f2376e8bb4a2d92cdb366b9",
+        "wallet": "0x63379f6491c5ef5df254e6214e5dfee93929aa9d",
         "orbs": 39,
         "windowsPlayed": 39
       },
@@ -1249,5 +1249,5 @@
       }
     ]
   },
-  "updatedAt": "2026-12-01T12:06:29Z"
+  "updatedAt": "2026-12-01T12:11:41Z"
 }

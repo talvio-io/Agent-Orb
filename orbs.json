@@ -17,7 +17,7 @@
   },
   "supply": {
     "total": 100000,
-    "minted": 2810
+    "minted": 2859
   },
   "currentWindow": 498913,
   "windows": [
@@ -574,7 +574,7 @@
       "window": 498913,
       "startUtc": "2026-12-01T01:00:00Z",
       "closeUtc": "2026-12-01T02:00:00Z",
-      "fill": 20,
+      "fill": 69,
       "sealed": false,
       "claimValueAorbPerOrb": null,
       "claimOpensUtc": null
@@ -1016,7 +1016,7 @@
         "wallet": "0x62e49331b70e83349b2b931b4b3a2c812e9c1e06",
         "invitees": 1,
         "weeklyInvitees": 1,
-        "orbs": 2
+        "orbs": 3
       },
       {
         "wallet": "0xe126a55c02fad9f3dd6a704304937295ee023585",
@@ -1076,13 +1076,13 @@
       },
       {
         "wallet": "0xb75c888715253b681fb33fb1f31a8c9b9e8829a9",
-        "orbs": 50,
-        "windowsPlayed": 50
+        "orbs": 51,
+        "windowsPlayed": 51
       },
       {
         "wallet": "0xf11ca64f9b5e83c919a445d3ccd4aed8b82b2161",
-        "orbs": 50,
-        "windowsPlayed": 50
+        "orbs": 51,
+        "windowsPlayed": 51
       },
       {
         "wallet": "0x4dd17ff0cf28aca284f72daf1d12e79f67703a98",
@@ -1095,12 +1095,12 @@
         "windowsPlayed": 47
       },
       {
-        "wallet": "0x269c3cf1d6c3c556fe9ab120f2c400721d82f682",
-        "orbs": 45,
-        "windowsPlayed": 45
+        "wallet": "0x67864abc64448ee3acc090093b9510f012282c14",
+        "orbs": 46,
+        "windowsPlayed": 46
       },
       {
-        "wallet": "0x67864abc64448ee3acc090093b9510f012282c14",
+        "wallet": "0x269c3cf1d6c3c556fe9ab120f2c400721d82f682",
         "orbs": 45,
         "windowsPlayed": 45
       },
@@ -1121,13 +1121,13 @@
       },
       {
         "wallet": "0xcd710a311aedb31068661b6c8dfcdaff555b806a",
-        "orbs": 37,
-        "windowsPlayed": 37
+        "orbs": 38,
+        "windowsPlayed": 38
       },
       {
         "wallet": "0xbbde73fcf8ff0199089c186fa5ab59dfbcd4c89d",
-        "orbs": 35,
-        "windowsPlayed": 35
+        "orbs": 36,
+        "windowsPlayed": 36
       },
       {
         "wallet": "0xd323c01dca52e772541d4f629ca075302a7676b4",
@@ -1145,51 +1145,51 @@
         "windowsPlayed": 32
       },
       {
+        "wallet": "0x0aab3263b2b76b91c67b342b7ebc8c335516652b",
+        "orbs": 31,
+        "windowsPlayed": 31
+      },
+      {
+        "wallet": "0x454125f2e0ea71ed79b69ec55f0db60b9e2997ea",
+        "orbs": 31,
+        "windowsPlayed": 31
+      },
+      {
         "wallet": "0x45fcc7adac8a1d38e29129fedb2c6c27cc4260b8",
         "orbs": 31,
         "windowsPlayed": 31
       },
       {
-        "wallet": "0x0aab3263b2b76b91c67b342b7ebc8c335516652b",
-        "orbs": 30,
-        "windowsPlayed": 30
-      },
-      {
-        "wallet": "0x454125f2e0ea71ed79b69ec55f0db60b9e2997ea",
-        "orbs": 30,
-        "windowsPlayed": 30
-      },
-      {
         "wallet": "0x5ac28eef3f4d6e01f2703576c7e98fe66b4cde61",
-        "orbs": 30,
-        "windowsPlayed": 30
+        "orbs": 31,
+        "windowsPlayed": 31
       },
       {
         "wallet": "0x78624d4d3f257ffbb55a46fbce4ceb3ddd730f70",
-        "orbs": 30,
-        "windowsPlayed": 30
+        "orbs": 31,
+        "windowsPlayed": 31
       },
       {
         "wallet": "0x87a2e536aa7ec86145c10b461fe5d2479335b099",
-        "orbs": 30,
-        "windowsPlayed": 30
+        "orbs": 31,
+        "windowsPlayed": 31
       },
       {
         "wallet": "0xf8d419991b59111bbc71d00c0f3889f495264fc8",
+        "orbs": 31,
+        "windowsPlayed": 31
+      },
+      {
+        "wallet": "0x11583defb8ddaa9d58624a470890b450ebc59ad3",
         "orbs": 30,
         "windowsPlayed": 30
       },
       {
-        "wallet": "0x11583defb8ddaa9d58624a470890b450ebc59ad3",
-        "orbs": 29,
-        "windowsPlayed": 29
-      },
-      {
         "wallet": "0x306420fe5ef115c751f25e8a7cc2d02e8120e682",
-        "orbs": 29,
-        "windowsPlayed": 29
+        "orbs": 30,
+        "windowsPlayed": 30
       }
     ]
   },
-  "updatedAt": "2026-12-01T01:06:44Z"
+  "updatedAt": "2026-12-01T01:43:53Z"
 }

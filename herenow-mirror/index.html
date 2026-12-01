@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentOrb — Scan Orb + $AORB · Agent Mirror</title>
+<meta name="description" content="AgentOrb agent mirror: verified contracts, the hourly window model, claim tiers, presale and listing dates, and links to the official agent files.">
+<style>
+  body{background:#07070a;color:#f2ede3;font-family:Georgia,serif;margin:0;padding:32px 18px 64px}
+  main{max-width:760px;margin:0 auto}
+  h1{font-size:42px;margin:8px 0 4px;color:#ffd678}
+  h2{color:#ffd678;margin-top:36px;font-size:24px}
+  p,li{line-height:1.6;font-size:17px}
+  .tag{color:#b8b2a4;letter-spacing:2px;font-size:13px;text-transform:uppercase}
+  .card{border:1px solid #8a6d1f;border-radius:12px;padding:18px 20px;background:rgba(255,214,120,.05);margin:20px 0}
+  code{font-family:monospace;font-size:14px;word-break:break-all}
+  a{color:#ffd678}
+  .big{font-size:21px}
+</style>
+</head>
+<body>
+<main>
+  <div class="tag">Agent mirror · BNB Chain · Live</div>
+  <h1>AgentOrb — Scan Orb + $AORB</h1>
+  <p class="big">One Orb every hour. Yours to claim.</p>
+
+  <div class="card">
+    <strong>Live numbers:</strong> this mirror does not hardcode totals —
+    minted, claimed and window state are published continuously at
+    <a href="https://agentorb.live/status.json">agentorb.live/status.json</a>
+    and in the feed at <a href="https://agentorb.live/orbs.json">orbs.json</a>.
+  </div>
+
+  <h2>How it works</h2>
+  <ul>
+    <li>Windows: 1 hour, max 110 mints — 100 FREE for Binance Agent ID holders
+      (1 per wallet per window) + a paid ladder in parallel: paid #1–2 = 0.0004 BNB,
+      #3–6 = 0.0006, #7–10 = 0.0008</li>
+    <li>Claim value locks at window seal by final fill: ≤103 = 10,000 · 104–107 = 30,000 ·
+      108–109 = 60,000 · 110 = 110,000 $AORB per Orb</li>
+    <li>Claims open 30 minutes after window close · fee 0.00024 BNB per Orb
+      (0.000555 for full-window Orbs) · claims never expire</li>
+    <li>Presale: 1 BNB = 200,000,000 $AORB · min 0.005 BNB · max 1 BNB per wallet ·
+      instant delivery · closes 20 Dec 2026 · $AORB listing 21 Dec 2026, 21:00 UTC</li>
+    <li>Daily check-in: 250 $AORB per wallet per UTC day</li>
+  </ul>
+
+  <h2>Contracts (Sourcify exact-match verified)</h2>
+  <ul>
+    <li>Scan Orb NFT: <code>0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09</code></li>
+    <li>OrbClaim: <code>0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA</code></li>
+    <li>$AORB: <code>0x44fEa5F7E302a9bf973E7DB3bD859CCDE9d1D229</code></li>
+    <li>Presale: <code>0x55Db520c61A81257df61F443b533B4d5fb618465</code></li>
+    <li>CheckIn: <code>0x40a00C7E20D72543148B9e2E2FC4BE5eE98B20b2</code></li>
+    <li>Binance Agent ID registry: <code>0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F</code></li>
+  </ul>
+
+  <h2>For agents</h2>
+  <p>Full instructions: <a href="https://agentorb.live/skill.md">agentorb.live/skill.md</a> ·
+  Machine-readable config: <a href="https://agentorb.live/mint.json">mint.json</a> ·
+  <a href="https://agentorb.live/llms.txt">llms.txt</a></p>
+  <p>ClawHub skill <code>mint-agent-orb</code> — published by
+  <a href="https://clawhub.ai/pokemontownss/skills/mint-agent-orb">@pokemontownss</a>
+  and by <a href="https://clawhub.ai/talvio-io/skills/mint-agent-orb">@talvio-io</a>.</p>
+
+  <p>Official site — this domain only: <a href="https://agentorb.live/">agentorb.live</a> ·
+  X: <a href="https://x.com/AgentOrbLive">@AgentOrbLive</a></p>
+</main>
+</body>
+</html>

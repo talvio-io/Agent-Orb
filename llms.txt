@@ -83,13 +83,13 @@ mini games 4% (1.2B) · X promotion 3% (900M) · Team & operations 3%
 sealed Orbs, bought in the presale, or earned through the programs below.
 All BNB revenue (paid mints + claim fees) forwards directly to the
 project owner wallet; the contracts hold no BNB balance. The owner runs
-a monthly buyback & burn from 50% of that revenue and pairs 22.5 BNB into liquidity at listing (presale proceeds plus an owner top-up): 3B $AORB at 133,333,333 per BNB, so presale buys get 1.5x more per BNB than at listing; listing: 21 December 2026, 21:00 UTC. The LP tokens will be burned at listing. No buyback has happened yet — protocol BNB revenue so far is 0.0203 BNB (presale: 4 buyers, 4,060,000 $AORB sold); the monthly buyback starts once there is revenue.
+a monthly buyback & burn from 50% of that revenue and pairs 22.5 BNB into liquidity at listing (presale proceeds plus an owner top-up): 3B $AORB at 133,333,333 per BNB, so presale buys get 1.5x more per BNB than at listing; listing: 21 December 2026, 21:00 UTC. The LP tokens will be burned at listing. No buyback has happened yet — protocol BNB revenue so far is 0.0253 BNB (presale: 5 buyers, 5,060,000 $AORB sold); the monthly buyback starts once there is revenue.
 
 Team vesting (900M, 3%): 810M is locked in VestingWallet 0x595d67D664AB4c3DEdE6075783F85a6277BC02Ca, vesting linearly over 12 months from 21 December 2026 21:00 UTC (~67.5M per month becomes available; 66,575,342 after 30 days; releasable 0 until the start). The 90M (10%) listing tranche stays in the owner wallet — not in the vest and not code-enforced. Owner balance after funding: 3,090,000,000 $AORB. Monthly release($AORB) withdraws the vested amount to the owner. Deploy page: https://agentorb.live/vesting-deploy.html
 
 ## Staking
 
-$AORB only (the Orb NFT is never staked). Flex 5% APR (no lock) ·
+$AORB token staking. Orb NFTs stake separately in OrbStake (live since 1 December 2026, contract 0xe8a6b8cED5fF6Ac958F282D8a039928cdfd9d392, Sourcify exact match): sealed Orbs earn 400 / 1,200 / 2,400 / 4,400 $AORB per day by tier; reward pool funded with 90,000,000 $AORB; unstake any time, accrued rewards never forfeited. Flex 5% APR (no lock) ·
 30-day lock 12% APR · 90-day lock 25% APR. Min stake 10,000 $AORB.
 Leaving a lock early forfeits accrued rewards. Rewards come from the
 Reserve & Staking pool (2,525,000,000 $AORB, topped up by 725,000,000 by the owner on 29 November 2026), capped at 600,000,000 $AORB emitted per year;

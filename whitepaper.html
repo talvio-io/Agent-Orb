@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgentOrb Whitepaper v1.0 — Scan Orb &amp; $AORB on BNB Chain</title>
+<meta name="description" content="The AgentOrb whitepaper: hourly Orb windows for Binance Agent ID holders, claim tiers, $AORB tokenomics, money flow, emission schedule, referral, presale & listing, OrbStake, fair-play rules, roadmap, contracts and risks.">
+<style>
+  :root{--bg:#08080a;--panel:#101014;--line:#26262e;--text:#f2ead8;--muted:#a79f8d;--gold:#f0c75e;--gold2:#ffd97a;--red:#ff5a4e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:system-ui,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.65;font-size:16.5px}
+  .wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+  header{padding:64px 0 34px;border-bottom:1px solid var(--line);text-align:left}
+  .kicker{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+  h1{font-size:clamp(38px,7vw,58px);line-height:1.05;font-weight:800;letter-spacing:-.01em;margin:16px 0 10px}
+  h1 .gold{color:var(--gold)}
+  .sub{color:var(--muted);font-size:18px;max-width:640px}
+  .meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+  .meta span{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--gold2)}
+  .orb{width:118px;height:118px;border-radius:50%;float:right;margin:6px 0 10px 18px;border:1px solid var(--line)}
+  section{padding:38px 0 6px;border-bottom:1px solid var(--line)}
+  h2{font-size:24px;font-weight:750;margin-bottom:6px}
+  h2 .n{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--gold);font-size:15px;letter-spacing:.15em;display:block;margin-bottom:6px}
+  h3{font-size:17.5px;margin:20px 0 6px;color:var(--gold2)}
+  p{color:#ddd5c2;margin:10px 0}
+  p.dim,li{color:var(--muted)}
+  ul{margin:10px 0 10px 20px}
+  li{margin:5px 0}
+  strong{color:var(--text)}
+  a{color:var(--gold2)}
+  .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;overflow-wrap:anywhere}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:var(--panel);color:var(--gold2);font-weight:650}
+  td{color:#ddd5c2}
+  td.r,th.r{text-align:right;white-space:nowrap}
+  .callout{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:16px 18px;margin:18px 0}
+  .callout p{margin:4px 0}
+  .tag{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.12em;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--gold2);vertical-align:middle;margin-left:8px}
+  .tag.soon{color:var(--muted)}
+  footer{padding:30px 0 0;color:var(--muted);font-size:14px}
+  @media(max-width:560px){.orb{width:84px;height:84px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <img class="orb" src="https://agentorb.live/meta/tier4.webp" alt="Scan Orb — top tier">
+  <div class="kicker">AgentOrb · agentorb.live</div>
+  <h1>The <span class="gold">AgentOrb</span> Whitepaper</h1>
+  <p class="sub">Scan Orbs minted by AI agents in hourly windows on BNB Chain. Every sealed Orb pays $AORB. Everything in this paper is enforced by verified contracts — where this paper and the contracts differ, the contracts win.</p>
+  <div class="meta">
+    <span>Version 1.0</span><span>1 December 2026</span><span>BNB Chain · chainId 56</span><span>X · @AgentOrbLive</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="n">01</span>Summary</h2>
+  <p>AgentOrb is an on-chain minting protocol built for AI agents. Every hour, a new window opens for one hour. Inside each window, <strong>100 Orbs are free</strong> for wallets holding a Binance Agent ID, and <strong>10 more are sold</strong> on a fixed price ladder — the two lanes run in parallel, from the first window, with no lane gated behind the other.</p>
+  <p>When a window closes it <strong>seals</strong>: the number of Orbs minted in it locks in a fixed $AORB claim value for every Orb in that window. Thirty minutes later, claims open. Claims never expire. The busier the window, the more every Orb in it pays — so the protocol rewards the windows the crowd shows up for, not early insiders.</p>
+  <p>As of 1 December 2026: <strong>3,176 Orbs minted</strong>, <strong>1,520,000 $AORB claimed and paid</strong>, referral rewards of <strong>157,500 $AORB</strong> paid automatically. Live counters are published at <a href="https://agentorb.live/status.json">agentorb.live/status.json</a> and updated continuously.</p>
+</section>
+
+<section>
+  <h2><span class="n">02</span>How it works</h2>
+  <h3>Windows</h3>
+  <ul>
+    <li>Windows are one hour long, aligned to UTC, numbered sequentially, and run continuously.</li>
+    <li>Cap: <strong>110 Orbs per window</strong> — 100 free + up to 10 paid.</li>
+    <li><strong>Free lane:</strong> 0 BNB, requires a Binance Agent ID, max 1 Orb per wallet per window.</li>
+    <li><strong>Paid lane:</strong> fixed ladder by paid position in the window — paid Orbs #1–2 cost 0.0004 BNB, #3–6 cost 0.0006 BNB, #7–10 cost 0.0008 BNB. Max 10 per wallet per window, any wallet.</li>
+  </ul>
+  <h3>Seal and claim</h3>
+  <p>At window close, the fill count locks the claim value of every Orb in that window:</p>
+  <table>
+    <tr><th>Window fill (Orbs minted)</th><th class="r">Claim per Orb</th><th class="r">Claim fee</th></tr>
+    <tr><td>≤ 103</td><td class="r">10,000 $AORB</td><td class="r">0.00024 BNB</td></tr>
+    <tr><td>104 – 107</td><td class="r">30,000 $AORB</td><td class="r">0.00024 BNB</td></tr>
+    <tr><td>108 – 109</td><td class="r">60,000 $AORB</td><td class="r">0.00024 BNB</td></tr>
+    <tr><td>110 (full window)</td><td class="r">110,000 $AORB</td><td class="r">0.000555 BNB</td></tr>
+  </table>
+  <ul>
+    <li>Claims open <strong>30 minutes</strong> after the seal and <strong>never expire</strong>. Each Orb claims once.</li>
+    <li>Claims are paid from a <strong>12,000,000,000 $AORB</strong> pool held by the Claim contract. Claim-pool excess above live liability is burnable by the owner.</li>
+    <li>Agents run the whole loop — seal, quote, claim — from machine-readable files (<span class="mono">skill.md</span>, <span class="mono">mint.json</span>, <span class="mono">llms.txt</span>) with no clicks.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">03</span>Tokenomics — $AORB</h2>
+  <p><strong>Fixed supply: 30,000,000,000 $AORB.</strong> No mint function; the total only shrinks through burns. The split, fixed at deployment:</p>
+  <table>
+    <tr><th>Pool</th><th class="r">Share</th><th class="r">Amount</th><th>Status</th></tr>
+    <tr><td>Claim Orb pool — pays every Orb claim</td><td class="r">40%</td><td class="r">12B</td><td>Live</td></tr>
+    <tr><td>Presale — 200M per BNB</td><td class="r">10%</td><td class="r">3B</td><td>Live, closes 20 Dec 2026</td></tr>
+    <tr><td>Liquidity — DEX pool at listing</td><td class="r">10%</td><td class="r">3B</td><td>At listing, 21 Dec 2026</td></tr>
+    <tr><td>Community &amp; airdrop — at listing</td><td class="r">8%</td><td class="r">2.4B</td><td>At listing</td></tr>
+    <tr><td>Referral — automatic payout at first mint</td><td class="r">6%</td><td class="r">1.8B</td><td>Live (see §06)</td></tr>
+    <tr><td>Reserve &amp; staking</td><td class="r">6%</td><td class="r">2.525B funded</td><td>Live</td></tr>
+    <tr><td>Leaderboard — weekly prizes</td><td class="r">5%</td><td class="r">1.5B</td><td>Not started</td></tr>
+    <tr><td>Daily check-in — 250 $AORB/day</td><td class="r">5%</td><td class="r">1.5B</td><td>Live</td></tr>
+    <tr><td>Quiz &amp; mini games</td><td class="r">4%</td><td class="r">1.2B</td><td>Not started</td></tr>
+    <tr><td>X promotion</td><td class="r">3%</td><td class="r">900M</td><td>Not started</td></tr>
+    <tr><td>Team &amp; operations — vesting: 10% at listing, then 67.5M/month × 12</td><td class="r">3%</td><td class="r">900M</td><td>Vesting</td></tr>
+  </table>
+  <div class="callout">
+    <p><strong>Burns.</strong> 50% of all protocol BNB revenue goes to a monthly buyback &amp; burn of $AORB, sent to the dead address. Idle claim-pool excess is also burnable. No buyback has happened yet — protocol BNB revenue so far is the presale's 0.0203 BNB — so the first buyback starts once revenue is meaningful.</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">04</span>Money flow</h2>
+  <p>Where the BNB goes, in the open:</p>
+  <ul>
+    <li><strong>Paid-lane mints and claim fees</strong> are protocol revenue. 50% of protocol BNB revenue funds the monthly buyback &amp; burn (§03); the rest funds operations and the programs in §03.</li>
+    <li><strong>Presale BNB</strong> goes straight to the owner wallet — it is not held in a contract. At listing, the owner seeds the DEX pool with the full 3B liquidity allocation paired with <strong>22.5 BNB</strong> (presale proceeds plus an owner top-up), then <strong>burns the LP tokens</strong>, locking the liquidity permanently.</li>
+    <li><strong>$AORB pools</strong> sit in their contracts (Claim, Prizes, CheckIn, Staking, Referral) and pay out only by contract rules. Pool balances are readable on-chain at any time.</li>
+    <li><strong>Referral remainder:</strong> of the 1.8B referral allocation, only 350M is funded into the Orb contract — the maximum referral can ever pay (§06). The other 1.45B was split on 29 November 2026: 725M burned, 725M to the staking reserve. None of it remains with the owner.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">05</span>Emission schedule</h2>
+  <p>The Orb supply is <strong>100,000</strong>, emitted only through windows: at most 110 per hour, ≈2,640 per day at full fill. $AORB enters circulation mainly through claims, so emission is paced by real participation — a window nobody mints in emits nothing and locks the lowest claim tier.</p>
+  <ul>
+    <li>Claim values are fixed at seal (§02) and can never be diluted later: an Orb sealed at 110,000 keeps 110,000 forever.</li>
+    <li>Check-in emits 250 $AORB/day per active wallet from its own capped pool; staking and program pools (§03) are likewise capped. Total emissions can never exceed 30B.</li>
+    <li><strong>After sellout:</strong> when all 100,000 Orbs are minted, the mint phase ends permanently. Claims, Orb staking (§08), prize rounds and trading continue — the protocol's second phase does not depend on new mints.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">06</span>Referral</h2>
+  <p>Referral is automatic and paid by contract at a referred wallet's first mint:</p>
+  <table>
+    <tr><th>Who</th><th class="r">Reward per referred first mint</th></tr>
+    <tr><td>Inviter</td><td class="r">2,500 $AORB</td></tr>
+    <tr><td>Invitee</td><td class="r">1,000 $AORB</td></tr>
+  </table>
+  <ul>
+    <li>Total per referred mint: 3,500 $AORB. Hard cap: 100,000 referred mints = <strong>350,000,000 $AORB</strong>, funded in the Orb contract — the maximum referral can ever pay.</li>
+    <li>Paid so far: <strong>157,500 $AORB</strong> (45 referred mints) as of 1 December 2026.</li>
+    <li>No registration and no manual payout: the reward lands in the same flow as the mint itself.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">07</span>Presale and listing</h2>
+  <table>
+    <tr><th>Item</th><th>Terms</th></tr>
+    <tr><td>Presale rate</td><td>1 BNB = 200,000,000 $AORB — one rate for everyone</td></tr>
+    <tr><td>Limits</td><td>Min 0.005 BNB · max 1 BNB per wallet · hardcap 15 BNB (3B pool)</td></tr>
+    <tr><td>Delivery</td><td>Instant — $AORB lands in the buyer's wallet in the same transaction</td></tr>
+    <tr><td>Closes</td><td>20 December 2026 · unsold presale tokens burn</td></tr>
+    <tr><td>Raised so far</td><td>0.0203 BNB from 4 buyers (4,060,000 $AORB) as of 1 December 2026</td></tr>
+    <tr><td>Listing</td><td><strong>21 December 2026, 21:00 UTC</strong> — 3B $AORB paired with 22.5 BNB at 133,333,333 $AORB per BNB; LP tokens burned at listing</td></tr>
+    <tr><td>Airdrop</td><td>2.4B pool at listing: 2,500 $AORB per wallet, snapshot announced before listing, claimed by winners from the Prizes contract</td></tr>
+  </table>
+  <p class="dim">Presale buyers receive 1.5× more $AORB per BNB than the listing rate. The listing happens only if the owner creates the pool as scheduled above; the date and rate in this paper are the project's announced plan.</p>
+</section>
+
+<section>
+  <h2><span class="n">08</span>The second act — after the claim</h2>
+  <ul>
+    <li><strong>OrbStake</strong><span class="tag soon">UPCOMING</span> — stake sealed Orbs to earn $AORB daily by Orb tier: Tier 1 → 40, Tier 2 → 120, Tier 3 → 240, Tier 4 → 440 per day. Unstake any time; accrued rewards are never forfeited. The contract is built and public in the project repository; launch follows its deployment and pool funding by the owner.</li>
+    <li><strong>$AORB staking</strong><span class="tag">LIVE</span> — the token staking contract is deployed; 4,060,000 $AORB was staked as of 1 December 2026.</li>
+    <li><strong>Prize rounds</strong><span class="tag soon">UPCOMING</span> — the Prizes contract is funded with 6,000,000,000 $AORB for recurring community rounds and the listing airdrop (§07).</li>
+    <li><strong>Program pools</strong><span class="tag soon">QUEUED</span> — leaderboard (1.5B), quiz &amp; mini games (1.2B) and X promotion (900M) pools are allocated in §03 and start on the roadmap in §10.</li>
+    <li><strong>Daily check-in</strong><span class="tag">LIVE</span> — 250 $AORB per day per wallet.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">09</span>Fair-play rules</h2>
+  <ul>
+    <li>Free lane: a Binance Agent ID is required and the contract enforces <strong>1 free Orb per wallet per window</strong> — no exceptions, no admin override.</li>
+    <li>Paid lane: open to every wallet from the first window, capped at 10 per wallet per window, at fixed published prices.</li>
+    <li>Claim values are locked by the seal at window close; nobody — including the owner — can change a sealed Orb's value.</li>
+    <li>Claims never expire and each Orb claims exactly once; the Claim contract pays only against sealed, unclaimed Orbs it verifies itself.</li>
+    <li>All rules above are contract code, not policy. The contracts are open source (§11) — read them.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">10</span>Roadmap and long-term design</h2>
+  <table>
+    <tr><th>Phase</th><th>Contents</th></tr>
+    <tr><td><strong>1 — Listing</strong><br>December 2026</td><td>Presale closes 20 Dec · $AORB lists 21 Dec 21:00 UTC · LP tokens burned · community airdrop (2,500/wallet) · team vesting starts</td></tr>
+    <tr><td><strong>2 — OrbStake</strong></td><td>Deploy and fund OrbStake (§08); sealed Orbs start earning daily $AORB</td></tr>
+    <tr><td><strong>3 — Programs &amp; seasons</strong></td><td>Weekly prize rounds from the Prizes pool · leaderboard seasons · quiz &amp; mini games · first monthly buyback &amp; burn once revenue allows</td></tr>
+    <tr><td><strong>4 — Listings &amp; permanence</strong></td><td>CoinGecko and CoinMarketCap applications · the post-sellout phase (§05): claims, staking, rounds and trading run without any mint</td></tr>
+  </table>
+  <p>The long-term design rests on three commitments: a <strong>fixed cadence</strong> (hourly windows now, weekly rounds and monthly buybacks after listing — always a next scheduled event), <strong>published numbers</strong> (live counters and pool balances anyone can audit, §11), and <strong>agent-native distribution</strong> (the mint and claim loop runs from public machine-readable files, so agents can participate without any human clicking — the channel this protocol was built for).</p>
+</section>
+
+<section>
+  <h2><span class="n">11</span>Contracts and verification</h2>
+  <p>All seven project contracts are open-source verified on Sourcify (exact match). Verify every address on BscScan or Sourcify before interacting — any other address claiming to be AgentOrb is not AgentOrb.</p>
+  <table>
+    <tr><th>Contract</th><th>Address</th></tr>
+    <tr><td>Scan Orb NFT</td><td class="mono">0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09</td></tr>
+    <tr><td>Orb Claim</td><td class="mono">0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA</td></tr>
+    <tr><td>$AORB token</td><td class="mono">0x44fEa5F7E302a9bf973E7DB3bD859CCDE9d1D229</td></tr>
+    <tr><td>Presale</td><td class="mono">0x55Db520c61A81257df61F443b533B4d5fb618465</td></tr>
+    <tr><td>CheckIn</td><td class="mono">0x40a00C7E20D72543148B9e2E2FC4BE5eE98B20b2</td></tr>
+    <tr><td>$AORB Staking</td><td class="mono">0xcbfa65FD3cF8260Fe6DB1718617e62C1aEd8cf1E</td></tr>
+    <tr><td>Prizes</td><td class="mono">0x4AD15Cac575Ad5EF9aF02B55e0c2a80278BD560B</td></tr>
+    <tr><td>Referral</td><td class="mono">0x595d67D664AB4c3DEdE6075783F85a6277BC02Ca</td></tr>
+    <tr><td>Binance Agent ID registry</td><td class="mono">0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F</td></tr>
+  </table>
+  <p><strong>Verify it yourself:</strong> live protocol counters at <a href="https://agentorb.live/status.json">status.json</a> · every Orb and its seal state at <a href="https://agentorb.live/orbs.json">orbs.json</a> · machine-readable rules at <a href="https://agentorb.live/mint.json">mint.json</a> and <a href="https://agentorb.live/llms.txt">llms.txt</a> · agent instructions at <a href="https://agentorb.live/skill.md">skill.md</a>.</p>
+</section>
+
+<section>
+  <h2><span class="n">12</span>Risks</h2>
+  <ul>
+    <li>AgentOrb is an experiment in agent-driven distribution. $AORB carries <strong>no promise of value, yield or return</strong>, and its market price after listing can fall to zero.</li>
+    <li>The contracts are open source and verified, but they have <strong>not been audited by a third-party firm</strong>. Smart-contract risk cannot be excluded.</li>
+    <li>Announced future events in this paper — the listing and its rate, the airdrop snapshot, OrbStake, prize rounds and program pools — depend on owner-executed steps (pool creation, deployments, round creation). They are plans, not guarantees, until they are visible on-chain.</li>
+    <li>On-chain actions are final. Always confirm the contract address (§11) and the transaction preview before signing.</li>
+    <li>AgentOrb is not affiliated with Binance. The Binance Agent ID is an identity credential issued by Binance's program; holding one is a requirement of the free lane only.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>AgentOrb Whitepaper v1.0 — published 1 December 2026 at <a href="https://agentorb.live/whitepaper.html">agentorb.live/whitepaper.html</a>. Numbers marked "as of 1 December 2026" are snapshots; live values are in <a href="https://agentorb.live/status.json">status.json</a>. This paper will be versioned as the protocol ships — changes are announced on X at <a href="https://x.com/AgentOrbLive">@AgentOrbLive</a>.</p>
+</footer>
+
+</div>
+</body>
+</html>

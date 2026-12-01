@@ -1,95 +1,104 @@
 {
- "updatedAt": 1796148625,
- "totalMinted": 3886,
+ "updatedAt": 1796150471,
+ "totalMinted": 3912,
  "holders": 612,
  "walletsWithUnclaimed": 604,
- "totalUnclaimed": 37200000,
- "totalClaimableNow": 36380000,
+ "totalUnclaimed": 37340000,
+ "totalClaimableNow": 36900000,
  "top": [
   {
    "rank": 1,
    "wallet": "0xaf68d8f4554e0ae38ce8cbe54144e0ade319e161",
    "orbs": 73,
-   "claimableCount": 71,
-   "claimable": 710000,
-   "pending": 20000,
+   "claimableCount": 72,
+   "claimable": 720000,
+   "pending": 10000,
    "total": 730000
   },
   {
    "rank": 2,
-   "wallet": "0xf11ca64f9b5e83c919a445d3ccd4aed8b82b2161",
+   "wallet": "0xb75c888715253b681fb33fb1f31a8c9b9e8829a9",
    "orbs": 68,
-   "claimableCount": 66,
-   "claimable": 660000,
-   "pending": 20000,
+   "claimableCount": 67,
+   "claimable": 670000,
+   "pending": 10000,
    "total": 680000
   },
   {
    "rank": 3,
-   "wallet": "0xb75c888715253b681fb33fb1f31a8c9b9e8829a9",
-   "orbs": 67,
-   "claimableCount": 66,
-   "claimable": 660000,
+   "wallet": "0xf11ca64f9b5e83c919a445d3ccd4aed8b82b2161",
+   "orbs": 68,
+   "claimableCount": 67,
+   "claimable": 670000,
    "pending": 10000,
-   "total": 670000
+   "total": 680000
   },
   {
    "rank": 4,
    "wallet": "0xb25f85601524449ad720120e2900fbb7105c03c3",
    "orbs": 64,
-   "claimableCount": 62,
-   "claimable": 620000,
-   "pending": 20000,
+   "claimableCount": 63,
+   "claimable": 630000,
+   "pending": 10000,
    "total": 640000
   },
   {
    "rank": 5,
    "wallet": "0x67864abc64448ee3acc090093b9510f012282c14",
    "orbs": 58,
-   "claimableCount": 56,
-   "claimable": 560000,
-   "pending": 20000,
+   "claimableCount": 57,
+   "claimable": 570000,
+   "pending": 10000,
    "total": 580000
   },
   {
    "rank": 6,
    "wallet": "0xcd710a311aedb31068661b6c8dfcdaff555b806a",
    "orbs": 51,
-   "claimableCount": 49,
-   "claimable": 490000,
-   "pending": 20000,
+   "claimableCount": 50,
+   "claimable": 500000,
+   "pending": 10000,
    "total": 510000
   },
   {
    "rank": 7,
    "wallet": "0x974fad0a00f4c3999b05b2ab0885d9d03736a280",
    "orbs": 49,
-   "claimableCount": 48,
-   "claimable": 480000,
-   "pending": 10000,
+   "claimableCount": 49,
+   "claimable": 490000,
+   "pending": 0,
    "total": 490000
   },
   {
    "rank": 8,
    "wallet": "0xbbde73fcf8ff0199089c186fa5ab59dfbcd4c89d",
    "orbs": 49,
-   "claimableCount": 48,
-   "claimable": 480000,
-   "pending": 10000,
+   "claimableCount": 49,
+   "claimable": 490000,
+   "pending": 0,
    "total": 490000
   },
   {
    "rank": 9,
-   "wallet": "0x454125f2e0ea71ed79b69ec55f0db60b9e2997ea",
+   "wallet": "0x0aab3263b2b76b91c67b342b7ebc8c335516652b",
    "orbs": 48,
-   "claimableCount": 46,
-   "claimable": 460000,
-   "pending": 20000,
+   "claimableCount": 47,
+   "claimable": 470000,
+   "pending": 10000,
    "total": 480000
   },
   {
    "rank": 10,
-   "wallet": "0x0aab3263b2b76b91c67b342b7ebc8c335516652b",
+   "wallet": "0x454125f2e0ea71ed79b69ec55f0db60b9e2997ea",
+   "orbs": 48,
+   "claimableCount": 47,
+   "claimable": 470000,
+   "pending": 10000,
+   "total": 480000
+  },
+  {
+   "rank": 11,
+   "wallet": "0x11583defb8ddaa9d58624a470890b450ebc59ad3",
    "orbs": 47,
    "claimableCount": 46,
    "claimable": 460000,
@@ -97,43 +106,43 @@
    "total": 470000
   },
   {
-   "rank": 11,
-   "wallet": "0x11583defb8ddaa9d58624a470890b450ebc59ad3",
-   "orbs": 46,
-   "claimableCount": 45,
-   "claimable": 450000,
-   "pending": 10000,
-   "total": 460000
-  },
-  {
    "rank": 12,
    "wallet": "0x306420fe5ef115c751f25e8a7cc2d02e8120e682",
-   "orbs": 46,
-   "claimableCount": 45,
-   "claimable": 450000,
+   "orbs": 47,
+   "claimableCount": 46,
+   "claimable": 460000,
    "pending": 10000,
-   "total": 460000
+   "total": 470000
   },
   {
    "rank": 13,
    "wallet": "0x4cf7c0b8725f868f42af6deb4bd221d8acc9f59b",
    "orbs": 46,
-   "claimableCount": 44,
-   "claimable": 440000,
-   "pending": 20000,
+   "claimableCount": 45,
+   "claimable": 450000,
+   "pending": 10000,
    "total": 460000
   },
   {
    "rank": 14,
    "wallet": "0x9cb87807c0eb07ae2f2376e8bb4a2d92cdb366b9",
    "orbs": 46,
-   "claimableCount": 44,
-   "claimable": 440000,
-   "pending": 20000,
+   "claimableCount": 45,
+   "claimable": 450000,
+   "pending": 10000,
    "total": 460000
   },
   {
    "rank": 15,
+   "wallet": "0xab7d36aed6e987158e7cbc50ca5b5b9cf1e79b41",
+   "orbs": 46,
+   "claimableCount": 45,
+   "claimable": 450000,
+   "pending": 10000,
+   "total": 460000
+  },
+  {
+   "rank": 16,
    "wallet": "0xc66740a674884a4d30d28a8a28174bba7dd4e4df",
    "orbs": 46,
    "claimableCount": 46,
@@ -142,7 +151,7 @@
    "total": 460000
   },
   {
-   "rank": 16,
+   "rank": 17,
    "wallet": "0xccfaa6a7dbc37957c262bbf262765d2283d1c3b3",
    "orbs": 46,
    "claimableCount": 46,
@@ -151,21 +160,12 @@
    "total": 460000
   },
   {
-   "rank": 17,
+   "rank": 18,
    "wallet": "0x269c3cf1d6c3c556fe9ab120f2c400721d82f682",
    "orbs": 45,
    "claimableCount": 45,
    "claimable": 450000,
    "pending": 0,
-   "total": 450000
-  },
-  {
-   "rank": 18,
-   "wallet": "0xab7d36aed6e987158e7cbc50ca5b5b9cf1e79b41",
-   "orbs": 45,
-   "claimableCount": 44,
-   "claimable": 440000,
-   "pending": 10000,
    "total": 450000
   },
   {
@@ -197,16 +197,16 @@
   },
   {
    "rank": 22,
-   "wallet": "0x78624d4d3f257ffbb55a46fbce4ceb3ddd730f70",
-   "orbs": 40,
-   "claimableCount": 38,
-   "claimable": 380000,
-   "pending": 20000,
-   "total": 400000
+   "wallet": "0xdaee9ef06d9f51254dddcd592ef53a3bf1836383",
+   "orbs": 41,
+   "claimableCount": 40,
+   "claimable": 400000,
+   "pending": 10000,
+   "total": 410000
   },
   {
    "rank": 23,
-   "wallet": "0xdaee9ef06d9f51254dddcd592ef53a3bf1836383",
+   "wallet": "0x78624d4d3f257ffbb55a46fbce4ceb3ddd730f70",
    "orbs": 40,
    "claimableCount": 39,
    "claimable": 390000,

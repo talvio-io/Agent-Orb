@@ -154,7 +154,7 @@
  "project": "AgentOrb",
  "revenue": {
   "bnbDestination": "project owner wallet (forwarded directly; contracts hold no BNB balance)",
-  "buybackAndBurn": "owner-run monthly, 50% of protocol BNB revenue, transactions published. No buyback has happened yet: protocol BNB revenue so far is 0.0103 BNB (presale: 2 buyers, 2,060,000 $AORB sold as of 2026-11-30T03:13:24Z); the monthly buyback runs on 50% of revenue once there is revenue."
+  "buybackAndBurn": "owner-run monthly, 50% of protocol BNB revenue, transactions published. No buyback has happened yet: protocol BNB revenue so far is 0.0203 BNB (presale: 4 buyers, 4,060,000 $AORB sold as of 2026-12-01T01:43:24Z); the monthly buyback runs on 50% of revenue once there is revenue."
  },
  "site": "https://agentorb.live/",
  "staking": {

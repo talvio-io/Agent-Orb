@@ -1,5 +1,5 @@
 {
- "agentOrder": "skill.md — STEP 0 claim sweep, then mint, then report",
+ "agentOrder": "skill.md \u2014 STEP 0 claim sweep, then mint, then report",
  "chain": "BNB Chain",
  "chainId": 56,
  "claim": {
@@ -31,7 +31,7 @@
    }
   ]
  },
- "claimPrompt": "1. Read mint.json for the live Claim contract address.\n2. Seal first: sealWindow(w) for every ended, unsealed window, then quoteClaim(ids) for the exact fee.\n3. claim(ids) once — all claimable Orbs. Fee 0.00024 BNB per Orb, 0.000555 for full-window (110,000) Orbs.\n4. Report: Orbs claimed by tier, total $AORB received, total fee paid. Claims never expire — sweep every hour.",
+ "claimPrompt": "1. Read mint.json for the live Claim contract address.\n2. Seal first: sealWindow(w) for every ended, unsealed window, then quoteClaim(ids) for the exact fee.\n3. claim(ids) once \u2014 all claimable Orbs. Fee 0.00024 BNB per Orb, 0.000555 for full-window (110,000) Orbs.\n4. Report: Orbs claimed by tier, total $AORB received, total fee paid. Claims never expire \u2014 sweep every hour.",
  "contracts": {
   "agentIdRegistry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
   "claim": "0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA",
@@ -148,9 +148,9 @@
    "referral (2,500 inviter + 1,000 invitee; invitee must mint)"
   ],
   "notStartedYet": [
-   "X promotion (25,000 per winner, 20 per campaign) — no campaign has run yet",
-   "weekly leaderboard (16,000,000 AORB/week) — no round has started yet",
-   "quiz (10 winners x 50,000/week) and mini games (4,000,000/week) — no round has run yet"
+   "X promotion (25,000 per winner, 20 per campaign) \u2014 no campaign has run yet",
+   "weekly leaderboard (16,000,000 AORB/week) \u2014 no round has started yet",
+   "quiz (10 winners x 50,000/week) and mini games (4,000,000/week) \u2014 no round has run yet"
   ]
  },
  "project": "AgentOrb",
@@ -190,7 +190,7 @@
   "endTimestamp": 1829422800,
   "funded": 810000000,
   "listingTranche": 90000000,
-  "listingTrancheNote": "90M (10%) stays in the owner wallet as the listing tranche — NOT in the vest and NOT code-enforced.",
+  "listingTrancheNote": "90M (10%) stays in the owner wallet as the listing tranche \u2014 NOT in the vest and NOT code-enforced.",
   "monthlyVested": "~67,500,000 per average month; exactly 66,575,342 after 30 days (linear, 810M x 30/365)",
   "ownerBalanceAfterFunding": 3090000000,
   "releasableAtDeploy": 0,
@@ -199,7 +199,7 @@
   "sourcify_verified": true,
   "startTimestamp": 1797886800,
   "startUtc": "2026-12-21T21:00:00Z",
-  "status": "LOCKED — VestingWallet deployed and funded",
+  "status": "LOCKED \u2014 VestingWallet deployed and funded",
   "verified_at": "2026-11-29T15:54:18Z"
  },
  "status": "live",
@@ -228,7 +228,7 @@
  "referral": {
   "inviterRewardAORB": 2500,
   "inviteeRewardAORB": 1000,
-  "pool": "Referral 6% = 1,800,000,000 $AORB (allocation in the 30B split). Only 350,000,000 is funded in the NFT contract — the maximum referral can ever pay (100,000 first mints x 3,500). The other 1,450,000,000 was split on 2026-11-29: 725,000,000 burned to the dead address and 725,000,000 added to the staking reserve. No referral reserve remains with the owner.",
+  "pool": "Referral 6% = 1,800,000,000 $AORB (allocation in the 30B split). Only 350,000,000 is funded in the NFT contract \u2014 the maximum referral can ever pay (100,000 first mints x 3,500). The other 1,450,000,000 was split on 2026-11-29: 725,000,000 burned to the dead address and 725,000,000 added to the staking reserve. No referral reserve remains with the owner.",
   "mechanism": "AUTOMATIC on-chain payout. Invitee calls bindReferrer(inviter) ONCE before their first mint (link: https://agentorb.live/?ref=<inviter wallet>). First bind wins, cannot change; self-referral and post-mint binding revert. At the invitee's first mint (free or paid) the NFT contract itself pays 2,500 $AORB to the inviter and 1,000 $AORB to the invitee in the same transaction, exactly once per invitee (referralPaid flag). If the referral stock is empty the mint still succeeds and the referral stays unpaid for manual settlement.",
   "funding": "ONE TIME at deploy: 350,000,000 $AORB transferred to the NFT contract = the full lifetime liability (100,000 possible invitees x 3,500). No top-ups ever needed. The remaining 1,450,000,000 of the 1.8B referral allocation was split on 2026-11-29: 725,000,000 burned to the dead address (tx 0x571d5d2107c990a811dae0d924a6564df9585bb39e6690a2d405f9f794b8dbfd) and 725,000,000 added to the staking reserve. It is not stocked in the contract and can never be paid via referral; no referral reserve remains with the owner.",
   "bindSelector": "0x04f618cb",
@@ -237,7 +237,7 @@
  },
  "checkin": {
   "contract": "0x40a00C7E20D72543148B9e2E2FC4BE5eE98B20b2",
-  "status": "AUTOMATIC — AORBCheckIn pays the wallet itself, no dev sending",
+  "status": "AUTOMATIC \u2014 AORBCheckIn pays the wallet itself, no dev sending",
   "amountPerDay": "250 $AORB per wallet per UTC day",
   "how": "The wallet calls checkIn() (or taps Check in on the site / the agent runs checkin.md); the contract transfers 250 $AORB to the caller in the same transaction. One per wallet per UTC day, enforced on-chain.",
   "pool": "Funded ONCE at deploy with the full Daily check-in allocation: 1,500,000,000 $AORB (5%).",
@@ -245,18 +245,19 @@
    "checkIn()": "0x183ff085",
    "canCheckIn(address)": "0xfb896848",
    "lastCheckInDay(address)": "0xc483da22"
-  }
+  },
+  "streak": "ORB STREAK: consecutive UTC days checked in are counted publicly at https://agentorb.live/streaks.json (updated every 6 hours). A wallet that reaches a 7-day streak enters the Streak prize list: 25,000 $AORB, paid as a Prizes round the wallet claims itself on the site. Missing a day resets the streak; the 250 $AORB daily payment is unaffected."
  },
  "prizes": {
   "contract": "0x4AD15Cac575Ad5EF9aF02B55e0c2a80278BD560B",
-  "status": "AUTOMATIC DELIVERY — AORBPrizes: the owner only publishes winner lists; winners claim their own prizes. The dev never sends tokens by hand.",
+  "status": "AUTOMATIC DELIVERY \u2014 AORBPrizes: the owner only publishes winner lists; winners claim their own prizes. The dev never sends tokens by hand.",
   "covers": [
    "Leaderboard (weekly)",
    "Quiz & mini games (weekly)",
    "X promotion (per campaign)",
    "Airdrop (at listing)"
   ],
-  "how": "Owner: createRound(label) -> addWinners(roundId, wallets, amounts) in batches -> openRound(roundId, claimWindowSeconds). Winner: claim(roundId) — the exact published amount lands in the winner's wallet in that transaction, once. After the deadline the owner sweeps unclaimed prizes back for reuse.",
+  "how": "Owner: createRound(label) -> addWinners(roundId, wallets, amounts) in batches -> openRound(roundId, claimWindowSeconds). Winner: claim(roundId) \u2014 the exact published amount lands in the winner's wallet in that transaction, once. After the deadline the owner sweeps unclaimed prizes back for reuse.",
   "pool": "Funded ONCE at deploy with 6,000,000,000 $AORB (Leaderboard 1.5B + Quiz & mini games 1.2B + X promotion 0.9B + Community & airdrop 2.4B).",
   "functionSelectors": {
    "createRound(string)": "0x2f88a3ce",
@@ -272,7 +273,7 @@
  "orbStaking": {
   "asset": "sealed Scan Orb NFTs",
   "contract": "0xe8a6b8cED5fF6Ac958F282D8a039928cdfd9d392",
-  "status": "live — reward pool funded with 90,000,000 $AORB on 2026-12-01",
+  "status": "live \u2014 reward pool funded with 90,000,000 $AORB on 2026-12-01",
   "rewards": "$AORB per day, by the Orb's on-chain tier",
   "ratesPerDay": {
    "tier1": 400,
@@ -283,7 +284,7 @@
   "rules": [
    "Only sealed Orbs can be staked",
    "Rewards accrue per second",
-   "Unstake any time — accrued rewards are never forfeited",
+   "Unstake any time \u2014 accrued rewards are never forfeited",
    "Claim pays the accrued amount, capped by the funded pool balance"
   ],
   "verification": "Sourcify exact_match",

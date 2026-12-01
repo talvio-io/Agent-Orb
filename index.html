@@ -1067,7 +1067,40 @@ REPORT: spent &lt;X BNB&gt; | received &lt;Y $AORB&gt; | wallet total &lt;Z $AOR
       <p data-i18n="earnIntro">Two programs are live now — check-in and referral. Leaderboard, quiz and X prizes start with the first prize round, which has not opened yet. One waits for listing. Each has its own pool — rewards never touch the Claim Pool.</p>
     </div>
     <div class="proof-grid">
-      <div class="proof p-span4"><div class="pv">1.5<em>B</em></div><div class="pk">Daily check-in<span class="badge-now">DAY ONE</span></div><p class="pd">Check in once a day, earn 250 $AORB. Miss a day and you only miss that day — no streak, no penalty, just check in again tomorrow.</p><p class="pd" style="margin-top:10px"><strong>250 $AORB per day</strong> — paid by the check-in contract in the same transaction, from this pool. Nobody sends it by hand.</p><button class="btn-mint free" type="button" id="btn-checkin" disabled>Check in — connect a wallet first</button><p class="tx-status" id="checkin-status" aria-live="polite"></p><p class="checkin-total"><span data-i18n="checkinTotalK">Total check-ins so far</span>: <a class="total-link-inline" href="https://bscscan.com/address/0x40a00C7E20D72543148B9e2E2FC4BE5eE98B20b2" target="_blank" rel="noopener"><strong id="checkin-total">—</strong></a> · <span data-i18n="checkinPaidK">total paid</span>: <a class="total-link-inline" href="https://bscscan.com/address/0x40a00C7E20D72543148B9e2E2FC4BE5eE98B20b2" target="_blank" rel="noopener"><strong id="checkin-paid">—</strong></a></p></div>
+      <div class="proof p-span4"><div class="pv">1.5<em>B</em></div><div class="pk">Daily check-in<span class="badge-now">DAY ONE</span></div><p class="pd">Check in once a day, earn 250 $AORB. Check in on consecutive days to build your Orb Streak — miss a day and the streak resets, but the 250 still pays whenever you check in.</p><p class="pd" style="margin-top:10px"><strong>250 $AORB per day</strong> — paid by the check-in contract in the same transaction, from this pool. Nobody sends it by hand.</p><button class="btn-mint free" type="button" id="btn-checkin" disabled>Check in — connect a wallet first</button><p class="tx-status" id="checkin-status" aria-live="polite"></p><p class="checkin-total"><span data-i18n="checkinTotalK">Total check-ins so far</span>: <a class="total-link-inline" href="https://bscscan.com/address/0x40a00C7E20D72543148B9e2E2FC4BE5eE98B20b2" target="_blank" rel="noopener"><strong id="checkin-total">—</strong></a> · <span data-i18n="checkinPaidK">total paid</span>: <a class="total-link-inline" href="https://bscscan.com/address/0x40a00C7E20D72543148B9e2E2FC4BE5eE98B20b2" target="_blank" rel="noopener"><strong id="checkin-paid">—</strong></a></p>
+<style>
+.streak-box{margin-top:14px;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;background:rgba(255,180,0,.04)}
+.streak-head{font-weight:700;letter-spacing:.04em}
+.streak-head span{display:block;font-weight:400;color:var(--muted);font-size:.85em;margin-top:4px;letter-spacing:0}
+.streak-mine{margin:8px 0 0}
+.streak-top{margin-top:8px;font-size:.92em;color:var(--muted)}
+.streak-top .srow{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-top:1px dashed rgba(255,255,255,.08)}
+</style>
+<div class="streak-box">
+<div class="streak-head">🔥 ORB STREAK<span>Consecutive check-in days, counted from the check-in contract. Hit a 7-day streak to enter the Streak prize list — 25,000 $AORB each, paid as a Prizes round you claim yourself.</span></div>
+<p class="streak-mine" id="streak-mine">Connect a wallet to see your streak.</p>
+<div class="streak-top" id="streak-top">Loading the streak board…</div>
+</div>
+<script>
+(function(){
+function short(a){return a.slice(0,6)+"\u2026"+a.slice(-4)}
+function render(){
+fetch("streaks.json?cb="+Math.floor(Date.now()/6e4)).then(function(r){return r.json()}).then(function(b){
+var top=document.getElementById("streak-top"),mine=document.getElementById("streak-mine");
+if(top){
+if(!b.top||!b.top.length){top.textContent="No check-ins yet \u2014 be the first streak on the board."}
+else{top.innerHTML=b.top.slice(0,5).map(function(x,i){return '<div class="srow"><span>'+(i+1)+". "+short(x.wallet)+'</span><span>\uD83D\uDD25 '+x.streak+" day"+(x.streak==1?"":"s")+" \u00B7 best "+x.best+"</span></div>"}).join("")}
+}
+if(mine){
+var addr=(typeof connectedAddr!=="undefined"&&connectedAddr)?String(connectedAddr).toLowerCase():null;
+if(!addr){mine.textContent="Connect a wallet to see your streak."}
+else{var me=null;(b.top||[]).forEach(function(x){if(x.wallet===addr)me=x});
+mine.textContent=me?("Your streak: \uD83D\uDD25 "+me.streak+" day"+(me.streak==1?"":"s")+" (best "+me.best+")"):"No live streak on the board yet \u2014 check in today to start one."}
+}
+}).catch(function(){})}
+render();setInterval(render,60000);
+})();
+</script></div>
       <div class="proof p-span4"><div class="pv">350<em>M</em></div><div class="pk">Referral<span class="badge-now">DAY ONE</span></div><p class="pd">Share your link. When an invitee who bound you mints their first Orb, the contract pays <strong>2,500 $AORB to you</strong> and <strong>1,000 to them</strong> — automatically, in that mint transaction. 350M funded in the Orb contract is the maximum referral can ever pay; the other 1.45B of the 1.8B allocation was split on 29 November 2026 — 725M burned to the dead address and 725M added to the staking reserve. Nothing of the referral allocation remains with the owner. <a href="#referral">Your referral card ↓</a></p></div>
       <div class="proof p-span4"><div class="pv">900<em>M</em></div><div class="pk">X promotion<span class="badge-later">NOT STARTED</span></div><p class="pd">Giveaways and campaign rewards on X, paid from this pool — no campaign has run yet. Tasks are posted publicly when the first campaign opens — and winners <strong>claim their prize themselves</strong> from the Prizes panel below. The owner only publishes the winner list.</p></div>
       <div class="proof p-span6"><div class="pv">1.5<em>B</em></div><div class="pk">Leaderboard — weekly<span class="badge-now">ROUND 1 LIVE</span></div><p class="pd">Most Orbs. Most windows played. Round 1 is live: the top 20 holders split 500,000 $AORB. Claims close 8 Dec 2026, 10:30 UTC. Winners <strong>claim their prize themselves</strong> from the Prizes panel — no manual sending. <a href="#leaderboard">See the board ↓</a></p></div>

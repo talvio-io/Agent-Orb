@@ -1954,6 +1954,17 @@ if(bId){bId.addEventListener("click",function(){
 })}
 if(bEn){bEn.addEventListener("click",function(){nxEls.forEach(function(el){el.innerHTML=el.dataset.nxOrig}); pressed(bId,false)})}
 if(bZh){bZh.addEventListener("click",function(){pressed(bId,false)})}
+function noWalletHint(){
+  if(window.ethereum) return;
+  var t=document.getElementById("nw-toast");
+  if(!t){t=document.createElement("div"); t.id="nw-toast";
+    t.style.cssText="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:999;max-width:92vw;background:#171106;color:#f5e9c9;border:1px solid #f7b500;border-radius:12px;padding:12px 16px;font-size:.92em;box-shadow:0 8px 30px rgba(0,0,0,.5);text-align:center";
+    document.body.appendChild(t);}
+  t.textContent="No wallet detected in this browser. Open agentorb.live inside a wallet browser (MetaMask, Trust Wallet or Binance Wallet) to connect.";
+  t.style.display="block";
+  clearTimeout(t._h); t._h=setTimeout(function(){t.style.display="none"},7000);
+}
+["hs-connect","btn-connect-global"].forEach(function(id){var b=document.getElementById(id); if(b) b.addEventListener("click",function(){setTimeout(noWalletHint,300)})});
 tickData(); tickClock(); setInterval(tickData,30000); setInterval(tickClock,1000);
 })();
 </script>

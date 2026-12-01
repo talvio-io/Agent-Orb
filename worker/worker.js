@@ -247,6 +247,16 @@ async function loadState(env) {
   const s = JSON.parse(protectBigInts(await res.text()));
   s.refCounts = {};
   s.refCursor = 0;
+  // The Python state stores recentJoins amounts as plain numbers
+  // (bnbAmount / aorbAmount); normalize them to the Worker's internal
+  // wei-string schema so the output builder never sees undefined.
+  for (const j of s.recentJoins || []) {
+    if (j.bnbWei == null && j.bnbAmount != null) {
+      j.bnbWei = String(Math.round(j.bnbAmount * 1e18));
+      j.aorbWei = (BigInt(Math.round(j.aorbAmount || 0)) * E18).toString();
+    }
+    if (j.logIndex == null) j.logIndex = 0;
+  }
   return { state: s, seeded: true };
 }
 
@@ -548,8 +558,8 @@ async function runRefresh(env) {
     .slice(0, RECENT_JOINS_KEEP)
     .map((j) => ({
       buyer: j.buyer,
-      bnbAmount: Number(BigInt(j.bnbWei)) / 1e18,
-      aorbAmount: Number(BigInt(j.aorbWei) / E18),
+      bnbAmount: Number(BigInt(j.bnbWei || "0")) / 1e18,
+      aorbAmount: Number(BigInt(j.aorbWei || "0") / E18),
       blockNumber: j.blockNumber,
       blockTime: j.blockTime ?? null,
       txHash: j.txHash || "",

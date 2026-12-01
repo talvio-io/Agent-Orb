@@ -11,13 +11,14 @@
     "nft": "0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09",
     "presale": "0x55Db520c61A81257df61F443b533B4d5fb618465",
     "staking": "0xcbfa65FD3cF8260Fe6DB1718617e62C1aEd8cf1E",
+    "orbStake": "0xe8a6b8cED5fF6Ac958F282D8a039928cdfd9d392",
     "token": "0x44fEa5F7E302a9bf973E7DB3bD859CCDE9d1D229",
     "checkin": "0x40a00C7E20D72543148B9e2E2FC4BE5eE98B20b2",
     "prizes": "0x4AD15Cac575Ad5EF9aF02B55e0c2a80278BD560B"
   },
   "supply": {
     "total": 100000,
-    "minted": 3237
+    "minted": 3244
   },
   "currentWindow": 498919,
   "windows": [
@@ -628,7 +629,7 @@
       "window": 498919,
       "startUtc": "2026-12-01T07:00:00Z",
       "closeUtc": "2026-12-01T08:00:00Z",
-      "fill": 51,
+      "fill": 58,
       "sealed": false,
       "claimValueAorbPerOrb": null,
       "claimOpensUtc": null
@@ -1130,13 +1131,13 @@
       },
       {
         "wallet": "0xb75c888715253b681fb33fb1f31a8c9b9e8829a9",
-        "orbs": 56,
-        "windowsPlayed": 56
+        "orbs": 57,
+        "windowsPlayed": 57
       },
       {
         "wallet": "0xf11ca64f9b5e83c919a445d3ccd4aed8b82b2161",
-        "orbs": 56,
-        "windowsPlayed": 56
+        "orbs": 57,
+        "windowsPlayed": 57
       },
       {
         "wallet": "0xb25f85601524449ad720120e2900fbb7105c03c3",
@@ -1170,13 +1171,13 @@
       },
       {
         "wallet": "0xbbde73fcf8ff0199089c186fa5ab59dfbcd4c89d",
-        "orbs": 41,
-        "windowsPlayed": 41
+        "orbs": 42,
+        "windowsPlayed": 42
       },
       {
         "wallet": "0x974fad0a00f4c3999b05b2ab0885d9d03736a280",
-        "orbs": 40,
-        "windowsPlayed": 40
+        "orbs": 41,
+        "windowsPlayed": 41
       },
       {
         "wallet": "0xd26021247c537973913d50254937de76e7acb903",
@@ -1219,6 +1220,11 @@
         "windowsPlayed": 36
       },
       {
+        "wallet": "0xd323c01dca52e772541d4f629ca075302a7676b4",
+        "orbs": 36,
+        "windowsPlayed": 36
+      },
+      {
         "wallet": "0x4cf7c0b8725f868f42af6deb4bd221d8acc9f59b",
         "orbs": 35,
         "windowsPlayed": 35
@@ -1237,13 +1243,8 @@
         "wallet": "0xab7d36aed6e987158e7cbc50ca5b5b9cf1e79b41",
         "orbs": 35,
         "windowsPlayed": 35
-      },
-      {
-        "wallet": "0xd323c01dca52e772541d4f629ca075302a7676b4",
-        "orbs": 35,
-        "windowsPlayed": 35
       }
     ]
   },
-  "updatedAt": "2026-12-01T07:37:59Z"
+  "updatedAt": "2026-12-01T07:55:34Z"
 }

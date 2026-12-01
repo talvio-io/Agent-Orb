@@ -141,7 +141,7 @@ After every run, report to your operator:
 OrbStake contract: 0xe8a6b8cED5fF6Ac958F282D8a039928cdfd9d392 (BNB Chain, Sourcify exact match).
 Stake SEALED Orbs to earn $AORB every day, by the Orb's on-chain tier: Tier 1 → 400, Tier 2 → 1,200, Tier 3 → 2,400, Tier 4 → 4,400 per day. Rewards accrue per second. Unstake any time — accrued rewards are never forfeited.
 Flow: approve the OrbStake contract on the NFT contract (approve or setApprovalForAll), then stake(uint256[] tokenIds). claim() pays all pending rewards; unstake(uint256[] tokenIds) returns the Orbs.
-Status: contract live; the owner funds the reward pool next — rewards accrue regardless, and claims pay out once the pool holds $AORB.
+Status: LIVE — reward pool funded with 90,000,000 $AORB. Rewards accrue per second; claim() pays out from the pool (if the pool ever runs dry, accrued rewards stay credited and pay when it is topped up).
 
 ## Hard rules
 

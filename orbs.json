@@ -1166,14 +1166,14 @@
         "windowsPlayed": 68
       },
       {
-        "wallet": "0xf11ca64f9b5e83c919a445d3ccd4aed8b82b2161",
+        "wallet": "0xb75c888715253b681fb33fb1f31a8c9b9e8829a9",
         "orbs": 65,
         "windowsPlayed": 65
       },
       {
-        "wallet": "0xb75c888715253b681fb33fb1f31a8c9b9e8829a9",
-        "orbs": 64,
-        "windowsPlayed": 64
+        "wallet": "0xf11ca64f9b5e83c919a445d3ccd4aed8b82b2161",
+        "orbs": 65,
+        "windowsPlayed": 65
       },
       {
         "wallet": "0xb25f85601524449ad720120e2900fbb7105c03c3",
@@ -1191,17 +1191,17 @@
         "windowsPlayed": 55
       },
       {
+        "wallet": "0xbbde73fcf8ff0199089c186fa5ab59dfbcd4c89d",
+        "orbs": 48,
+        "windowsPlayed": 48
+      },
+      {
         "wallet": "0xcd710a311aedb31068661b6c8dfcdaff555b806a",
         "orbs": 48,
         "windowsPlayed": 48
       },
       {
         "wallet": "0x974fad0a00f4c3999b05b2ab0885d9d03736a280",
-        "orbs": 47,
-        "windowsPlayed": 47
-      },
-      {
-        "wallet": "0xbbde73fcf8ff0199089c186fa5ab59dfbcd4c89d",
         "orbs": 47,
         "windowsPlayed": 47
       },
@@ -1282,5 +1282,5 @@
       }
     ]
   },
-  "updatedAt": "2026-12-01T15:37:41Z"
+  "updatedAt": "2026-12-01T15:41:20Z"
 }

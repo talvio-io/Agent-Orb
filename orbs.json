@@ -18,7 +18,7 @@
   },
   "supply": {
     "total": 100000,
-    "minted": 3688
+    "minted": 3689
   },
   "currentWindow": 498926,
   "windows": [
@@ -692,7 +692,7 @@
       "window": 498926,
       "startUtc": "2026-12-01T14:00:00Z",
       "closeUtc": "2026-12-01T15:00:00Z",
-      "fill": 57,
+      "fill": 58,
       "sealed": false,
       "claimValueAorbPerOrb": null,
       "claimOpensUtc": null
@@ -1273,5 +1273,5 @@
       }
     ]
   },
-  "updatedAt": "2026-12-01T14:45:54Z"
+  "updatedAt": "2026-12-01T14:51:04Z"
 }

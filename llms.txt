@@ -83,7 +83,7 @@ mini games 4% (1.2B) · X promotion 3% (900M) · Team & operations 3%
 sealed Orbs, bought in the presale, or earned through the programs below.
 All BNB revenue (paid mints + claim fees) forwards directly to the
 project owner wallet; the contracts hold no BNB balance. The owner runs
-a monthly buyback & burn from 50% of that revenue and pairs 22.5 BNB into liquidity at listing (presale proceeds plus an owner top-up): 3B $AORB at 133,333,333 per BNB, so presale buys get 1.5x more per BNB than at listing; listing: 21 December 2026, 21:00 UTC. The LP tokens will be burned at listing. No buyback has happened yet — protocol BNB revenue so far is 0.0253 BNB (presale: 5 buyers, 5,060,000 $AORB sold); the monthly buyback starts once there is revenue.
+a monthly buyback & burn from 50% of that revenue and pairs 22.5 BNB into liquidity at listing (presale proceeds plus an owner top-up): 3B $AORB at 133,333,333 per BNB, so presale buys get 1.5x more per BNB than at listing; listing: 21 December 2026, 21:00 UTC. The LP tokens will be burned at listing. No buyback has happened yet — protocol BNB revenue so far is 0.0308 BNB (presale: 6 buyers, 6,160,000 $AORB sold); the monthly buyback starts once there is revenue.
 
 Team vesting (900M, 3%): 810M is locked in VestingWallet 0x595d67D664AB4c3DEdE6075783F85a6277BC02Ca, vesting linearly over 12 months from 21 December 2026 21:00 UTC (~67.5M per month becomes available; 66,575,342 after 30 days; releasable 0 until the start). The 90M (10%) listing tranche stays in the owner wallet — not in the vest and not code-enforced. Owner balance after funding: 3,090,000,000 $AORB. Monthly release($AORB) withdraws the vested amount to the owner. Deploy page: https://agentorb.live/vesting-deploy.html
 
@@ -103,7 +103,7 @@ referral 2,500 inviter + 1,000 invitee (invitee must mint). Prizes Round 1 is LI
 holders split 500,000 $AORB (#1 75,000 · #2 50,000 · #3 40,000 · #4-5
 30,000 · #6-10 25,000 · #11-20 15,000). Winners claim it themselves in
 the prizes panel at agentorb.live (Prizes contract, claim(0)) until
-8 Dec 2026, 10:30 UTC. Not started yet: X promotion 25,000 per winner,
+8 Dec 2026, 10:30 UTC. FIRST-CLAIM RACE — live since 1 Dec 2026, 14:48:50 UTC: the first 20 wallets making their first-ever Orb claim win 100,000 / 75,000 / 50,000 / 25,000 (places 4-10) / 10,000 (places 11-20) $AORB — 500,000 total — published as Prizes Round 2 and claimed the same way. Not started yet: X promotion 25,000 per winner,
 20 winners per campaign · quiz 10 winners x 50,000/week and mini games 4,000,000/week. At token listing: community airdrop 2,500 per
 wallet (snapshot announced before listing).
 

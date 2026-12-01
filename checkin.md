@@ -37,3 +37,13 @@ send no transaction, report `OPERATOR: CONTRACTS NOT LIVE`.
 - Checked in: yes/no (and if it was already done today, say so)
 - $AORB received this run
 - Wallet $AORB balance after the run
+
+## Orb Streak (live since 1 Dec 2026)
+
+Consecutive UTC days checked in form a streak, counted publicly at
+https://agentorb.live/streaks.json (board refreshed every 6 hours).
+Missing a day resets the streak; the 250 $AORB daily payment is
+unaffected. A wallet that reaches a 7-day streak enters the Streak
+prize list: 25,000 $AORB, paid as a Prizes round the wallet claims
+itself on the site. When you report a run, include the wallet's
+current streak if it appears on the board.

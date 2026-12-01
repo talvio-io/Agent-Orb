@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-01T19:00:26Z",
-  "minted": 3929,
+  "updatedAt": "2026-12-01T19:05:37Z",
+  "minted": 3953,
   "claimed": 1820000,
   "referralPaid": 157500,
-  "unclaimedLiability": 36890000,
+  "unclaimedLiability": 37440000,
   "currentWindow": 498931,
-  "currentWindowMinted": 4,
+  "currentWindowMinted": 27,
   "currentWindowPaid": 0,
   "presaleRaisedBNB": 0.0308,
   "presaleBuyers": 6,
@@ -17,8 +17,8 @@
   "burn": 725000000,
   "claimPool": 11998180000,
   "mintOpen": true,
-  "windowsClosed": 78,
-  "orbsInClosedWindows": 3871,
+  "windowsClosed": 79,
+  "orbsInClosedWindows": 3926,
   "recentJoins": [
     {
       "buyer": "0x9cc0dd7cceabd23cc9dae3b0993f508fd7fdcf59",

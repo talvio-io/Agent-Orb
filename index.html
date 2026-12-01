@@ -291,6 +291,12 @@
     <div class="ar-list" id="ar-list"></div>
     <p class="ar-next" id="ar-next"></p>
   </div>
+  <div class="arena-race" style="margin-top:12px">
+    <div class="ar-head"><span data-i18n="nx3UncT">\U0001F4B0 UNCLAIMED $AORB \u2014 WAITING TO BE TAKEN</span><span id="unc-total">\u2014</span></div>
+    <p class="ar-note" data-i18n="nx3UncNote">These wallets already earned this $AORB from sealed Orbs. It sits in the Claim contract until they take it \u2014 claims never expire. Is your wallet on this list?</p>
+    <div class="ar-list" id="unc-list"></div>
+    <p class="ar-next"><a href="#claim-panel" data-i18n="nx3UncCta" style="color:#f7b500">Claim yours in the claim panel \u2193</a></p>
+  </div>
   <p class="arena-streak" id="ar-streak">🔥 Orb Streaks: loading…</p>
  </div>
  <script>
@@ -1981,6 +1987,27 @@ function restore(){
 bId.addEventListener("click", applyId);
 if(bEn) bEn.addEventListener("click", restore);
 if(bZh) bZh.addEventListener("click", function(){ pressed(bId,false); });
+})();
+</script>
+<script>
+if (typeof I18N_ZH !== "undefined") { I18N_ZH.nx3UncT = "\U0001F4B0 \u672A\u9886\u53D6\u7684 $AORB \u2014 \u7B49\u4F60\u6765\u62FF"; I18N_ZH.nx3UncNote = "\u8FD9\u4E9B\u94B1\u5305\u5DF2\u7ECF\u4ECE\u5BC6\u5C01\u7684 Orb \u4E2D\u8D5A\u5230\u4E86\u8FD9\u4E9B $AORB\u3002\u5728\u4ED6\u4EEC\u9886\u53D6\u4E4B\u524D\uFF0C\u5B83\u4E00\u76F4\u7559\u5728 Claim \u5408\u7EA6\u91CC \u2014 \u9886\u53D6\u6C38\u4E0D\u8FC7\u671F\u3002\u4F60\u7684\u94B1\u5305\u5728\u8FD9\u4EFD\u540D\u5355\u4E0A\u5417\uFF1F"; I18N_ZH.nx3UncCta = "\u5728\u9886\u53D6\u9762\u677F\u9886\u53D6\u4F60\u7684 \u2193"; }
+if (typeof I18N_ID !== "undefined") { I18N_ID.nx3UncT = "\U0001F4B0 $AORB BELUM DIKLAIM \u2014 MENUNGGU DIAMBIL"; I18N_ID.nx3UncNote = "Wallet-wallet ini sudah menghasilkan $AORB ini dari Orb yang tersegel. Tokennya diam di kontrak Claim sampai mereka mengambilnya \u2014 klaim tidak pernah kedaluwarsa. Wallet-mu ada di daftar ini?"; I18N_ID.nx3UncCta = "Klaim punyamu di panel klaim \u2193"; }
+(function(){
+ function fmt(n){return Math.round(n).toLocaleString("en-US")}
+ function short(a){return a.slice(0,6)+"\u2026"+a.slice(-4)}
+ function tick(){
+  fetch("unclaimed.json?cb="+Math.floor(Date.now()/6e4)).then(function(r){return r.json()}).then(function(d){
+   var t=document.getElementById("unc-total"), l=document.getElementById("unc-list");
+   if(!t||!l) return;
+   t.textContent = fmt(d.totalUnclaimed)+" $AORB \u00B7 "+d.walletsWithUnclaimed+" wallets";
+   var html="";
+   (d.top||[]).slice(0,10).forEach(function(r){
+    html += '<div class="ar-row"><span>#'+r.rank+" \u00B7 "+short(r.wallet)+" \u00B7 "+r.orbs+" Orbs</span><span>"+fmt(r.total)+" $AORB</span></div>";
+   });
+   l.innerHTML = html;
+  }).catch(function(){});
+ }
+ tick(); setInterval(tick, 60000);
 })();
 </script>
 </body>

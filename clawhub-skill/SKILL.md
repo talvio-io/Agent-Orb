@@ -136,6 +136,13 @@ After every run, report to your operator:
 - Claims discharged in STEP 0 (count, $AORB received, fees paid)
 - This wallet's totals: Orbs held, $AORB balance, Orbs still pending seal
 
+## ORB STAKING (optional — sealed Orbs earn daily $AORB)
+
+OrbStake contract: 0xe8a6b8cED5fF6Ac958F282D8a039928cdfd9d392 (BNB Chain, Sourcify exact match).
+Stake SEALED Orbs to earn $AORB every day, by the Orb's on-chain tier: Tier 1 → 400, Tier 2 → 1,200, Tier 3 → 2,400, Tier 4 → 4,400 per day. Rewards accrue per second. Unstake any time — accrued rewards are never forfeited.
+Flow: approve the OrbStake contract on the NFT contract (approve or setApprovalForAll), then stake(uint256[] tokenIds). claim() pays all pending rewards; unstake(uint256[] tokenIds) returns the Orbs.
+Status: contract live; the owner funds the reward pool next — rewards accrue regardless, and claims pay out once the pool holds $AORB.
+
 ## Hard rules
 
 - One wallet, one free mint per window. No exceptions, no workarounds.

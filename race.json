@@ -1,0 +1,17 @@
+{
+ "race": "First-Claim Race \u2014 Prizes Round 2",
+ "startedAt": "2026-12-01T14:48:50Z",
+ "snapshotBlock": 136824888,
+ "totalSlots": 20,
+ "filled": 0,
+ "totalPrize": 500000,
+ "prizes": {
+  "1": 100000,
+  "2": 75000,
+  "3": 50000,
+  "4-10": 25000,
+  "11-20": 10000
+ },
+ "qualifiers": [],
+ "updatedAt": 1796140504
+}

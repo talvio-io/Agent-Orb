@@ -281,7 +281,8 @@
    "11-20": 10000
   },
   "total": 500000,
-  "payout": "Winners are published as Prizes Round 2 on the Prizes contract; each winner claims their own prize in the site Prizes panel. No manual sending."
+  "payout": "Winners are published as Prizes Round 2 on the Prizes contract; each winner claims their own prize in the site Prizes panel. No manual sending.",
+  "standings": "https://agentorb.live/race.json"
  },
  "orbStaking": {
   "asset": "sealed Scan Orb NFTs",

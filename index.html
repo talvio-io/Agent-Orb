@@ -46,6 +46,7 @@
     <div class="lang-toggle" role="group" aria-label="Language / 语言"><button type="button" id="lang-en" aria-pressed="true">EN</button><button type="button" id="lang-zh" aria-pressed="false">中文</button></div>
     <button class="btn-global-wallet" type="button" id="btn-connect-global" aria-pressed="false" title="Connect your wallet once — the same connection covers mint, claim, presale and stake"><span class="gw-dot" aria-hidden="true"></span><span id="global-wallet-label">Connect Wallet</span></button>
     <nav class="topnav" aria-label="Page sections">
+      <a href="#arena">Arena</a>
       <a href="#loop">System</a>
       <a href="#scan">Mint &amp; Claim</a>
       <a href="#numbers">Numbers</a>
@@ -168,6 +169,69 @@
   </div>
 </div>
 
+<section id="arena">
+ <div class="wrap">
+  <div class="sec-head">
+    <div class="sec-num">LIVE · Arena</div>
+    <h2>The Arena.<br /><span class="gold">Every number live.</span></h2>
+    <p>Read from the chain and refreshed automatically — the same numbers anyone can verify in status.json, the race board and the contracts.</p>
+  </div>
+  <style>
+  .arena-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+  .arena-stat{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px;background:rgba(255,180,0,.04)}
+  .as-v{font-size:1.45em;font-weight:800;color:#f7b500}
+  .as-k{color:var(--muted);font-size:.85em;margin-top:4px}
+  .arena-race{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px;background:rgba(255,180,0,.03)}
+  .ar-head{display:flex;justify-content:space-between;font-weight:800;letter-spacing:.03em}
+  .ar-bar{height:12px;border-radius:99px;background:rgba(255,255,255,.09);margin:12px 0;overflow:hidden}
+  .ar-fill{height:100%;background:#f7b500;border-radius:99px;transition:width .6s}
+  .ar-note{color:var(--muted);margin:0 0 8px}
+  .ar-row{display:flex;justify-content:space-between;padding:4px 0;border-top:1px dashed rgba(255,255,255,.1)}
+  .ar-next{margin:10px 0 0;font-weight:700;color:#f7b500}
+  .arena-streak{color:var(--muted);margin-top:14px}
+  </style>
+  <div class="arena-stats">
+    <div class="arena-stat"><div class="as-v" id="ar-minted">—</div><div class="as-k">Orbs minted</div></div>
+    <div class="arena-stat"><div class="as-v" id="ar-claimed">—</div><div class="as-k">$AORB claimed &amp; paid out</div></div>
+    <div class="arena-stat"><div class="as-v" id="ar-burn">—</div><div class="as-k">$AORB burned</div></div>
+    <div class="arena-stat"><div class="as-v" id="ar-presale">—</div><div class="as-k">Presale raised (BNB)</div></div>
+  </div>
+  <div class="arena-race">
+    <div class="ar-head"><span>🏁 FIRST-CLAIM RACE</span><span id="ar-slots">— / 20 slots</span></div>
+    <div class="ar-bar"><div class="ar-fill" id="ar-fill" style="width:0%"></div></div>
+    <p class="ar-note">The first 20 wallets to claim an Orb for the first time win 100,000 down to 10,000 $AORB — 500,000 total, paid as Prizes Round 2 and claimed by the winners themselves. Race started 1 Dec 2026, 14:48:50 UTC.</p>
+    <div class="ar-list" id="ar-list"></div>
+    <p class="ar-next" id="ar-next"></p>
+  </div>
+  <p class="arena-streak" id="ar-streak">🔥 Orb Streaks: loading…</p>
+ </div>
+ <script>
+ (function(){
+ function fmt(n){return Math.round(n).toLocaleString("en-US")}
+ function short(a){return a.slice(0,6)+"\u2026"+a.slice(-4)}
+ var PRIZES=[100000,75000,50000,25000,25000,25000,25000,25000,25000,25000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000];
+ function tick(){
+  fetch("status.json?cb="+Math.floor(Date.now()/3e4)).then(function(r){return r.json()}).then(function(d){
+   var m=document.getElementById("ar-minted"),c=document.getElementById("ar-claimed"),b=document.getElementById("ar-burn"),p=document.getElementById("ar-presale");
+   if(m)m.textContent=fmt(d.minted); if(c)c.textContent=fmt(d.claimed); if(b)b.textContent=fmt(d.burn); if(p)p.textContent=(+d.presaleRaisedBNB).toFixed(4);
+  }).catch(function(){});
+  fetch("race.json?cb="+Math.floor(Date.now()/6e4)).then(function(r){return r.json()}).then(function(d){
+   var q=d.qualifiers||[],f=document.getElementById("ar-fill"),s=document.getElementById("ar-slots"),l=document.getElementById("ar-list"),n=document.getElementById("ar-next");
+   if(f)f.style.width=(q.length/20*100)+"%";
+   if(s)s.textContent=q.length+" / 20 slots";
+   if(l)l.innerHTML=q.map(function(x){return '<div class="ar-row"><span>#'+x.rank+" \u00B7 "+short(x.wallet)+'</span><span>'+fmt(x.prize)+" $AORB</span></div>"}).join("");
+   if(n){n.textContent=q.length>=20?"Race complete — the winners are published as Prizes Round 2.":("Next slot pays "+fmt(PRIZES[q.length])+" $AORB — the next first-ever claim takes it.")}
+  }).catch(function(){});
+  fetch("streaks.json?cb="+Math.floor(Date.now()/6e4)).then(function(r){return r.json()}).then(function(d){
+   var el=document.getElementById("ar-streak"); if(!el)return;
+   var top=(d.top&&d.top[0])?(" \u00B7 top streak "+d.top[0].streak+" day"+(d.top[0].streak==1?"":"s")+" ("+short(d.top[0].wallet)+")"):"";
+   el.textContent="\uD83D\uDD25 Orb Streaks: "+d.checkedInToday+" wallets checked in today"+top+" \u00B7 7 days in a row enters the 25,000 $AORB Streak prize list — full board in the Earn section.";
+  }).catch(function(){});
+ }
+ tick(); setInterval(tick,30000);
+ })();
+ </script>
+</section>
 <section id="loop">
   <div class="wrap">
     <div class="sec-head">

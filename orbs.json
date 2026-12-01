@@ -18,7 +18,7 @@
   },
   "supply": {
     "total": 100000,
-    "minted": 3607
+    "minted": 3613
   },
   "currentWindow": 498925,
   "windows": [
@@ -683,7 +683,7 @@
       "window": 498925,
       "startUtc": "2026-12-01T13:00:00Z",
       "closeUtc": "2026-12-01T14:00:00Z",
-      "fill": 45,
+      "fill": 51,
       "sealed": false,
       "claimValueAorbPerOrb": null,
       "claimOpensUtc": null
@@ -1122,6 +1122,12 @@
         "orbs": 1
       },
       {
+        "wallet": "0x62e49331b70e83349b2b931b4b3a2c812e9c1e06",
+        "invitees": 1,
+        "weeklyInvitees": 1,
+        "orbs": 15
+      },
+      {
         "wallet": "0x24a5e53865a1d02f861244c8aa652f984034e6e9",
         "invitees": 9,
         "weeklyInvitees": 0,
@@ -1207,17 +1213,17 @@
         "windowsPlayed": 43
       },
       {
+        "wallet": "0x5ac28eef3f4d6e01f2703576c7e98fe66b4cde61",
+        "orbs": 43,
+        "windowsPlayed": 43
+      },
+      {
         "wallet": "0x87a2e536aa7ec86145c10b461fe5d2479335b099",
         "orbs": 43,
         "windowsPlayed": 43
       },
       {
         "wallet": "0x11583defb8ddaa9d58624a470890b450ebc59ad3",
-        "orbs": 42,
-        "windowsPlayed": 42
-      },
-      {
-        "wallet": "0x5ac28eef3f4d6e01f2703576c7e98fe66b4cde61",
         "orbs": 42,
         "windowsPlayed": 42
       },
@@ -1232,14 +1238,14 @@
         "windowsPlayed": 41
       },
       {
-        "wallet": "0x9cb87807c0eb07ae2f2376e8bb4a2d92cdb366b9",
+        "wallet": "0x63379f6491c5ef5df254e6214e5dfee93929aa9d",
         "orbs": 41,
         "windowsPlayed": 41
       },
       {
-        "wallet": "0x63379f6491c5ef5df254e6214e5dfee93929aa9d",
-        "orbs": 40,
-        "windowsPlayed": 40
+        "wallet": "0x9cb87807c0eb07ae2f2376e8bb4a2d92cdb366b9",
+        "orbs": 41,
+        "windowsPlayed": 41
       },
       {
         "wallet": "0xab7d36aed6e987158e7cbc50ca5b5b9cf1e79b41",
@@ -1258,5 +1264,5 @@
       }
     ]
   },
-  "updatedAt": "2026-12-01T13:17:57Z"
+  "updatedAt": "2026-12-01T13:21:22Z"
 }

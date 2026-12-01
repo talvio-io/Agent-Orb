@@ -18,7 +18,7 @@
   },
   "supply": {
     "total": 100000,
-    "minted": 3788
+    "minted": 3794
   },
   "currentWindow": 498928,
   "windows": [
@@ -710,7 +710,7 @@
       "window": 498928,
       "startUtc": "2026-12-01T16:00:00Z",
       "closeUtc": "2026-12-01T17:00:00Z",
-      "fill": 33,
+      "fill": 39,
       "sealed": false,
       "claimValueAorbPerOrb": null,
       "claimOpensUtc": null
@@ -1200,6 +1200,11 @@
         "windowsPlayed": 55
       },
       {
+        "wallet": "0xcd710a311aedb31068661b6c8dfcdaff555b806a",
+        "orbs": 49,
+        "windowsPlayed": 49
+      },
+      {
         "wallet": "0x974fad0a00f4c3999b05b2ab0885d9d03736a280",
         "orbs": 48,
         "windowsPlayed": 48
@@ -1210,9 +1215,14 @@
         "windowsPlayed": 48
       },
       {
-        "wallet": "0xcd710a311aedb31068661b6c8dfcdaff555b806a",
-        "orbs": 48,
-        "windowsPlayed": 48
+        "wallet": "0x0aab3263b2b76b91c67b342b7ebc8c335516652b",
+        "orbs": 46,
+        "windowsPlayed": 46
+      },
+      {
+        "wallet": "0x454125f2e0ea71ed79b69ec55f0db60b9e2997ea",
+        "orbs": 46,
+        "windowsPlayed": 46
       },
       {
         "wallet": "0xc66740a674884a4d30d28a8a28174bba7dd4e4df",
@@ -1225,7 +1235,7 @@
         "windowsPlayed": 46
       },
       {
-        "wallet": "0x0aab3263b2b76b91c67b342b7ebc8c335516652b",
+        "wallet": "0x11583defb8ddaa9d58624a470890b450ebc59ad3",
         "orbs": 45,
         "windowsPlayed": 45
       },
@@ -1233,16 +1243,6 @@
         "wallet": "0x269c3cf1d6c3c556fe9ab120f2c400721d82f682",
         "orbs": 45,
         "windowsPlayed": 45
-      },
-      {
-        "wallet": "0x454125f2e0ea71ed79b69ec55f0db60b9e2997ea",
-        "orbs": 45,
-        "windowsPlayed": 45
-      },
-      {
-        "wallet": "0x11583defb8ddaa9d58624a470890b450ebc59ad3",
-        "orbs": 44,
-        "windowsPlayed": 44
       },
       {
         "wallet": "0x306420fe5ef115c751f25e8a7cc2d02e8120e682",
@@ -1291,5 +1291,5 @@
       }
     ]
   },
-  "updatedAt": "2026-12-01T16:10:44Z"
+  "updatedAt": "2026-12-01T16:16:08Z"
 }

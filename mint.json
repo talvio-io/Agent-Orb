@@ -272,7 +272,7 @@
  "orbStaking": {
   "asset": "sealed Scan Orb NFTs",
   "contract": "0xe8a6b8cED5fF6Ac958F282D8a039928cdfd9d392",
-  "status": "live — reward pool funding by the owner is the next step",
+  "status": "live — reward pool funded with 90,000,000 $AORB on 2026-12-01",
   "rewards": "$AORB per day, by the Orb's on-chain tier",
   "ratesPerDay": {
    "tier1": 400,
@@ -286,6 +286,7 @@
    "Unstake any time — accrued rewards are never forfeited",
    "Claim pays the accrued amount, capped by the funded pool balance"
   ],
-  "verification": "Sourcify exact_match"
+  "verification": "Sourcify exact_match",
+  "poolFunded": 90000000
  }
 }

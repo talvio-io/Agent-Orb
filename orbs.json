@@ -1078,7 +1078,20 @@
       "0x1e0864a126cd4748ba2add264f7be1ee88714fc7": 0,
       "0x3831bc13fbdcebe878a68b887446ae4464bbfb8f": 0
     },
-    "standings": []
+    "standings": [
+      {
+        "wallet": "0x25f4344485bdd2a1f5d3106eb14b40cb2c53eaaf",
+        "invitees": 4,
+        "weeklyInvitees": 4,
+        "orbs": 1
+      },
+      {
+        "wallet": "0x24a5e53865a1d02f861244c8aa652f984034e6e9",
+        "invitees": 9,
+        "weeklyInvitees": 0,
+        "orbs": 1
+      }
+    ]
   },
   "agents": {
     "standings": [
@@ -1209,5 +1222,5 @@
       }
     ]
   },
-  "updatedAt": "2026-12-01T09:30:50Z"
+  "updatedAt": "2026-12-01T09:35:51Z"
 }

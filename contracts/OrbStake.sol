@@ -80,10 +80,10 @@ contract OrbStake {
         token = IAORB(token_);
         owner = msg.sender;
         // Defaults: an Orb re-earns its full claim value in 250 days.
-        ratePerDay[1] = 40 ether; // tier 1 · claim 10,000
-        ratePerDay[2] = 120 ether; // tier 2 · claim 30,000
-        ratePerDay[3] = 240 ether; // tier 3 · claim 60,000
-        ratePerDay[4] = 440 ether; // tier 4 · claim 110,000
+        ratePerDay[1] = 400 ether; // tier 1 · claim 10,000
+        ratePerDay[2] = 1200 ether; // tier 2 · claim 30,000
+        ratePerDay[3] = 2400 ether; // tier 3 · claim 60,000
+        ratePerDay[4] = 4400 ether; // tier 4 · claim 110,000
     }
 
     // ------------------------------------------------------------- staking

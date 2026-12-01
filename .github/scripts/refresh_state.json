@@ -1,18 +1,19 @@
 {
   "version": 1,
-  "lastBlock": 136748188,
-  "updatedAt": "2026-12-01T05:17:56Z",
+  "lastBlock": 136750805,
+  "updatedAt": "2026-12-01T05:35:25Z",
   "claimedWei": 1500000000000000000000000,
   "claimedEventCount": 150,
-  "presaleRaisedWei": 20300000000000000,
+  "presaleRaisedWei": 25300000000000000,
   "presaleBuyers": [
     "0x3adeeb009637025bbe5e1ddc83a20431dc380ae1",
     "0x7b59e0255831b2ff469122c0e1eee2d6dd86b5d7",
     "0x91151df768dc029b74520993f5bbb4d96c9f7b46",
-    "0x94e4bdfc383396767d6ffa5bf34f283b219d0fbd"
+    "0x94e4bdfc383396767d6ffa5bf34f283b219d0fbd",
+    "0xb057d0ff1285ac6f2239a43097330ce5985341cf"
   ],
-  "presaleBoughtCount": 4,
-  "mintCount": 3099,
+  "presaleBoughtCount": 5,
+  "mintCount": 3111,
   "tokenOwner": {
     "1": "0x7d42ffafdb1357854c81b6f83abc9edee98ed6ca",
     "2": "0xd323c01dca52e772541d4f629ca075302a7676b4",
@@ -3112,7 +3113,19 @@
     "3096": "0xc20f10f391749c9a9c3dadd68c01be555817c301",
     "3097": "0x0aab3263b2b76b91c67b342b7ebc8c335516652b",
     "3098": "0xf8d419991b59111bbc71d00c0f3889f495264fc8",
-    "3099": "0x11583defb8ddaa9d58624a470890b450ebc59ad3"
+    "3099": "0x11583defb8ddaa9d58624a470890b450ebc59ad3",
+    "3100": "0x62e49331b70e83349b2b931b4b3a2c812e9c1e06",
+    "3101": "0x63379f6491c5ef5df254e6214e5dfee93929aa9d",
+    "3102": "0xcd710a311aedb31068661b6c8dfcdaff555b806a",
+    "3103": "0x5ac28eef3f4d6e01f2703576c7e98fe66b4cde61",
+    "3104": "0x306420fe5ef115c751f25e8a7cc2d02e8120e682",
+    "3105": "0xab7d36aed6e987158e7cbc50ca5b5b9cf1e79b41",
+    "3106": "0x3cd33444d469721a2e36d6f057f5b24d425cf7d5",
+    "3107": "0x7fc2e2fdd65e20feb94599c7a8b97090347ab4e6",
+    "3108": "0x25bfa61788460d88e8f7ad37f697cf57e9464ffa",
+    "3109": "0xdaee9ef06d9f51254dddcd592ef53a3bf1836383",
+    "3110": "0x43eaaa3f1d0f6b4c9ea6dc4ba93d0d95341c5806",
+    "3111": "0x0f4ddee591b1fce8ddd016e163cd671844565d1d"
   },
   "tokenWindow": {
     "1": 498852,
@@ -6213,7 +6226,19 @@
     "3092": 498917,
     "3097": 498917,
     "3096": 498917,
-    "3099": 498917
+    "3099": 498917,
+    "3103": 498917,
+    "3101": 498917,
+    "3106": 498917,
+    "3104": 498917,
+    "3102": 498917,
+    "3105": 498917,
+    "3100": 498917,
+    "3111": 498917,
+    "3108": 498917,
+    "3109": 498917,
+    "3110": 498917,
+    "3107": 498917
   },
   "recentJoins": [
     {
@@ -6247,6 +6272,14 @@
       "blockNumber": 136720225,
       "blockTime": "2026-12-01T01:43:24Z",
       "txHash": "0x66562d6d6e87fdd9c029316eeaecc88a437e65cca5f3d3cf12a42130c9be7d38"
+    },
+    {
+      "buyer": "0xb057d0ff1285ac6f2239a43097330ce5985341cf",
+      "bnbAmount": 0.005,
+      "aorbAmount": 1000000,
+      "blockNumber": 136748556,
+      "blockTime": "2026-12-01T05:15:56Z",
+      "txHash": "0x5b674a3585b3bbb3cd4f7854e05de27e28f468feff715b105c3a81f7150e6040"
     }
   ]
 }

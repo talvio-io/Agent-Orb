@@ -297,6 +297,13 @@
     <div class="ar-list" id="unc-list"></div>
     <p class="ar-next"><a href="#claim-panel" data-i18n="nx3UncCta" style="color:#f7b500">Claim yours in the claim panel \u2193</a></p>
   </div>
+  <div class="arena-race" style="margin-top:12px">
+    <div class="ar-head"><span data-i18n="nx4PrzT">🏆 PRIZES ROUND 1 — TOP HOLDERS</span><span id="prz-total">—</span></div>
+    <p class="ar-note" data-i18n="nx4PrzNote">500,000 $AORB for the top 20 Orb holders, live since 1 Dec. Winners claim it themselves in the prizes panel — after the deadline, unclaimed prizes are swept back. Is your wallet on this list?</p>
+    <div class="ar-list" id="prz-list"></div>
+    <p class="ar-next" id="prz-deadline"></p>
+    <p class="ar-next"><a href="#prizes-panel" data-i18n="nx4PrzCta" style="color:#f7b500">Check &amp; claim your prize ↓</a></p>
+  </div>
   <p class="arena-streak" id="ar-streak">🔥 Orb Streaks: loading…</p>
  </div>
  <script>
@@ -1998,6 +2005,38 @@ if (typeof I18N_ID !== "undefined") { I18N_ID.nx3UncT = "\U0001F4B0 $AORB BELUM 
     html += '<div class="ar-row"><span>#'+r.rank+" \u00B7 "+short(r.wallet)+" \u00B7 "+r.orbs+" Orbs</span><span>"+fmt(r.total)+" $AORB</span></div>";
    });
    l.innerHTML = html;
+  }).catch(function(){});
+ }
+ tick(); setInterval(tick, 60000);
+})();
+</script>
+<script>
+if (typeof I18N_ZH !== "undefined") { I18N_ZH.nx4PrzT = "\uD83C\uDFC6 \u5956\u54C1\u7B2C 1 \u8F6E \u2014 \u5934\u90E8\u6301\u6709\u8005"; I18N_ZH.nx4PrzNote = "500,000 $AORB \u5956\u52B1\u524D 20 \u540D Orb \u6301\u6709\u8005\uFF0C12 \u6708 1 \u65E5\u5DF2\u5F00\u542F\u3002\u83B7\u5956\u8005\u81EA\u884C\u5728\u5956\u54C1\u9762\u677F\u9886\u53D6 \u2014 \u622A\u6B62\u540E\u672A\u9886\u53D6\u7684\u5956\u54C1\u5C06\u88AB\u6536\u56DE\u3002\u4F60\u7684\u94B1\u5305\u5728\u8FD9\u4EFD\u540D\u5355\u4E0A\u5417\uFF1F"; I18N_ZH.nx4PrzCta = "\u5728\u5956\u54C1\u9762\u677F\u67E5\u770B\u5E76\u9886\u53D6\u4F60\u7684\u5956\u54C1 \u2193"; }
+if (typeof I18N_ID !== "undefined") { I18N_ID.nx4PrzT = "\uD83C\uDFC6 PRIZES RONDE 1 \u2014 HOLDER TERATAS"; I18N_ID.nx4PrzNote = "500.000 $AORB untuk 20 holder Orb teratas, live sejak 1 Des. Pemenang mengklaim sendiri di panel prizes \u2014 setelah deadline, hadiah yang tidak diklaim akan disapu kembali. Wallet-mu ada di daftar ini?"; I18N_ID.nx4PrzCta = "Cek & klaim hadiahmu di panel prizes \u2193"; }
+(function(){
+ function fmt(n){return Math.round(n).toLocaleString("en-US")}
+ function short(a){return a.slice(0,6)+"\u2026"+a.slice(-4)}
+ function tick(){
+  fetch("prizes.json?cb="+Math.floor(Date.now()/6e4)).then(function(r){return r.json()}).then(function(d){
+   var t=document.getElementById("prz-total"), l=document.getElementById("prz-list"), dl=document.getElementById("prz-deadline");
+   if(!t||!l) return;
+   t.textContent = d.claimedCount+" / "+d.winners.length+" claimed \u00B7 "+fmt(d.totalClaimed)+" $AORB paid";
+   var html="";
+   (d.winners||[]).forEach(function(w){
+    var st = w.claimed ? '<span style="color:#2bd98f">\u2713 CLAIMED</span>' : '<span style="color:#f7b500">UNCLAIMED</span>';
+    html += '<div class="ar-row"><span>#'+w.rank+" \u00B7 "+short(w.wallet)+" \u00B7 "+w.orbs+" Orbs</span><span>"+fmt(w.amount)+" $AORB \u00B7 "+st+"</span></div>";
+   });
+   l.innerHTML = html;
+   if(dl){
+    var end=d.deadline*1000, now=Date.now();
+    var when=new Date(end).toUTCString().replace("GMT","UTC");
+    if(now<end){
+     var s=Math.floor((end-now)/1000), dd=Math.floor(s/86400), hh=Math.floor(s%86400/3600), mm=Math.floor(s%3600/60);
+     dl.textContent = "Claims close "+when+" \u00B7 "+dd+"d "+hh+"h "+mm+"m left";
+    } else {
+     dl.textContent = "Claim window closed "+when;
+    }
+   }
   }).catch(function(){});
  }
  tick(); setInterval(tick, 60000);

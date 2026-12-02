@@ -1,12 +1,40 @@
 {
- "updatedAt": 1796170662,
+ "updatedAt": 1796192245,
  "today": 20789,
  "walletsWithCheckins": 24,
- "checkedInToday": 3,
+ "checkedInToday": 9,
  "milestone7Count": 0,
  "top": [
   {
+   "wallet": "0x23d4f6ba6cc6ef51b9220ddfdd11ab2929220c4a",
+   "streak": 2,
+   "best": 2,
+   "total": 2,
+   "lastDay": 20789
+  },
+  {
    "wallet": "0x43e590ae10b4572755add3094a64bfd765cefbd8",
+   "streak": 2,
+   "best": 2,
+   "total": 2,
+   "lastDay": 20789
+  },
+  {
+   "wallet": "0x44b14738916243ef564f126f62ce341fcca7a36f",
+   "streak": 2,
+   "best": 2,
+   "total": 2,
+   "lastDay": 20789
+  },
+  {
+   "wallet": "0x64455f245ebf0e097dbb4851c17889fd51b31d87",
+   "streak": 2,
+   "best": 2,
+   "total": 2,
+   "lastDay": 20789
+  },
+  {
+   "wallet": "0x82ba364ec532b69d83033e78763b1c57d8ba7071",
    "streak": 2,
    "best": 2,
    "total": 2,
@@ -20,6 +48,13 @@
    "lastDay": 20789
   },
   {
+   "wallet": "0xcd710a311aedb31068661b6c8dfcdaff555b806a",
+   "streak": 2,
+   "best": 2,
+   "total": 2,
+   "lastDay": 20789
+  },
+  {
    "wallet": "0xda5a2809e1454144f8583728fee9818f65018346",
    "streak": 2,
    "best": 2,
@@ -27,49 +62,14 @@
    "lastDay": 20789
   },
   {
+   "wallet": "0xe6239b5cfc2eac4c442b70e1fbc788f1e1f8fb26",
+   "streak": 2,
+   "best": 2,
+   "total": 2,
+   "lastDay": 20789
+  },
+  {
    "wallet": "0x0f4737bd0f64b2464684290de78d1bfedc969a30",
-   "streak": 1,
-   "best": 1,
-   "total": 1,
-   "lastDay": 20788
-  },
-  {
-   "wallet": "0x23d4f6ba6cc6ef51b9220ddfdd11ab2929220c4a",
-   "streak": 1,
-   "best": 1,
-   "total": 1,
-   "lastDay": 20788
-  },
-  {
-   "wallet": "0x44b14738916243ef564f126f62ce341fcca7a36f",
-   "streak": 1,
-   "best": 1,
-   "total": 1,
-   "lastDay": 20788
-  },
-  {
-   "wallet": "0x64455f245ebf0e097dbb4851c17889fd51b31d87",
-   "streak": 1,
-   "best": 1,
-   "total": 1,
-   "lastDay": 20788
-  },
-  {
-   "wallet": "0x7755518bba3dda4b1f5f08650d62cb9ec6bd8bb9",
-   "streak": 1,
-   "best": 1,
-   "total": 1,
-   "lastDay": 20788
-  },
-  {
-   "wallet": "0x82ba364ec532b69d83033e78763b1c57d8ba7071",
-   "streak": 1,
-   "best": 1,
-   "total": 1,
-   "lastDay": 20788
-  },
-  {
-   "wallet": "0xcd710a311aedb31068661b6c8dfcdaff555b806a",
    "streak": 1,
    "best": 1,
    "total": 1,

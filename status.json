@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-02T07:45:44Z",
-  "minted": 4731,
+  "updatedAt": "2026-12-02T07:51:09Z",
+  "minted": 4732,
   "claimed": 2010000,
   "referralPaid": 157500,
   "unclaimedLiability": 44670000,
   "currentWindow": 498943,
-  "currentWindowMinted": 63,
+  "currentWindowMinted": 64,
   "currentWindowPaid": 0,
-  "presaleRaisedBNB": 0.0308,
-  "presaleBuyers": 6,
-  "presaleSoldAORB": 6160000,
+  "presaleRaisedBNB": 0.03583,
+  "presaleBuyers": 7,
+  "presaleSoldAORB": 7166000,
   "presaleHardcapBNB": 15,
   "stakingTotal": 6160000,
   "checkinTotal": 70,
@@ -20,6 +20,14 @@
   "windowsClosed": 91,
   "orbsInClosedWindows": 4668,
   "recentJoins": [
+    {
+      "buyer": "0x91d6c5e4752bcec38406140fc35c67a28cbda261",
+      "bnbAmount": 0.00503,
+      "aorbAmount": 1006000,
+      "blockNumber": 136960890,
+      "blockTime": "2026-12-02T07:49:28Z",
+      "txHash": "0xa614939f4e2d759bb7267ce2dc7b38329864e4532d291a3187979e7c479ff262"
+    },
     {
       "buyer": "0x9cc0dd7cceabd23cc9dae3b0993f508fd7fdcf59",
       "bnbAmount": 0.0055,
@@ -51,14 +59,6 @@
       "blockNumber": 136719948,
       "blockTime": "2026-12-01T01:41:19Z",
       "txHash": "0x32ed3557f3ef5f3c878e82afe1732800be9f82f53656bc4959a6d8080dd7e985"
-    },
-    {
-      "buyer": "0x3adeeb009637025bbe5e1ddc83a20431dc380ae1",
-      "bnbAmount": 0.005,
-      "aorbAmount": 1000000,
-      "blockNumber": 136540445,
-      "blockTime": "2026-11-30T03:13:24Z",
-      "txHash": "0x1f35a1138e31533d93cf2647bbdf0f580b98af6dab36e369a12173acbf4cc699"
     }
   ],
   "totalSupply": 100000,

@@ -18,9 +18,9 @@
   },
   "supply": {
     "total": 100000,
-    "minted": 4939
+    "minted": 4952
   },
-  "currentWindow": 498946,
+  "currentWindow": 498947,
   "windows": [
     {
       "window": 498852,
@@ -872,7 +872,16 @@
       "window": 498946,
       "startUtc": "2026-12-02T10:00:00Z",
       "closeUtc": "2026-12-02T11:00:00Z",
-      "fill": 71,
+      "fill": 75,
+      "sealed": false,
+      "claimValueAorbPerOrb": null,
+      "claimOpensUtc": null
+    },
+    {
+      "window": 498947,
+      "startUtc": "2026-12-02T11:00:00Z",
+      "closeUtc": "2026-12-02T12:00:00Z",
+      "fill": 9,
       "sealed": false,
       "claimValueAorbPerOrb": null,
       "claimOpensUtc": null
@@ -1334,8 +1343,8 @@
     "standings": [
       {
         "wallet": "0xaf68d8f4554e0ae38ce8cbe54144e0ade319e161",
-        "orbs": 89,
-        "windowsPlayed": 87
+        "orbs": 90,
+        "windowsPlayed": 88
       },
       {
         "wallet": "0x2218ccaa4742e976d91c582f89c25d427bd7a46a",
@@ -1359,8 +1368,8 @@
       },
       {
         "wallet": "0x4dd17ff0cf28aca284f72daf1d12e79f67703a98",
-        "orbs": 79,
-        "windowsPlayed": 78
+        "orbs": 80,
+        "windowsPlayed": 79
       },
       {
         "wallet": "0x67864abc64448ee3acc090093b9510f012282c14",
@@ -1374,8 +1383,8 @@
       },
       {
         "wallet": "0x974fad0a00f4c3999b05b2ab0885d9d03736a280",
-        "orbs": 66,
-        "windowsPlayed": 65
+        "orbs": 67,
+        "windowsPlayed": 66
       },
       {
         "wallet": "0x0aab3263b2b76b91c67b342b7ebc8c335516652b",
@@ -1413,12 +1422,12 @@
         "windowsPlayed": 59
       },
       {
-        "wallet": "0x306420fe5ef115c751f25e8a7cc2d02e8120e682",
-        "orbs": 58,
-        "windowsPlayed": 58
+        "wallet": "0xc66740a674884a4d30d28a8a28174bba7dd4e4df",
+        "orbs": 59,
+        "windowsPlayed": 59
       },
       {
-        "wallet": "0xc66740a674884a4d30d28a8a28174bba7dd4e4df",
+        "wallet": "0x306420fe5ef115c751f25e8a7cc2d02e8120e682",
         "orbs": 58,
         "windowsPlayed": 58
       },
@@ -1459,5 +1468,5 @@
       }
     ]
   },
-  "updatedAt": "2026-12-02T10:55:54Z"
+  "updatedAt": "2026-12-02T11:00:39Z"
 }

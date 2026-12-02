@@ -1406,8 +1406,8 @@
       },
       {
         "wallet": "0xdaee9ef06d9f51254dddcd592ef53a3bf1836383",
-        "orbs": 54,
-        "windowsPlayed": 54
+        "orbs": 55,
+        "windowsPlayed": 55
       },
       {
         "wallet": "0xccfaa6a7dbc37957c262bbf262765d2283d1c3b3",
@@ -1441,5 +1441,5 @@
       }
     ]
   },
-  "updatedAt": "2026-12-02T08:25:54Z"
+  "updatedAt": "2026-12-02T08:30:41Z"
 }

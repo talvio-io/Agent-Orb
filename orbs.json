@@ -18,7 +18,7 @@
   },
   "supply": {
     "total": 100000,
-    "minted": 5120
+    "minted": 5129
   },
   "currentWindow": 498949,
   "windows": [
@@ -899,7 +899,7 @@
       "window": 498949,
       "startUtc": "2026-12-02T13:00:00Z",
       "closeUtc": "2026-12-02T14:00:00Z",
-      "fill": 38,
+      "fill": 47,
       "sealed": false,
       "claimValueAorbPerOrb": null,
       "claimOpensUtc": null
@@ -1341,7 +1341,7 @@
         "wallet": "0x62e49331b70e83349b2b931b4b3a2c812e9c1e06",
         "invitees": 1,
         "weeklyInvitees": 1,
-        "orbs": 38
+        "orbs": 39
       },
       {
         "wallet": "0x06c982c56a02788a5547e4fbac2cd0d381a5412c",
@@ -1372,8 +1372,8 @@
       },
       {
         "wallet": "0x2218ccaa4742e976d91c582f89c25d427bd7a46a",
-        "orbs": 89,
-        "windowsPlayed": 87
+        "orbs": 90,
+        "windowsPlayed": 88
       },
       {
         "wallet": "0xf11ca64f9b5e83c919a445d3ccd4aed8b82b2161",
@@ -1402,8 +1402,8 @@
       },
       {
         "wallet": "0xcd710a311aedb31068661b6c8dfcdaff555b806a",
-        "orbs": 69,
-        "windowsPlayed": 68
+        "orbs": 70,
+        "windowsPlayed": 69
       },
       {
         "wallet": "0x974fad0a00f4c3999b05b2ab0885d9d03736a280",
@@ -1422,8 +1422,8 @@
       },
       {
         "wallet": "0x11583defb8ddaa9d58624a470890b450ebc59ad3",
-        "orbs": 65,
-        "windowsPlayed": 65
+        "orbs": 66,
+        "windowsPlayed": 66
       },
       {
         "wallet": "0x4cf7c0b8725f868f42af6deb4bd221d8acc9f59b",
@@ -1481,16 +1481,16 @@
         "windowsPlayed": 51
       },
       {
-        "wallet": "0xe24ae46004f02f79c35954eb61ff3723b7e22084",
-        "orbs": 49,
+        "wallet": "0xc20f10f391749c9a9c3dadd68c01be555817c301",
+        "orbs": 50,
         "windowsPlayed": 49
       },
       {
-        "wallet": "0xc20f10f391749c9a9c3dadd68c01be555817c301",
+        "wallet": "0xe24ae46004f02f79c35954eb61ff3723b7e22084",
         "orbs": 49,
-        "windowsPlayed": 48
+        "windowsPlayed": 49
       }
     ]
   },
-  "updatedAt": "2026-12-02T13:10:33Z"
+  "updatedAt": "2026-12-02T13:17:19Z"
 }

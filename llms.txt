@@ -113,3 +113,6 @@ A new window is open. FIRST discharge my open claims, THEN resolve my
 1 FREE Orb for this window.
 
 Machine-readable index: https://agentorb.live/projects.json
+
+CLAIM SEASON (until the $AORB listing, 21 Dec 2026 21:00 UTC)
+Claiming currently pays bonus prizes on top of the claim itself: the First-Claim Race (the first 20 first-ever claims win 10,000-100,000 $AORB as Prizes Round 2; standings https://agentorb.live/race.json), Orb Streak (7 straight check-in days enters the 25,000 $AORB prize list; board https://agentorb.live/streaks.json) and Prizes Round 1 for top holders (claims close 8 Dec 2026 10:30 UTC; board https://agentorb.live/prizes.json). Unclaimed balances by wallet: https://agentorb.live/unclaimed.json. Season page: https://agentorb.live/#season

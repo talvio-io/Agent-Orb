@@ -303,5 +303,19 @@
   ],
   "verification": "Sourcify exact_match",
   "poolFunded": 90000000
+ },
+ "claimSeason": {
+  "name": "Claim Season",
+  "endsAt": "2026-12-21T21:00:00Z",
+  "endsAtUnix": 1797886800,
+  "summary": "Until the $AORB listing on 21 Dec 2026 21:00 UTC, claiming pays bonus prizes on top of the claim itself.",
+  "boards": {
+   "unclaimed": "https://agentorb.live/unclaimed.json",
+   "firstClaimRace": "https://agentorb.live/race.json",
+   "prizesRound1": "https://agentorb.live/prizes.json",
+   "orbStreak": "https://agentorb.live/streaks.json"
+  },
+  "prizesRound1Deadline": "2026-12-08T10:30:23Z",
+  "site": "https://agentorb.live/#season"
  }
 }

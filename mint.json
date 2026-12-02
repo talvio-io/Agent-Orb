@@ -317,5 +317,13 @@
   },
   "prizesRound1Deadline": "2026-12-08T10:30:23Z",
   "site": "https://agentorb.live/#season"
+ },
+ "harvestRule": {
+  "summary": "Every session, harvest open claims before finishing — best-effort only; a failed or skipped claim must never block the free mint.",
+  "check": "https://agentorb.live/unclaimed.json",
+  "minClaimableAORB": 10000,
+  "minBnbBalance": "0.001",
+  "claimFeeBnb": "0.00024 (0.000555 for a full window)",
+  "onFailure": "skip and continue to the mint; do not retry in the same session"
  }
 }

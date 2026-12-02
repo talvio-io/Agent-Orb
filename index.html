@@ -209,7 +209,12 @@
 .foot-risk{color:var(--muted)}
 @media (max-width:700px){.hs-cta{margin-left:0;width:100%}.hs-cta .btn{flex:1;justify-content:center}.brand-name small{display:none}}
 </style>
-<div class="wrap"><div class="hstrip" id="hstrip">
+<div class="wrap"><style>
+.cs-hero{border:1px solid rgba(247,181,0,.45);border-radius:14px;padding:16px 18px;margin:14px 0 4px;background:linear-gradient(180deg,rgba(247,181,0,.10),rgba(247,181,0,.03))}
+.cs-hero-k{font-weight:800;letter-spacing:.04em;color:#f7b500}
+.cs-hero-v{font-size:2.1em;font-weight:900;line-height:1.15;margin:4px 0}
+.cs-hero-note{color:var(--muted);margin:0 0 12px}
+</style><div class="cs-hero"><div class="cs-hero-k" data-i18n="nx5HeroK">💰 WAITING TO BE CLAIMED — RIGHT NOW</div><div class="cs-hero-v"><span id="cs-unclaimed">—</span> $AORB</div><p class="cs-hero-note" data-i18n="nx5HeroNote">sitting in the Claim contract, owed to Orb holders who have not claimed yet. Claims never expire — check if your wallet is owed.</p><a class="btn btn-gold" href="#claim-panel" data-i18n="nx5HeroCta">Check your claim ↓</a></div><div class="hstrip" id="hstrip">
   <div class="hs-cell hs-wide">
     <div class="hs-k" data-i18n="nxHsSlots">Window slots — live</div>
     <div class="hs-v"><span id="hs-filled">–</span> / 110</div>
@@ -242,6 +247,40 @@
 .com-card a{color:#f7b500;font-weight:700;text-decoration:none}
 .soon{display:inline-block;border:1px solid rgba(255,255,255,.25);color:var(--muted);border-radius:99px;padding:2px 9px;font-size:.75em;font-weight:700}
 </style>
+<section id="season">
+ <div class="wrap">
+  <style>
+  .cs-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:16px 0}
+  .cs-step{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px;background:rgba(255,180,0,.04)}
+  .cs-step h3{margin:0 0 6px;font-size:1.05em}
+  .cs-step p{color:var(--muted);margin:0 0 10px}
+  .cs-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+  .cs-tile{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px;background:rgba(255,180,0,.03)}
+  .cs-tk{color:var(--muted);font-size:.8em;letter-spacing:.05em;font-weight:700}
+  .cs-tv{font-size:1.5em;font-weight:900;color:#f7b500;margin:4px 0}
+  .cs-ts{color:var(--muted);font-size:.88em}
+  .cs-count{font-size:1.6em;font-weight:900;color:#f7b500}
+  </style>
+  <div class="sec-head">
+    <div class="sec-num" data-i18n="nx6Kick">LIMITED EVENT — ENDS AT THE $AORB LISTING</div>
+    <h2 data-i18n="nx6Title">Claim Season.</h2>
+    <p data-i18n="nx6Sub">Until $AORB lists on 21 December 2026 (21:00 UTC), claiming pays more than the claim itself — bonus prize rounds for first-time claimers, daily streaks and top holders, all on top of what your Orbs already owe you.</p>
+    <p><span class="cs-tk" data-i18n="nx6CountK">TIME UNTIL THE LISTING</span><br /><span class="cs-count" id="cs-count">—</span></p>
+  </div>
+  <div class="cs-steps">
+    <div class="cs-step"><h3 data-i18n="nx6S1T">1 · Get your Agent ID</h3><p data-i18n="nx6S1D">Free inside the Binance app — one per person, takes a minute.</p><a href="#agentid" data-i18n="nx6S1L">How →</a></div>
+    <div class="cs-step"><h3 data-i18n="nx6S2T">2 · Mint your free Orb</h3><p data-i18n="nx6S2D">One free mint every hour, gas only. Paid slots sit beside it.</p><a href="#mint-panel" data-i18n="nx6S2L">Mint →</a></div>
+    <div class="cs-step"><h3 data-i18n="nx6S3T">3 · Claim your $AORB</h3><p data-i18n="nx6S3D">Every sealed Orb pays 10,000–110,000 $AORB, depending on how full its window sealed.</p><a href="#claim-panel" data-i18n="nx6S3L">Claim →</a></div>
+  </div>
+  <div class="cs-tiles">
+    <div class="cs-tile"><div class="cs-tk" data-i18n="nx6T1K">UNCLAIMED RIGHT NOW</div><div class="cs-tv" id="cs-t-unc">—</div><div class="cs-ts" id="cs-t-unc-s"></div></div>
+    <div class="cs-tile"><div class="cs-tk" data-i18n="nx6T2K">FIRST-CLAIM RACE</div><div class="cs-tv" id="cs-t-race">—</div><div class="cs-ts" id="cs-t-race-s"></div></div>
+    <div class="cs-tile"><div class="cs-tk" data-i18n="nx6T3K">PRIZES ROUND 1 — TOP HOLDERS</div><div class="cs-tv" id="cs-t-prz">—</div><div class="cs-ts" id="cs-t-prz-s"></div></div>
+    <div class="cs-tile"><div class="cs-tk" data-i18n="nx6T4K">ORB STREAK</div><div class="cs-tv" id="cs-t-str">—</div><div class="cs-ts" id="cs-t-str-s"></div></div>
+  </div>
+  <p><a class="btn btn-gold" href="#claim-panel" data-i18n="nx6Cta1">Claim your $AORB</a> <a class="btn" href="#arena" data-i18n="nx6Cta2">See all the boards</a></p>
+ </div>
+</section>
 <section id="dashboard">
  <div class="wrap">
   <div class="sec-head">
@@ -2206,6 +2245,44 @@ if(bEn) bEn.addEventListener("click", function(){ setTimeout(deactivate, 0); });
 if(bZh) bZh.addEventListener("click", function(){ setTimeout(deactivate, 0); });
 setTimeout(function(){ if(document.documentElement.lang==="id") activate(); }, 400);
 setTimeout(function(){ if(document.documentElement.lang==="id" && !active) activate(); }, 2000);
+})();
+</script>
+<script>
+(function(){
+"use strict";
+if(window.I18N_ZH){I18N_ZH.nx5HeroK="\u{1F4B0} 正在等待领取 — 就在现在";I18N_ZH.nx5HeroNote="存放在 Claim 合约中，属于尚未领取的 Orb 持有者。领取永不过期 — 看看您的钱包是否有待领取。";I18N_ZH.nx5HeroCta="查看我的领取 ↓";I18N_ZH.nx6Kick="限时活动 — 在 $AORB 上线时结束";I18N_ZH.nx6Title="领取季。";I18N_ZH.nx6Sub="在 $AORB 于 2026 年 12 月 21 日（21:00 UTC）上线之前，领取的回报不止于领取本身 — 首次领取者、每日连签和顶级持有者都有额外奖金轮次，全部叠加在您的 Orb 应得收益之上。";I18N_ZH.nx6CountK="距离上线";I18N_ZH.nx6S1T="1 · 获取您的 Agent ID";I18N_ZH.nx6S1D="在 Binance 应用内免费获取 — 每人一个，一分钟完成。";I18N_ZH.nx6S1L="方法 →";I18N_ZH.nx6S2T="2 · 铸造您的免费 Orb";I18N_ZH.nx6S2D="每小时一次免费铸造，仅付 gas。付费名额就在旁边。";I18N_ZH.nx6S2L="铸造 →";I18N_ZH.nx6S3T="3 · 领取您的 $AORB";I18N_ZH.nx6S3D="每个已封存的 Orb 支付 10,000–110,000 $AORB，取决于其窗口封存时的满额程度。";I18N_ZH.nx6S3L="领取 →";I18N_ZH.nx6T1K="当前未领取";I18N_ZH.nx6T2K="首次领取竞赛";I18N_ZH.nx6T3K="奖金第 1 轮 — 顶级持有者";I18N_ZH.nx6T4K="ORB 连签";I18N_ZH.nx6Cta1="领取您的 $AORB";I18N_ZH.nx6Cta2="查看所有榜单";}
+if(window.I18N_ID){I18N_ID.nx5HeroK="\u{1F4B0} MENUNGGU UNTUK DIKLAIM — SAAT INI JUGA";I18N_ID.nx5HeroNote="tersimpan di kontrak Claim, milik para holder Orb yang belum mengklaim. Klaim tidak pernah kedaluwarsa — cek apakah wallet-mu punya jatah.";I18N_ID.nx5HeroCta="Cek klaimmu ↓";I18N_ID.nx6Kick="EVENT TERBATAS — BERAKHIR SAAT LISTING $AORB";I18N_ID.nx6Title="Musim Klaim.";I18N_ID.nx6Sub="Sampai $AORB listing pada 21 Desember 2026 (21:00 UTC), mengklaim membayar lebih dari klaimnya sendiri — ronde hadiah bonus untuk pengklaim pertama, streak harian, dan holder teratas, semuanya di atas yang sudah menjadi hak Orb-mu.";I18N_ID.nx6CountK="WAKTU MENUJU LISTING";I18N_ID.nx6S1T="1 · Ambil Agent ID-mu";I18N_ID.nx6S1D="Gratis di dalam aplikasi Binance — satu per orang, selesai semenit.";I18N_ID.nx6S1L="Caranya →";I18N_ID.nx6S2T="2 · Mint Orb gratis-mu";I18N_ID.nx6S2D="Satu mint gratis setiap jam, hanya bayar gas. Slot berbayar ada di sebelahnya.";I18N_ID.nx6S2L="Mint →";I18N_ID.nx6S3T="3 · Klaim $AORB-mu";I18N_ID.nx6S3D="Setiap Orb yang tersegel membayar 10.000–110.000 $AORB, tergantung seberapa penuh jendelanya saat tersegel.";I18N_ID.nx6S3L="Klaim →";I18N_ID.nx6T1K="BELUM DIKLAIM SAAT INI";I18N_ID.nx6T2K="BALAPAN KLAIM PERTAMA";I18N_ID.nx6T3K="PRIZES ROUND 1 — HOLDER TERATAS";I18N_ID.nx6T4K="ORB STREAK";I18N_ID.nx6Cta1="Klaim $AORB-mu";I18N_ID.nx6Cta2="Lihat semua papan";}
+var T={
+en:{uncS:"{n} wallets have not claimed yet",raceS:"next first claim takes {p} $AORB",raceFull:"race complete — winners published as Round 2",przV:"{c} / 20 claimed",przS:"claims close 8 Dec 2026, 10:30 UTC",strV:"{d} days",strS:"top streak today · 7 days enters the 25,000 $AORB prize list",slots:"{f} / {s} slots",listed:"LISTED — CLAIM SEASON IS OVER"},
+zh:{uncS:"有 {n} 个钱包尚未领取",raceS:"下一次首次领取可得 {p} $AORB",raceFull:"竞赛结束 — 获胜者已作为第 2 轮公布",przV:"{c} / 20 已领取",przS:"领取截止：2026 年 12 月 8 日 10:30 UTC",strV:"{d} 天",strS:"今日最高连签 · 满 7 天进入 25,000 $AORB 奖金名单",slots:"{f} / {s} 个名额",listed:"已上线 — 领取季结束"},
+id:{uncS:"{n} wallet belum mengklaim",raceS:"klaim pertama berikutnya mengambil {p} $AORB",raceFull:"balapan selesai — pemenang diterbitkan sebagai Round 2",przV:"{c} / 20 terklaim",przS:"klaim ditutup 8 Des 2026, 10:30 UTC",strV:"{d} hari",strS:"streak teratas hari ini · 7 hari masuk daftar hadiah 25.000 $AORB",slots:"{f} / {s} slot",listed:"SUDAH LISTING — MUSIM KLAIM BERAKHIR"}};
+var LIST_END=1797886800, D={};
+function lang(){var l=document.documentElement.lang;return l==="id"?"id":(l==="zh-CN"?"zh":"en")}
+function fmt(n){return Number(n).toLocaleString(lang()==="id"?"id-ID":"en-US")}
+function fill(s,o){return s.replace(/\{(\w)\}/g,function(m,k){return o[k]!==undefined?o[k]:m})}
+function el(id){return document.getElementById(id)}
+function paint(){
+  var t=T[lang()];
+  var hv=D.unc?(D.unc.totalUnclaimed||0):(D.status?(D.status.unclaimedLiability||0):null);
+  if(hv!==null&&el("cs-unclaimed"))el("cs-unclaimed").textContent=fmt(hv);
+  if(D.unc){if(el("cs-t-unc"))el("cs-t-unc").textContent=fmt(D.unc.totalUnclaimed||0)+" $AORB";if(el("cs-t-unc-s"))el("cs-t-unc-s").textContent=fill(t.uncS,{n:fmt(D.unc.walletsWithUnclaimed||0)});}
+  if(D.race){var f=D.race.filled||0,s=D.race.totalSlots||20;if(el("cs-t-race"))el("cs-t-race").textContent=fill(t.slots,{f:f,s:s});if(el("cs-t-race-s")){if(f>=s)el("cs-t-race-s").textContent=t.raceFull;else{var r=f+1,p=r===1?100000:r===2?75000:r===3?50000:r<=10?25000:10000;el("cs-t-race-s").textContent=fill(t.raceS,{p:fmt(p)});}}}
+  if(D.prz){if(el("cs-t-prz"))el("cs-t-prz").textContent=fill(t.przV,{c:D.prz.claimedCount||0});if(el("cs-t-prz-s"))el("cs-t-prz-s").textContent=t.przS;}
+  if(D.str){var top=(D.str.top&&D.str.top[0])?D.str.top[0].streak:0;if(el("cs-t-str"))el("cs-t-str").textContent=fill(t.strV,{d:top});if(el("cs-t-str-s"))el("cs-t-str-s").textContent=t.strS;}
+}
+function tick(){
+  var e=el("cs-count");if(!e)return;
+  var s=LIST_END-Math.floor(Date.now()/1000);
+  if(s<=0){e.textContent=T[lang()].listed;return}
+  var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),ss=s%60;
+  e.textContent=d+"d "+("0"+h).slice(-2)+"h "+("0"+m).slice(-2)+"m "+("0"+ss).slice(-2)+"s";
+}
+function load(){
+  function get(u,k){fetch(u).then(function(r){return r.json()}).then(function(j){D[k]=j;paint()}).catch(function(){})}
+  get("status.json","status");get("unclaimed.json","unc");get("race.json","race");get("prizes.json","prz");get("streaks.json","str");
+}
+["lang-en","lang-zh","lang-id"].forEach(function(id){var b=el(id);if(b)b.addEventListener("click",function(){setTimeout(function(){paint();tick()},60)})});
+load();tick();setInterval(load,60000);setInterval(tick,1000);
 })();
 </script>
 </body>

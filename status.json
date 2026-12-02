@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-02T13:40:32Z",
-  "minted": 5146,
+  "updatedAt": "2026-12-02T13:48:00Z",
+  "minted": 5148,
   "claimed": 2100000,
   "referralPaid": 157500,
   "unclaimedLiability": 48720000,
   "currentWindow": 498949,
-  "currentWindowMinted": 64,
+  "currentWindowMinted": 66,
   "currentWindowPaid": 0,
-  "presaleRaisedBNB": 0.06593,
-  "presaleBuyers": 10,
-  "presaleSoldAORB": 13186000,
+  "presaleRaisedBNB": 0.08096,
+  "presaleBuyers": 12,
+  "presaleSoldAORB": 16192000,
   "presaleHardcapBNB": 15,
-  "stakingTotal": 11160000,
+  "stakingTotal": 12160000,
   "checkinTotal": 77,
   "checkinPaid": 19250,
   "burn": 725000000,
@@ -20,6 +20,22 @@
   "windowsClosed": 97,
   "orbsInClosedWindows": 5082,
   "recentJoins": [
+    {
+      "buyer": "0x501d3b25db92183e106aede0a22d42a98e5c66bf",
+      "bnbAmount": 0.00503,
+      "aorbAmount": 1006000,
+      "blockNumber": 137008271,
+      "blockTime": "2026-12-02T13:45:00Z",
+      "txHash": "0x7fdf3f559c2e93f3e6a019db04f6b1d7d63793c60060eae0f4bedfe52428153d"
+    },
+    {
+      "buyer": "0xe268d3cf73300e4b9608db3920c5f800d87783b8",
+      "bnbAmount": 0.01,
+      "aorbAmount": 2000000,
+      "blockNumber": 137008028,
+      "blockTime": "2026-12-02T13:43:11Z",
+      "txHash": "0xa1e83f428edaee77667c657ff9ccbb517d232ea2a0bfe9ce6a0377fc9e545efe"
+    },
     {
       "buyer": "0x9c79fbb71e9fb76d057097af959926cddad7bfaf",
       "bnbAmount": 0.01,
@@ -43,22 +59,6 @@
       "blockNumber": 137006028,
       "blockTime": "2026-12-02T13:28:10Z",
       "txHash": "0xa70ebeb669c7b2a2885756afc212f2d1537b37fac7810488c0aedc7ac278a06a"
-    },
-    {
-      "buyer": "0x91d6c5e4752bcec38406140fc35c67a28cbda261",
-      "bnbAmount": 0.00503,
-      "aorbAmount": 1006000,
-      "blockNumber": 136960890,
-      "blockTime": "2026-12-02T07:49:28Z",
-      "txHash": "0xa614939f4e2d759bb7267ce2dc7b38329864e4532d291a3187979e7c479ff262"
-    },
-    {
-      "buyer": "0x9cc0dd7cceabd23cc9dae3b0993f508fd7fdcf59",
-      "bnbAmount": 0.0055,
-      "aorbAmount": 1100000,
-      "blockNumber": 136825807,
-      "blockTime": "2026-12-01T14:55:44Z",
-      "txHash": "0x1e543c0368277e26085d5da65e045f6dec9b247c3324602113707307579e0eb9"
     }
   ],
   "totalSupply": 100000,

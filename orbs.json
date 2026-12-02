@@ -1419,6 +1419,12 @@
         "orbs": 1
       },
       {
+        "wallet": "0xe55ced81314edf295594fecc1ed5f27d5d3b2eae",
+        "invitees": 4,
+        "weeklyInvitees": 0,
+        "orbs": 16
+      },
+      {
         "wallet": "0xab29344de87afd9b07c73b6f6b4c0b01876a2702",
         "invitees": 1,
         "weeklyInvitees": 0,
@@ -1555,5 +1561,5 @@
       }
     ]
   },
-  "updatedAt": "2026-12-02T20:40:26Z"
+  "updatedAt": "2026-12-02T20:45:30Z"
 }

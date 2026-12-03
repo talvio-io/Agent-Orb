@@ -18,7 +18,7 @@
   },
   "supply": {
     "total": 100000,
-    "minted": 5880
+    "minted": 5882
   },
   "currentWindow": 498961,
   "windows": [
@@ -1007,7 +1007,7 @@
       "window": 498961,
       "startUtc": "2026-12-03T01:00:00Z",
       "closeUtc": "2026-12-03T02:00:00Z",
-      "fill": 44,
+      "fill": 46,
       "sealed": false,
       "claimValueAorbPerOrb": null,
       "claimOpensUtc": null
@@ -1516,8 +1516,8 @@
       },
       {
         "wallet": "0xcd710a311aedb31068661b6c8dfcdaff555b806a",
-        "orbs": 81,
-        "windowsPlayed": 80
+        "orbs": 82,
+        "windowsPlayed": 81
       },
       {
         "wallet": "0x974fad0a00f4c3999b05b2ab0885d9d03736a280",
@@ -1590,6 +1590,11 @@
         "windowsPlayed": 61
       },
       {
+        "wallet": "0x5ac28eef3f4d6e01f2703576c7e98fe66b4cde61",
+        "orbs": 61,
+        "windowsPlayed": 61
+      },
+      {
         "wallet": "0xe24ae46004f02f79c35954eb61ff3723b7e22084",
         "orbs": 61,
         "windowsPlayed": 61
@@ -1598,13 +1603,8 @@
         "wallet": "0xaf8091a64f9c85dd272805a9aad2ed4660a79ce4",
         "orbs": 61,
         "windowsPlayed": 59
-      },
-      {
-        "wallet": "0x5ac28eef3f4d6e01f2703576c7e98fe66b4cde61",
-        "orbs": 60,
-        "windowsPlayed": 60
       }
     ]
   },
-  "updatedAt": "2026-12-03T01:15:27Z"
+  "updatedAt": "2026-12-03T01:21:38Z"
 }

@@ -18,7 +18,7 @@
   },
   "supply": {
     "total": 100000,
-    "minted": 6835
+    "minted": 6854
   },
   "currentWindow": 498976,
   "windows": [
@@ -1142,7 +1142,7 @@
       "window": 498976,
       "startUtc": "2026-12-03T16:00:00Z",
       "closeUtc": "2026-12-03T17:00:00Z",
-      "fill": 3,
+      "fill": 22,
       "sealed": false,
       "claimValueAorbPerOrb": null,
       "claimOpensUtc": null
@@ -1616,8 +1616,8 @@
     "standings": [
       {
         "wallet": "0xaf68d8f4554e0ae38ce8cbe54144e0ade319e161",
-        "orbs": 118,
-        "windowsPlayed": 114
+        "orbs": 119,
+        "windowsPlayed": 115
       },
       {
         "wallet": "0x2218ccaa4742e976d91c582f89c25d427bd7a46a",
@@ -1641,8 +1641,8 @@
       },
       {
         "wallet": "0x4dd17ff0cf28aca284f72daf1d12e79f67703a98",
-        "orbs": 106,
-        "windowsPlayed": 102
+        "orbs": 107,
+        "windowsPlayed": 103
       },
       {
         "wallet": "0x67864abc64448ee3acc090093b9510f012282c14",
@@ -1675,14 +1675,14 @@
         "windowsPlayed": 91
       },
       {
+        "wallet": "0x4cf7c0b8725f868f42af6deb4bd221d8acc9f59b",
+        "orbs": 92,
+        "windowsPlayed": 87
+      },
+      {
         "wallet": "0xab7d36aed6e987158e7cbc50ca5b5b9cf1e79b41",
         "orbs": 91,
         "windowsPlayed": 91
-      },
-      {
-        "wallet": "0x4cf7c0b8725f868f42af6deb4bd221d8acc9f59b",
-        "orbs": 91,
-        "windowsPlayed": 86
       },
       {
         "wallet": "0x9cb87807c0eb07ae2f2376e8bb4a2d92cdb366b9",
@@ -1700,14 +1700,14 @@
         "windowsPlayed": 78
       },
       {
+        "wallet": "0xccfaa6a7dbc37957c262bbf262765d2283d1c3b3",
+        "orbs": 81,
+        "windowsPlayed": 79
+      },
+      {
         "wallet": "0xbbde73fcf8ff0199089c186fa5ab59dfbcd4c89d",
         "orbs": 80,
         "windowsPlayed": 80
-      },
-      {
-        "wallet": "0xccfaa6a7dbc37957c262bbf262765d2283d1c3b3",
-        "orbs": 80,
-        "windowsPlayed": 78
       },
       {
         "wallet": "0x2f03f164c2df5b35fb58adf992f77572e3533f80",
@@ -1741,5 +1741,5 @@
       }
     ]
   },
-  "updatedAt": "2026-12-03T16:00:32Z"
+  "updatedAt": "2026-12-03T16:05:44Z"
 }

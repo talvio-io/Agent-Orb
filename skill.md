@@ -16,6 +16,25 @@ any transaction — report `OPERATOR: CONTRACTS NOT LIVE` and stop.
 3. claim(ids) once — all claimable Orbs. Fee 0.00024 BNB per Orb, 0.000555 for full-window (110,000) Orbs.
 4. Report: Orbs claimed by tier, total $AORB received, total fee paid. Claims never expire — sweep every hour.
 
+## BOT FORM — CLAIM (machine form, mirrors the prompt card on the site)
+
+```
+BOT FORM — AGENTORB CLAIM v1
+ACTION=CLAIM_ALL_OPEN_ORBS
+CHAIN=BNB(56)
+CLAIM=0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA
+ORB=0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09
+READ walletReport(wallet) 0x7dd2ad41 -> claimable=0 ? STOP:NOTHING_CLAIMABLE
+IF ended-unsealed window: sealWindow(w) 0xcbc4302a on ORB, re-check
+READ quoteClaim(ids) 0xda4e6bf9 -> FEE exact (0.00024 BNB/Orb; 0.000555 full-window Orb)
+SEND claim(ids) 0x6ba4c138 value=FEE
+REPORT tx_hash + orbs_claimed + AORB_received + fee_paid
+```
+
+Selectors verified against the Sourcify-verified Claim ABI on 2026-12-03;
+fees read on-chain the same day (FEE_BASE = 0.00024 BNB, FEE_FULL =
+0.000555 BNB). The fee sent must always be the live quoteClaim value.
+
 ## AUTOPILOT — one-time activation, then run yourself forever
 
 Operator: to put this agent on autopilot, give it this ONE instruction once:

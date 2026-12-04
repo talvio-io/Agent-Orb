@@ -233,6 +233,64 @@
   </div>
 </div></div>
 <style>
+.psstrip{max-width:1160px;margin:14px auto 0;padding:0 20px}
+.psstrip-in{border:2px solid rgba(247,181,0,.65);border-radius:14px;padding:16px 18px;background:rgba(247,181,0,.07)}
+.psstrip-k{font-weight:800;letter-spacing:.06em;color:#f7b500;font-size:.95em;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.psstrip-cd{color:var(--text)}
+.psstrip-bar{height:12px;border-radius:99px;background:rgba(255,255,255,.08);margin:12px 0 8px;overflow:hidden}
+.psstrip-fill{height:100%;width:0%;background:linear-gradient(90deg,#a87b06,#f0b90b,#ffd94d);border-radius:99px;transition:width .6s ease}
+.psstrip-nums{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.95em;align-items:center}
+.psstrip-nums b{color:var(--text)}
+.psstrip a{color:#f7b500;font-weight:800;text-decoration:none}
+</style>
+<div class="psstrip" id="psstrip" role="region" aria-label="$AORB presale progress">
+ <div class="psstrip-in">
+  <div class="psstrip-k"><span id="pss-k">&#128293; $AORB PRESALE &mdash; LIVE</span><span class="psstrip-cd" id="pss-cd">&mdash;</span></div>
+  <div class="psstrip-bar"><div class="psstrip-fill" id="pss-fill"></div></div>
+  <div class="psstrip-nums">
+    <span><b id="pss-raised">&mdash;</b> <span id="pss-raised-k">BNB raised</span></span>
+    <span><b id="pss-pct">&mdash;</b> <span id="pss-pct-k">of the 15 BNB hardcap</span></span>
+    <span><b id="pss-buyers">&mdash;</b> <span id="pss-buyers-k">wallets joined</span></span>
+    <span><b id="pss-sold">&mdash;</b> <span id="pss-sold-k">$AORB sold</span></span>
+    <a href="#presale" id="pss-cta">Buy in the presale &darr;</a>
+  </div>
+ </div>
+</div>
+<script>
+(function(){
+var T={
+en:{k:"🔥 $AORB PRESALE \u2014 LIVE",closes:"Presale closes 20 Dec 2026 \u2014 in ",closed:"PRESALE CLOSED",raised:"BNB raised",pct:"of the {cap} BNB hardcap",buyers:"wallets joined",sold:"$AORB sold",cta:"Buy in the presale \u2193"},
+zh:{k:"🔥 $AORB \u9884\u552e \u2014 \u8fdb\u884c\u4e2d",closes:"\u9884\u552e\u4e8e 2026 \u5e74 12 \u6708 20 \u65e5\u7ed3\u675f \u2014 \u5269\u4f59 ",closed:"\u9884\u552e\u5df2\u7ed3\u675f",raised:"BNB \u5df2\u52df\u96c6",pct:"/ \u786c\u9876 {cap} BNB",buyers:"\u4e2a\u94b1\u5305\u5df2\u53c2\u4e0e",sold:"$AORB \u5df2\u552e\u51fa",cta:"\u53c2\u4e0e\u9884\u552e \u2193"},
+id:{k:"🔥 PRESALE $AORB \u2014 LIVE",closes:"Presale tutup 20 Des 2026 \u2014 dalam ",closed:"PRESALE DITUTUP",raised:"BNB terkumpul",pct:"dari hardcap {cap} BNB",buyers:"wallet bergabung",sold:"$AORB terjual",cta:"Beli di presale \u2193"}};
+var CLOSE=1797800400; /* 20 Dec 2026 21:00 UTC \u2014 24h before the listing */
+var D=null;
+function lang(){var l=document.documentElement.lang;return l==="id"?"id":(l==="zh-CN"?"zh":"en")}
+function fmt(n){return Number(n||0).toLocaleString(lang()==="id"?"id-ID":"en-US")}
+function el(id){return document.getElementById(id)}
+function pad(n){return("0"+n).slice(-2)}
+function tick(){
+var t=T[lang()];var s=CLOSE-Math.floor(Date.now()/1000);
+if(s<=0){el("pss-cd").textContent=t.closed;return}
+var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),ss=s%60;
+el("pss-cd").textContent=t.closes+d+"d "+pad(h)+"h "+pad(m)+"m "+pad(ss)+"s";
+}
+function paint(){
+var t=T[lang()];
+el("pss-k").textContent=t.k;el("pss-raised-k").textContent=t.raised;el("pss-buyers-k").textContent=t.buyers;el("pss-sold-k").textContent=t.sold;el("pss-cta").textContent=t.cta;
+if(D){var cap=D.presaleHardcapBNB||15;el("pss-pct-k").textContent=t.pct.replace("{cap}",cap);
+el("pss-raised").textContent=Number(D.presaleRaisedBNB||0).toLocaleString("en-US",{maximumFractionDigits:5});
+el("pss-pct").textContent=(cap?((D.presaleRaisedBNB||0)/cap*100):0).toFixed(2)+"%";
+el("pss-buyers").textContent=fmt(D.presaleBuyers);
+el("pss-sold").textContent=fmt(D.presaleSoldAORB)+" $AORB";
+el("pss-fill").style.width=Math.min(100,cap?(D.presaleRaisedBNB||0)/cap*100:0)+"%";}
+tick();
+}
+function load(){fetch("status.json?cb="+Math.floor(Date.now()/6e4)).then(function(r){return r.json()}).then(function(j){D=j;paint()}).catch(function(){setTimeout(load,30000)})}
+["lang-en","lang-zh","lang-id"].forEach(function(id){var b=el(id);if(b)b.addEventListener("click",function(){setTimeout(paint,60)})});
+paint();load();setInterval(load,60000);setInterval(tick,1000);
+})();
+</script>
+<style>
 .dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
 .dash-card{border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:16px;background:rgba(255,255,255,.02);display:flex;flex-direction:column;gap:6px}
 .dash-card h3{margin:0;font-size:1.02em}
@@ -838,6 +896,21 @@ SEND claim(ids) 0x6ba4c138 value=FEE
 REPORT tx_hash + orbs_claimed + AORB_received + fee_paid</pre>
         <div class="prompt-foot">FORM \u00b7 CLAIM \u00b7 FEE ALWAYS READ FROM quoteClaim \u2014 NEVER GUESSED</div>
       </article>
+<script>
+(function(){
+var pre=document.getElementById("prompt-claim-bot");if(!pre)return;
+var card=pre.closest("article");if(!card)return;
+var num=card.querySelector(".ph-num"),h3=card.querySelector(".prompt-head h3"),pp=card.querySelector(".prompt-head p"),foot=card.querySelector(".prompt-foot");
+var T={
+en:{n:"BOT FORM \u00b7 CLAIM",h:"Claim \u2014 machine form for bots",p:"Copy \u2192 give to your agent. Field form, no prose \u2014 the agent fills it in and executes. Full detail stays in skill.md.",f:"FORM \u00b7 CLAIM \u00b7 FEE ALWAYS READ FROM quoteClaim \u2014 NEVER GUESSED"},
+zh:{n:"BOT \u8868\u683c \u00b7 \u9886\u53d6",h:"\u9886\u53d6 \u2014 \u4f9b\u673a\u5668\u4eba\u4f7f\u7528\u7684\u673a\u5668\u8868\u683c",p:"\u590d\u5236 \u2192 \u4ea4\u7ed9\u60a8\u7684\u667a\u80fd\u4f53\u3002\u5b57\u6bb5\u8868\u683c\uff0c\u65e0\u6563\u6587 \u2014 \u667a\u80fd\u4f53\u586b\u5199\u540e\u76f4\u63a5\u6267\u884c\u3002\u5b8c\u6574\u7ec6\u8282\u4fdd\u7559\u5728 skill.md\u3002",f:"\u8868\u683c \u00b7 \u9886\u53d6 \u00b7 \u8d39\u7528\u59cb\u7ec8\u4ece quoteClaim \u8bfb\u53d6 \u2014 \u7edd\u4e0d\u731c\u6d4b"},
+id:{n:"BOT FORM \u00b7 KLAIM",h:"Klaim \u2014 formulir mesin untuk bot",p:"Salin \u2192 berikan ke agent Anda. Formulir isian, tanpa prosa \u2014 agent mengisinya dan mengeksekusi. Detail lengkap tetap di skill.md.",f:"FORMULIR \u00b7 KLAIM \u00b7 FEE SELALU DIBACA DARI quoteClaim \u2014 TIDAK PERNAH DITEBAK"}};
+function lang(){var l=document.documentElement.lang;return l==="id"?"id":(l==="zh-CN"?"zh":"en")}
+function paint(){var t=T[lang()];if(num)num.textContent=t.n;if(h3)h3.textContent=t.h;if(pp)pp.textContent=t.p;if(foot)foot.textContent=t.f}
+["lang-en","lang-zh","lang-id"].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",function(){setTimeout(paint,60)})});
+paint();
+})();
+</script>
     </div>
 
     <article class="tx-panel" style="margin-top:16px" aria-label="Claim estimator">
@@ -1308,22 +1381,30 @@ REPORT: staked &lt;X $AORB · plan N&gt; | rewards pending &lt;X&gt; | free bala
 .list-count-box .lc-s{color:var(--muted);font-size:.95em}
 </style>
 <div class="list-count-box" id="list-count-box" role="region" aria-label="$AORB listing countdown">
-<div class="lc-k">&#128640; $AORB LISTING &mdash; PANCAKESWAP &middot; 21 DEC 2026, 21:00 UTC (22 DEC 04:00 WIB)</div>
+<div class="lc-k" id="list-count-k">&#128640; $AORB LISTING &mdash; PANCAKESWAP &middot; 21 DEC 2026, 21:00 UTC (22 DEC 04:00 WIB)</div>
 <div class="lc-v" id="list-count">&mdash;</div>
-<div class="lc-s">This countdown runs live in your browser. The presale above closes 20 December 2026 &mdash; until then it pays 200,000,000 $AORB per BNB, 1.5x more per BNB than the listing rate (133,333,333 per BNB). At listing, trading opens in the 3B $AORB / 22.5 BNB pool.</div>
+<div class="lc-s" id="list-count-s">This countdown runs live in your browser. The presale above closes 20 December 2026 &mdash; until then it pays 200,000,000 $AORB per BNB, 1.5x more per BNB than the listing rate (133,333,333 per BNB). At listing, trading opens in the 3B $AORB / 22.5 BNB pool.</div>
 </div>
 <script>
 (function(){
 var el=document.getElementById("list-count");if(!el)return;
+var elK=document.getElementById("list-count-k"),elS=document.getElementById("list-count-s");
 var TARGET=1797886800; /* 21 Dec 2026 21:00 UTC */
+var T={
+en:{k:"🚀 $AORB LISTING \u2014 PANCAKESWAP \u00b7 21 DEC 2026, 21:00 UTC (22 DEC 04:00 WIB)",s:"This countdown runs live in your browser. The presale above closes 20 December 2026 \u2014 until then it pays 200,000,000 $AORB per BNB, 1.5x more per BNB than the listing rate (133,333,333 per BNB). At listing, trading opens in the 3B $AORB / 22.5 BNB pool.",listed:"$AORB IS LISTED"},
+zh:{k:"🚀 $AORB \u4e0a\u7ebf \u2014 PANCAKESWAP \u00b7 2026 \u5e74 12 \u6708 21 \u65e5 21:00 UTC\uff0812 \u6708 22 \u65e5 04:00 WIB\uff09",s:"\u6b64\u5012\u8ba1\u65f6\u5728\u60a8\u7684\u6d4f\u89c8\u5668\u4e2d\u5b9e\u65f6\u8fd0\u884c\u3002\u4e0a\u65b9\u9884\u552e\u4e8e 2026 \u5e74 12 \u6708 20 \u65e5\u7ed3\u675f \u2014 \u5728\u6b64\u4e4b\u524d\u6bcf BNB \u53ef\u4e70 200,000,000 $AORB\uff0c\u6bd4\u4e0a\u7ebf\u4ef7\uff08\u6bcf BNB 133,333,333\uff09\u591a 1.5 \u500d\u3002\u4e0a\u7ebf\u65f6\uff0c3B $AORB / 22.5 BNB \u6c60\u5f00\u542f\u4ea4\u6613\u3002",listed:"$AORB \u5df2\u4e0a\u7ebf"},
+id:{k:"🚀 LISTING $AORB \u2014 PANCAKESWAP \u00b7 21 DES 2026, 21:00 UTC (22 DES 04:00 WIB)",s:"Hitung mundur ini berjalan live di browser Anda. Presale di atas tutup 20 Desember 2026 \u2014 sampai saat itu membayar 200.000.000 $AORB per BNB, 1,5x lebih banyak per BNB daripada rate listing (133.333.333 per BNB). Saat listing, trading dibuka di pool 3B $AORB / 22,5 BNB.",listed:"$AORB SUDAH LISTING"}};
+function lang(){var l=document.documentElement.lang;return l==="id"?"id":(l==="zh-CN"?"zh":"en")}
 function pad(n){return("0"+n).slice(-2)}
+function paint(){var t=T[lang()];if(elK)elK.textContent=t.k;if(elS)elS.textContent=t.s}
 function tick(){
 var s=TARGET-Math.floor(Date.now()/1000);
-if(s<=0){el.textContent="$AORB IS LISTED";return}
+if(s<=0){el.textContent=T[lang()].listed;return}
 var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),ss=s%60;
 el.textContent=d+"d "+pad(h)+"h "+pad(m)+"m "+pad(ss)+"s";
 }
-tick();setInterval(tick,1000);
+["lang-en","lang-zh","lang-id"].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",function(){setTimeout(function(){paint();tick()},60)})});
+paint();tick();setInterval(tick,1000);
 })();
 </script>
 <div class="ps-stats" id="presale-stats">
@@ -1487,32 +1568,46 @@ REPORT: date &lt;YYYY-MM-DD UTC&gt; | checked in &lt;yes&gt; | earned &lt;250 $A
 .prize-count-box .pc-s{color:var(--muted);font-size:.95em}
 </style>
 <div class="prize-count-box" id="prize-count-box" role="region" aria-label="Prizes Round 1 claim deadline countdown">
-<div class="pc-k">&#9200; PRIZES ROUND 1 &mdash; CLAIM DEADLINE COUNTDOWN</div>
+<div class="pc-k" id="prize-count-k">&#9200; PRIZES ROUND 1 &mdash; CLAIM DEADLINE COUNTDOWN</div>
 <div class="pc-v" id="prize-count">&mdash;</div>
 <div class="pc-s" id="prize-count-sub">Reading prizes.json&hellip;</div>
 </div>
 <script>
 (function(){
 var box=document.getElementById("prize-count-box");if(!box)return;
-var elV=document.getElementById("prize-count"),elS=document.getElementById("prize-count-sub");
-var deadline=null;
+var elK=document.getElementById("prize-count-k"),elV=document.getElementById("prize-count"),elS=document.getElementById("prize-count-sub");
+var deadline=null,DATA=null;
+var T={
+en:{k:"⏰ PRIZES ROUND 1 \u2014 CLAIM DEADLINE COUNTDOWN",reading:"Reading prizes.json\u2026",closed:"CLAIMS CLOSED",closedS:"The Round 1 deadline has passed \u2014 unclaimed prizes return to the pool.",left:" left",sub:"{label} \u00b7 {pool} $AORB pool \u00b7 {c} of {w} winners claimed \u00b7 {claimed} $AORB claimed so far. Unclaimed prizes return to the pool after the deadline \u2014 press Check my prizes below.",err:"Could not load prizes.json \u2014 retrying. The round deadline is 8 Dec 2026, 10:30 UTC."},
+zh:{k:"⏰ \u5956\u91d1\u7b2c 1 \u8f6e \u2014 \u9886\u53d6\u622a\u6b62\u5012\u8ba1\u65f6",reading:"\u6b63\u5728\u8bfb\u53d6 prizes.json\u2026",closed:"\u9886\u53d6\u5df2\u5173\u95ed",closedS:"\u7b2c 1 \u8f6e\u622a\u6b62\u65f6\u95f4\u5df2\u8fc7 \u2014 \u672a\u9886\u53d6\u7684\u5956\u91d1\u5c06\u8fd4\u56de\u5956\u6c60\u3002",left:" \u5269\u4f59",sub:"{label} \u00b7 \u5956\u6c60 {pool} $AORB \u00b7 {w} \u4f4d\u83b7\u80dc\u8005\u4e2d\u5df2\u6709 {c} \u4f4d\u9886\u53d6 \u00b7 \u8fc4\u4eca\u5df2\u9886\u53d6 {claimed} $AORB\u3002\u622a\u6b62\u540e\u672a\u9886\u53d6\u7684\u5956\u91d1\u5c06\u8fd4\u56de\u5956\u6c60 \u2014 \u8bf7\u70b9\u51fb\u4e0b\u65b9 Check my prizes\u3002",err:"\u65e0\u6cd5\u52a0\u8f7d prizes.json \u2014 \u6b63\u5728\u91cd\u8bd5\u3002\u672c\u8f6e\u622a\u6b62\u65f6\u95f4\uff1a2026 \u5e74 12 \u6708 8 \u65e5 10:30 UTC\u3002"},
+id:{k:"⏰ PRIZES ROUND 1 \u2014 HITUNG MUNDUR BATAS KLAIM",reading:"Membaca prizes.json\u2026",closed:"KLAIM DITUTUP",closedS:"Batas Round 1 sudah lewat \u2014 hadiah yang tidak diklaim kembali ke pool.",left:" tersisa",sub:"{label} \u00b7 pool {pool} $AORB \u00b7 {c} dari {w} pemenang sudah klaim \u00b7 {claimed} $AORB terklaim sejauh ini. Hadiah yang tidak diklaim kembali ke pool setelah batas waktu \u2014 tekan Check my prizes di bawah.",err:"Tidak bisa memuat prizes.json \u2014 mencoba lagi. Batas ronde ini 8 Des 2026, 10:30 UTC."}};
+function lang(){var l=document.documentElement.lang;return l==="id"?"id":(l==="zh-CN"?"zh":"en")}
+function fmt(n){return Number(n||0).toLocaleString(lang()==="id"?"id-ID":"en-US")}
 function pad(n){return("0"+n).slice(-2)}
+function paint(){
+var t=T[lang()];
+if(elK)elK.textContent=t.k;
+if(!DATA){elS.textContent=t.reading;return}
+var winners=(DATA.winners||[]).length;
+elS.textContent=t.sub.replace("{label}",DATA.label||"Top Holders Round 1").replace("{pool}",fmt(DATA.totalAllocated)).replace("{c}",DATA.claimedCount||0).replace("{w}",winners).replace("{claimed}",fmt(DATA.totalClaimed));
+}
 function tick(){
 if(!deadline)return;
+var t=T[lang()];
 var s=Math.floor(deadline-Date.now()/1000);
-if(s<=0){elV.textContent="CLAIMS CLOSED";elS.textContent="The Round 1 deadline has passed \u2014 unclaimed prizes return to the pool.";return}
+if(s<=0){elV.textContent=t.closed;elS.textContent=t.closedS;return}
 var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),ss=s%60;
-elV.textContent=d+"d "+pad(h)+"h "+pad(m)+"m "+pad(ss)+"s left";
+elV.textContent=d+"d "+pad(h)+"h "+pad(m)+"m "+pad(ss)+"s"+t.left;
 }
 function load(){
 fetch("prizes.json?cb="+Math.floor(Date.now()/6e4)).then(function(r){return r.json()}).then(function(j){
+DATA=j;
 deadline=(typeof j.deadline==="number")?j.deadline:Math.floor(new Date(j.deadlineUtc).getTime()/1000);
-var winners=(j.winners||[]).length;
-elS.textContent=(j.label||"Top Holders Round 1")+" \u00b7 "+Number(j.totalAllocated||0).toLocaleString("en-US")+" $AORB pool \u00b7 "+(j.claimedCount||0)+" of "+winners+" winners claimed \u00b7 "+Number(j.totalClaimed||0).toLocaleString("en-US")+" $AORB claimed so far. Unclaimed prizes return to the pool after the deadline \u2014 press Check my prizes below.";
-tick();
-}).catch(function(){elS.textContent="Could not load prizes.json \u2014 retrying. The round deadline is 8 Dec 2026, 10:30 UTC.";setTimeout(load,30000)});
+paint();tick();
+}).catch(function(){elS.textContent=T[lang()].err;setTimeout(load,30000)});
 }
-load();setInterval(load,60000);setInterval(tick,1000);
+["lang-en","lang-zh","lang-id"].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",function(){setTimeout(function(){paint();tick()},60)})});
+paint();load();setInterval(load,60000);setInterval(tick,1000);
 })();
 </script>
 <div class="tx-form">

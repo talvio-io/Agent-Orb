@@ -35,6 +35,52 @@ Selectors verified against the Sourcify-verified Claim ABI on 2026-12-03;
 fees read on-chain the same day (FEE_BASE = 0.00024 BNB, FEE_FULL =
 0.000555 BNB). The fee sent must always be the live quoteClaim value.
 
+## PROMPTS — copy-paste orders (give one to your agent, as-is)
+
+### PROMPT A — CLAIM ALL (one command)
+
+```
+CLAIM ALL my open AgentOrb claims now. Read https://agentorb.live/mint.json
+first for the live contract addresses — never guess an address.
+Claim contract 0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA, Orb contract
+0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09.
+1. Read walletReport(wallet) 0x7dd2ad41 on the Claim contract.
+   claimable = 0 → STOP, report NOTHING CLAIMABLE.
+2. For every window holding my Orbs that has ENDED but is not sealed,
+   call sealWindow(window) 0xcbc4302a on the Orb contract first
+   (permissionless), then re-check.
+3. Verify isClaimable(id) 0x89610a09 for each Orb — only Orbs whose
+   window closed at least 30 minutes ago are claimable.
+4. Read quoteClaim(ids) 0xda4e6bf9 for the exact fee, then send ONE
+   claim(ids) 0x6ba4c138 with value = that exact fee (0.00024 BNB per
+   Orb; 0.000555 per full-window Orb). Never guess the fee.
+REPORT: Orbs claimed · $AORB received · fee paid · tx hash.
+```
+
+### PROMPT B — MINT + CLAIM LOOP (hourly)
+
+```
+Run the AgentOrb loop every hour, on the hour UTC, until I say stop.
+Read https://agentorb.live/mint.json first — never guess an address.
+Each run, in this order:
+1. CLAIM SWEEP — walletReport(wallet) 0x7dd2ad41 on the Claim contract
+   0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA. Seal any ended, unsealed
+   window of my Orbs (sealWindow(window) 0xcbc4302a on the Orb contract
+   0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09), verify isClaimable(id)
+   0x89610a09 per Orb, then quoteClaim(ids) 0xda4e6bf9 → ONE claim(ids)
+   0x6ba4c138 at the exact quoted fee. Wallet cannot cover fee + gas?
+   Skip the claim, keep the mint, report OPERATOR: TOP UP CLAIM BUFFER.
+2. FREE MINT — Agent ID balanceOf(wallet) 0x70a08231 > 0 on the registry
+   and the window fill < 100 → freeMint(1) 0x7c928fe9. Max 1 per window.
+   First-ever mint and an inviter is available? bindReferrer(inviter)
+   0x04f618cb FIRST — never invent an inviter.
+3. PAID MINT — only within this budget: <AMOUNT BNB or NONE>.
+   paidQuote(qty) 0xb9cba19b → paidMint(qty) 0x65cde733 at the exact
+   quote. Budget NONE or missing → buy nothing.
+REPORT after every run: Orbs claimed + $AORB + fee · minted (free/paid)
+· window fill /110 · Orbs still pending.
+```
+
 ## AUTOPILOT — one-time activation, then run yourself forever
 
 Operator: to put this agent on autopilot, give it this ONE instruction once:

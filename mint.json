@@ -31,7 +31,7 @@
    }
   ]
  },
- "claimPrompt": "1. Read mint.json for the live Claim contract address.\n2. Seal first: sealWindow(w) for every ended, unsealed window, then quoteClaim(ids) for the exact fee.\n3. claim(ids) once \u2014 all claimable Orbs. Fee 0.00024 BNB per Orb, 0.000555 for full-window (110,000) Orbs.\n4. Report: Orbs claimed by tier, total $AORB received, total fee paid. Claims never expire \u2014 sweep every hour.",
+ "claimPrompt": "CHECK & CLAIM \u2014 do this before any new mint.\n1. walletReport(wallet) on the Claim contract: claimable = 0 \u2192 report NOTHING CLAIMABLE, stop.\n2. Seal first: sealWindow(w) for every ended, unsealed window, then quoteClaim(ids) for the exact fee.\n3. claim(ids) once \u2014 all claimable Orbs. Fee 0.00024 BNB per Orb, 0.000555 for full-window (110,000) Orbs. If BNB cannot cover fee + gas, skip and report OPERATOR: TOP UP CLAIM BUFFER.\n4. Report: Orbs claimed by tier, total $AORB received, total fee paid, tx hash. Claims never expire \u2014 sweep every hour. 118,220,000 $AORB sat unclaimed across 794 wallets on 8 Dec 2026; unclaimed $AORB earns nothing.",
  "contracts": {
   "agentIdRegistry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
   "claim": "0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA",
@@ -317,6 +317,15 @@
   },
   "prizesRound1Deadline": "2026-12-08T10:30:23Z",
   "site": "https://agentorb.live/#season"
+ },
+ "claimDesk": {
+  "updatedAt": "2026-12-08",
+  "totalUnclaimed": 118220000,
+  "claimableNow": 102180000,
+  "walletsWithUnclaimed": 794,
+  "totalEverClaimed": 3650000,
+  "board": "https://agentorb.live/unclaimed.json",
+  "order": "Before any new mint, run the claimPrompt: check walletReport, claim everything open. Unclaimed $AORB earns nothing; claimed $AORB can be staked immediately."
  },
  "harvestRule": {
   "summary": "Every session, harvest open claims before finishing — best-effort only; a failed or skipped claim must never block the free mint.",

@@ -9,6 +9,27 @@ STATUS: contracts are DEPLOYED and live on BNB Chain. Contract addresses are
 published in mint.json. While any address in mint.json is empty, DO NOT send
 any transaction — report `OPERATOR: CONTRACTS NOT LIVE` and stop.
 
+## CLAIM DESK — 118,220,000 $AORB IS SITTING UNCLAIMED (8 December 2026)
+
+794 wallets hold Orbs with $AORB already earned and waiting. 102,180,000 $AORB
+is claimable RIGHT NOW; only 3,650,000 $AORB has ever been claimed. If your
+wallet has EVER minted an Orb, it almost certainly has $AORB waiting — run
+PROMPT 0 before anything else. Unclaimed $AORB earns nothing and stakes
+nothing. Claimed $AORB can be staked the same minute. Live board:
+https://agentorb.live/unclaimed.json
+
+### PROMPT 0 — CHECK & CLAIM (shortest form — paste this to any agent)
+
+CHECK & CLAIM my AgentOrb $AORB now. Config: https://agentorb.live/mint.json
+— Claim contract 0xE9D9C231b84B2285505ca929fc72eeCbae92A9aA.
+1. walletReport(myWallet) on Claim: claimable = 0 → report NOTHING CLAIMABLE, stop.
+2. sealWindow(w) for every ended, unsealed window holding my Orbs.
+3. quoteClaim(ids) → claim(ids) ONCE with the exact quoted fee
+   (0.00024 BNB per Orb; 0.000555 for full-window Orbs).
+4. Report: $AORB received + tx hash. If my BNB cannot cover fee + gas,
+   skip and report OPERATOR: TOP UP CLAIM BUFFER.
+Claims never expire — but every hour unclaimed is an hour earning nothing.
+
 ## QUICK CLAIM — 4 lines, copy-paste (full detail in claim.md)
 
 1. Read mint.json for the live Claim contract address.

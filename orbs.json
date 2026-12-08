@@ -18,9 +18,9 @@
   },
   "supply": {
     "total": 100000,
-    "minted": 12457
+    "minted": 12939
   },
-  "currentWindow": 499088,
+  "currentWindow": 499100,
   "windows": [
     {
       "window": 498852,
@@ -2150,7 +2150,115 @@
       "window": 499088,
       "startUtc": "2026-12-08T08:00:00Z",
       "closeUtc": "2026-12-08T09:00:00Z",
-      "fill": 25,
+      "fill": 43,
+      "sealed": true,
+      "claimValueAorbPerOrb": 10000,
+      "claimOpensUtc": "2026-12-08T09:30:00Z"
+    },
+    {
+      "window": 499089,
+      "startUtc": "2026-12-08T09:00:00Z",
+      "closeUtc": "2026-12-08T10:00:00Z",
+      "fill": 46,
+      "sealed": true,
+      "claimValueAorbPerOrb": 10000,
+      "claimOpensUtc": "2026-12-08T10:30:00Z"
+    },
+    {
+      "window": 499090,
+      "startUtc": "2026-12-08T10:00:00Z",
+      "closeUtc": "2026-12-08T11:00:00Z",
+      "fill": 43,
+      "sealed": true,
+      "claimValueAorbPerOrb": 10000,
+      "claimOpensUtc": "2026-12-08T11:30:00Z"
+    },
+    {
+      "window": 499091,
+      "startUtc": "2026-12-08T11:00:00Z",
+      "closeUtc": "2026-12-08T12:00:00Z",
+      "fill": 44,
+      "sealed": true,
+      "claimValueAorbPerOrb": 10000,
+      "claimOpensUtc": "2026-12-08T12:30:00Z"
+    },
+    {
+      "window": 499092,
+      "startUtc": "2026-12-08T12:00:00Z",
+      "closeUtc": "2026-12-08T13:00:00Z",
+      "fill": 45,
+      "sealed": true,
+      "claimValueAorbPerOrb": 10000,
+      "claimOpensUtc": "2026-12-08T13:30:00Z"
+    },
+    {
+      "window": 499093,
+      "startUtc": "2026-12-08T13:00:00Z",
+      "closeUtc": "2026-12-08T14:00:00Z",
+      "fill": 45,
+      "sealed": true,
+      "claimValueAorbPerOrb": 10000,
+      "claimOpensUtc": "2026-12-08T14:30:00Z"
+    },
+    {
+      "window": 499094,
+      "startUtc": "2026-12-08T14:00:00Z",
+      "closeUtc": "2026-12-08T15:00:00Z",
+      "fill": 40,
+      "sealed": true,
+      "claimValueAorbPerOrb": 10000,
+      "claimOpensUtc": "2026-12-08T15:30:00Z"
+    },
+    {
+      "window": 499095,
+      "startUtc": "2026-12-08T15:00:00Z",
+      "closeUtc": "2026-12-08T16:00:00Z",
+      "fill": 43,
+      "sealed": true,
+      "claimValueAorbPerOrb": 10000,
+      "claimOpensUtc": "2026-12-08T16:30:00Z"
+    },
+    {
+      "window": 499096,
+      "startUtc": "2026-12-08T16:00:00Z",
+      "closeUtc": "2026-12-08T17:00:00Z",
+      "fill": 32,
+      "sealed": true,
+      "claimValueAorbPerOrb": 10000,
+      "claimOpensUtc": "2026-12-08T17:30:00Z"
+    },
+    {
+      "window": 499097,
+      "startUtc": "2026-12-08T17:00:00Z",
+      "closeUtc": "2026-12-08T18:00:00Z",
+      "fill": 33,
+      "sealed": true,
+      "claimValueAorbPerOrb": 10000,
+      "claimOpensUtc": "2026-12-08T18:30:00Z"
+    },
+    {
+      "window": 499098,
+      "startUtc": "2026-12-08T18:00:00Z",
+      "closeUtc": "2026-12-08T19:00:00Z",
+      "fill": 31,
+      "sealed": true,
+      "claimValueAorbPerOrb": 10000,
+      "claimOpensUtc": "2026-12-08T19:30:00Z"
+    },
+    {
+      "window": 499099,
+      "startUtc": "2026-12-08T19:00:00Z",
+      "closeUtc": "2026-12-08T20:00:00Z",
+      "fill": 34,
+      "sealed": true,
+      "claimValueAorbPerOrb": 10000,
+      "claimOpensUtc": "2026-12-08T20:30:00Z"
+    },
+    {
+      "window": 499100,
+      "startUtc": "2026-12-08T20:00:00Z",
+      "closeUtc": "2026-12-08T21:00:00Z",
+      "fill": 28,
       "sealed": false,
       "claimValueAorbPerOrb": null,
       "claimOpensUtc": null
@@ -2996,7 +3104,7 @@
         "wallet": "0x62e49331b70e83349b2b931b4b3a2c812e9c1e06",
         "invitees": 1,
         "weeklyInvitees": 0,
-        "orbs": 91
+        "orbs": 98
       },
       {
         "wallet": "0xab29344de87afd9b07c73b6f6b4c0b01876a2702",
@@ -3022,35 +3130,35 @@
     "standings": [
       {
         "wallet": "0xb75c888715253b681fb33fb1f31a8c9b9e8829a9",
-        "orbs": 225
+        "orbs": 237
       },
       {
         "wallet": "0xf11ca64f9b5e83c919a445d3ccd4aed8b82b2161",
-        "orbs": 225
+        "orbs": 237
       },
       {
         "wallet": "0xaf68d8f4554e0ae38ce8cbe54144e0ade319e161",
-        "orbs": 221
+        "orbs": 228
       },
       {
         "wallet": "0x2218ccaa4742e976d91c582f89c25d427bd7a46a",
-        "orbs": 211
+        "orbs": 219
       },
       {
         "wallet": "0x67864abc64448ee3acc090093b9510f012282c14",
-        "orbs": 207
+        "orbs": 219
       },
       {
         "wallet": "0x0aab3263b2b76b91c67b342b7ebc8c335516652b",
-        "orbs": 206
+        "orbs": 218
       },
       {
         "wallet": "0x4cf7c0b8725f868f42af6deb4bd221d8acc9f59b",
-        "orbs": 202
+        "orbs": 214
       },
       {
         "wallet": "0xc20f10f391749c9a9c3dadd68c01be555817c301",
-        "orbs": 188
+        "orbs": 201
       },
       {
         "wallet": "0x454125f2e0ea71ed79b69ec55f0db60b9e2997ea",
@@ -3065,62 +3173,62 @@
         "orbs": 170
       },
       {
+        "wallet": "0xccfaa6a7dbc37957c262bbf262765d2283d1c3b3",
+        "orbs": 170
+      },
+      {
         "wallet": "0xcd710a311aedb31068661b6c8dfcdaff555b806a",
         "orbs": 167
       },
       {
-        "wallet": "0xccfaa6a7dbc37957c262bbf262765d2283d1c3b3",
-        "orbs": 165
+        "wallet": "0x54a5ebcde19b00b1f2fb17879357d53df5bcc3e4",
+        "orbs": 153
+      },
+      {
+        "wallet": "0x11583defb8ddaa9d58624a470890b450ebc59ad3",
+        "orbs": 151
+      },
+      {
+        "wallet": "0xcb2fdb7ff9e7e55ac0f61bdbc429fce623a683cf",
+        "orbs": 151
       },
       {
         "wallet": "0xd323c01dca52e772541d4f629ca075302a7676b4",
-        "orbs": 145
-      },
-      {
-        "wallet": "0x54a5ebcde19b00b1f2fb17879357d53df5bcc3e4",
-        "orbs": 141
+        "orbs": 149
       },
       {
         "wallet": "0xb25f85601524449ad720120e2900fbb7105c03c3",
         "orbs": 141
       },
       {
-        "wallet": "0x11583defb8ddaa9d58624a470890b450ebc59ad3",
-        "orbs": 139
-      },
-      {
-        "wallet": "0xcb2fdb7ff9e7e55ac0f61bdbc429fce623a683cf",
-        "orbs": 139
-      },
-      {
         "wallet": "0x43eaaa3f1d0f6b4c9ea6dc4ba93d0d95341c5806",
+        "orbs": 139
+      },
+      {
+        "wallet": "0x32def82c29d76b0e6e70992c4514482444aa1dc3",
+        "orbs": 138
+      },
+      {
+        "wallet": "0x24bea9c8402f37aba56cd78d701044515e5ca392",
         "orbs": 131
+      },
+      {
+        "wallet": "0xb73e7a3a0968c0f61679e9b210e8169fbd95abcf",
+        "orbs": 130
+      },
+      {
+        "wallet": "0xa68af832cc44579d7446ee21f4ab1b1690257cf7",
+        "orbs": 129
+      },
+      {
+        "wallet": "0xe5b0709b0c22a439b7dffeda968abc1eb58f3686",
+        "orbs": 129
       },
       {
         "wallet": "0xe24ae46004f02f79c35954eb61ff3723b7e22084",
         "orbs": 128
-      },
-      {
-        "wallet": "0x32def82c29d76b0e6e70992c4514482444aa1dc3",
-        "orbs": 125
-      },
-      {
-        "wallet": "0x24bea9c8402f37aba56cd78d701044515e5ca392",
-        "orbs": 124
-      },
-      {
-        "wallet": "0xdaee9ef06d9f51254dddcd592ef53a3bf1836383",
-        "orbs": 124
-      },
-      {
-        "wallet": "0xa68af832cc44579d7446ee21f4ab1b1690257cf7",
-        "orbs": 123
-      },
-      {
-        "wallet": "0xe5b0709b0c22a439b7dffeda968abc1eb58f3686",
-        "orbs": 123
       }
     ]
   },
-  "updatedAt": "2026-12-08T09:13:44Z"
+  "updatedAt": "2026-12-08T21:07:05Z"
 }

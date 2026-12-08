@@ -3,7 +3,7 @@
  "startedAt": "2026-12-01T14:48:50Z",
  "snapshotBlock": 136824888,
  "totalSlots": 20,
- "filled": 2,
+ "filled": 8,
  "totalPrize": 500000,
  "prizes": {
   "1": 100000,
@@ -22,7 +22,37 @@
    "rank": 2,
    "wallet": "0x2288bd92e5304a05d8986d0aac140220cf080a28",
    "prize": 75000
+  },
+  {
+   "rank": 3,
+   "wallet": "0x4f10ebf3f3d3c48f39dd7c6e0f919552acf0464c",
+   "prize": 50000
+  },
+  {
+   "rank": 4,
+   "wallet": "0x590e471bae658b88bf51ba0fe7ed931ce54e7392",
+   "prize": 25000
+  },
+  {
+   "rank": 5,
+   "wallet": "0xa2fb09a2349316521ab13f4bdff87443b71d473b",
+   "prize": 25000
+  },
+  {
+   "rank": 6,
+   "wallet": "0xcd3408fd02c52442fea834b268978f0141c81782",
+   "prize": 25000
+  },
+  {
+   "rank": 7,
+   "wallet": "0xe8a6b8ced5ff6ac958f282d8a039928cdfd9d392",
+   "prize": 25000
+  },
+  {
+   "rank": 8,
+   "wallet": "0xfdb19eefb0708c8adbf20c7348ca816ce81eafed",
+   "prize": 25000
   }
  ],
- "updatedAt": 1796208666
+ "updatedAt": 1796696211
 }

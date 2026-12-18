@@ -18,9 +18,9 @@
   },
   "supply": {
     "total": 100000,
-    "minted": 19600
+    "minted": 19685
   },
-  "currentWindow": 499337,
+  "currentWindow": 499341,
   "windows": [
     {
       "window": 498852,
@@ -4391,7 +4391,43 @@
       "window": 499337,
       "startUtc": "2026-12-18T17:00:00Z",
       "closeUtc": "2026-12-18T18:00:00Z",
-      "fill": 5,
+      "fill": 17,
+      "sealed": true,
+      "claimValueAorbPerOrb": 10000,
+      "claimOpensUtc": "2026-12-18T18:30:00Z"
+    },
+    {
+      "window": 499338,
+      "startUtc": "2026-12-18T18:00:00Z",
+      "closeUtc": "2026-12-18T19:00:00Z",
+      "fill": 20,
+      "sealed": true,
+      "claimValueAorbPerOrb": 10000,
+      "claimOpensUtc": "2026-12-18T19:30:00Z"
+    },
+    {
+      "window": 499339,
+      "startUtc": "2026-12-18T19:00:00Z",
+      "closeUtc": "2026-12-18T20:00:00Z",
+      "fill": 23,
+      "sealed": true,
+      "claimValueAorbPerOrb": 10000,
+      "claimOpensUtc": "2026-12-18T20:30:00Z"
+    },
+    {
+      "window": 499340,
+      "startUtc": "2026-12-18T20:00:00Z",
+      "closeUtc": "2026-12-18T21:00:00Z",
+      "fill": 20,
+      "sealed": true,
+      "claimValueAorbPerOrb": 10000,
+      "claimOpensUtc": "2026-12-18T21:30:00Z"
+    },
+    {
+      "window": 499341,
+      "startUtc": "2026-12-18T21:00:00Z",
+      "closeUtc": "2026-12-18T22:00:00Z",
+      "fill": 10,
       "sealed": false,
       "claimValueAorbPerOrb": null,
       "claimOpensUtc": null
@@ -5353,23 +5389,23 @@
     "standings": [
       {
         "wallet": "0xb75c888715253b681fb33fb1f31a8c9b9e8829a9",
-        "orbs": 472
+        "orbs": 476
       },
       {
         "wallet": "0xc20f10f391749c9a9c3dadd68c01be555817c301",
-        "orbs": 437
+        "orbs": 442
       },
       {
         "wallet": "0x67864abc64448ee3acc090093b9510f012282c14",
-        "orbs": 428
+        "orbs": 431
       },
       {
         "wallet": "0x454125f2e0ea71ed79b69ec55f0db60b9e2997ea",
-        "orbs": 374
+        "orbs": 378
       },
       {
         "wallet": "0xb73e7a3a0968c0f61679e9b210e8169fbd95abcf",
-        "orbs": 351
+        "orbs": 356
       },
       {
         "wallet": "0x0aab3263b2b76b91c67b342b7ebc8c335516652b",
@@ -5377,15 +5413,15 @@
       },
       {
         "wallet": "0xcc18350eaa723c65bdbac9310672eb4b03d25050",
-        "orbs": 336
+        "orbs": 340
       },
       {
         "wallet": "0x6933e70acadc22d3bb27eb81189b6b04d7e67de1",
-        "orbs": 328
+        "orbs": 332
       },
       {
         "wallet": "0xcb2fdb7ff9e7e55ac0f61bdbc429fce623a683cf",
-        "orbs": 309
+        "orbs": 314
       },
       {
         "wallet": "0x11583defb8ddaa9d58624a470890b450ebc59ad3",
@@ -5408,12 +5444,12 @@
         "orbs": 228
       },
       {
-        "wallet": "0x5a8f3a8f56da45819703d1049140e935db818874",
-        "orbs": 226
+        "wallet": "0xfbb40f22d9e274338382a62b84048300e08ff3f7",
+        "orbs": 227
       },
       {
-        "wallet": "0xfbb40f22d9e274338382a62b84048300e08ff3f7",
-        "orbs": 225
+        "wallet": "0x5a8f3a8f56da45819703d1049140e935db818874",
+        "orbs": 226
       },
       {
         "wallet": "0x2218ccaa4742e976d91c582f89c25d427bd7a46a",
@@ -5421,15 +5457,15 @@
       },
       {
         "wallet": "0x4fb6641db8a89c1804e2a38355558cc08d6d8e5f",
-        "orbs": 210
+        "orbs": 214
+      },
+      {
+        "wallet": "0x4fa43dad5dd30c79d4f44d781155db873a5469d5",
+        "orbs": 208
       },
       {
         "wallet": "0x98c74a4e2e19ebfc15323e8280f234e78c1d7017",
         "orbs": 207
-      },
-      {
-        "wallet": "0x4fa43dad5dd30c79d4f44d781155db873a5469d5",
-        "orbs": 204
       },
       {
         "wallet": "0xe126a55c02fad9f3dd6a704304937295ee023585",
@@ -5441,7 +5477,7 @@
       },
       {
         "wallet": "0x3294370c17740842038ee40b4a46df1a832ecb39",
-        "orbs": 189
+        "orbs": 192
       },
       {
         "wallet": "0x54a5ebcde19b00b1f2fb17879357d53df5bcc3e4",
@@ -5453,5 +5489,5 @@
       }
     ]
   },
-  "updatedAt": "2026-12-18T18:31:48Z"
+  "updatedAt": "2026-12-18T23:06:46Z"
 }

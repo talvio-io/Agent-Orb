@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentOrb Bridge — BNB to Ink</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>:root{--bg:#f7f8f9;--panel:#fff;--line:#e3e5e8;--ink:#7c3aed;--soft:#ede9fe;--txt:#0b0c0e;--mut:#6a6e73}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--txt);font-family:Montserrat,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 18px}h1{font-size:42px;font-weight:900;letter-spacing:-.02em}h1 em{color:var(--ink);font-style:normal}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;margin:18px 0;box-shadow:0 8px 30px rgba(11,12,14,.05)}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:14px 26px;border-radius:999px;font-weight:800;border:0;cursor:pointer}
+input{width:100%;padding:14px;border:1px solid var(--line);border-radius:14px;font:inherit;margin:10px 0}
+p{color:var(--mut);line-height:1.6}.pill{background:var(--soft);color:var(--ink);font-weight:800;padding:7px 14px;border-radius:999px;font-size:13px}
+</style></head><body><div class="wrap">
+<span class="pill">BNB → INK</span>
+<h1>Bridge your <em>Orbs.</em></h1>
+<p style="margin-top:12px">Hold Scan Orbs or $AORB on BNB? Check your wallet, then claim your agent on Ink. No manual bridge today — snapshot claim opens first.</p>
+<div class="card"><h3>1. Check BNB balance</h3><input id="w" placeholder="0x wallet address"><button class="btn" onclick="check()">Check wallet</button><p id="out" style="margin-top:12px"></p></div>
+<div class="card"><h3>2. Mint agent on Ink</h3><p>1 $AORB = 1 agent. Trade on hookit to mint your agent NFT.</p><p style="margin-top:14px"><a class="btn" href="https://www.hookit.fun/token/0x85cb207ab4f0a53552fac56fcf1904764b726818" target="_blank" rel="noopener">Mint / Trade $AORB</a></p></div>
+<p><a href="index.html">← Back to AgentOrb</a></p>
+</div><script>
+async function call(to,data){var r=await fetch('https://bsc-dataseed.binance.org',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_call',params:[{to:to,data:data},'latest']})});var j=await r.json();return j.result}
+async function check(){var w=document.getElementById('w').value.trim().toLowerCase().replace('0x','').padStart(64,'0');
+var orb=await call('0x1D03DD0B68F311d8602d6Ad8834c3B58632b6c09','0x70a08231'+w);
+var tok=await call('0x44fEa5F7E302a9bf973E7DB3bD859CCDE9d1D229','0x70a08231'+w);
+document.getElementById('out').textContent='Scan Orbs: '+parseInt(orb,16)+' · $AORB BNB: '+(parseInt(tok,16)/1e18).toLocaleString()}
+</script></body></html>
